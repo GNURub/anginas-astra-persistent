@@ -1385,6 +1385,127 @@
       ]
     },
     {
+      "id": "clorhexidina-bencidamina",
+      "group": "viral",
+      "antiseptic": true,
+      "combo": true,
+      "indirect": true,
+      "sprayStudy": "viral",
+      "a": "Clorhexidina + bencidamina",
+      "b": "Espray placebo",
+      "form": "Espray",
+      "cause": "Faringitis de probable origen vírico",
+      "n": 164,
+      "aliases": "Bencidamina + clorhexidina bencidamina y clorhexidina clorhexidina y bencidamina bencidamina clorhexidina clorhexidina bencidamina Cingi Paracetamol",
+      "question": "Alivio del dolor",
+      "scope": "Probable origen vírico · Con paracetamol · Espray de otro país",
+      "summary": "Ambos grupos tomaron paracetamol. Se evaluó el dolor en personas de 17 a 81 años.",
+      "population": "Ensayo en Turquía. La selección fue clínica y participaron personas de 17 a 81 años. No hubo confirmación virológica. Se analizaron 164 de 188 personas. Los dos grupos tomaron paracetamol.",
+      "measurement": "Puntuación de dolor de 0 a 10. Cero representa ausencia de dolor. Se resta la media del espray a la del placebo.",
+      "evidence": "El valor p del día 7 difiere del que se obtiene al comparar las medias de esa visita por separado. Los intervalos son exploratorios. Se excluyeron del análisis final 24 personas. El ensayo admitió menores y no publicó un cálculo exclusivo para adultos.",
+      "caveat": "La comparación con placebo no mide la eliminación del patógeno ni la ventaja de cambiar el cetilpiridinio. La correlación supuesta para la mejoría es 0,5 en la tabla. El valor p del día 7 difiere del que se obtiene al comparar las medias de esa visita por separado. Los intervalos son exploratorios.",
+      "safety": "No se identificó el espray combinado sin receta en España. Evita mezclar antisépticos.",
+      "refs": [
+        "clorViral",
+        "clorViralDatos",
+        "antiseptic",
+        "euro"
+      ],
+      "mols": [
+        "chx",
+        "ben"
+      ],
+      "cima": [],
+      "series": [
+        {
+          "label": "Mejoría del dolor",
+          "axis": "Disminución del dolor desde el inicio. Más es mejor.",
+          "description": "A la diferencia de dolor entre grupos se le descuenta la diferencia inicial. El cambio se calcula con las medias publicadas y su dispersión depende de la correlación supuesta.",
+          "points": [
+            {
+              "id": "chx-ben-viral-3-cambio-0.5",
+              "time": "Día 3",
+              "kind": "mean",
+              "unit": "/10",
+              "ref": 0,
+              "invert": false,
+              "a": {
+                "n": 80,
+                "mean": 3.26,
+                "sd": 1.368247053715081
+              },
+              "b": {
+                "n": 84,
+                "mean": 1.4500000000000002,
+                "sd": 1.3427955912945202
+              }
+            },
+            {
+              "id": "chx-ben-viral-7-cambio-0.5",
+              "time": "Día 7",
+              "kind": "mean",
+              "unit": "/10",
+              "ref": 0,
+              "invert": false,
+              "a": {
+                "n": 80,
+                "mean": 4.58,
+                "sd": 1.3357020625873122
+              },
+              "b": {
+                "n": 84,
+                "mean": 2.75,
+                "sd": 1.328645927250748
+              }
+            }
+          ]
+        },
+        {
+          "label": "Dolor en cada visita",
+          "axis": "Dolor de garganta en cada visita. Menos es mejor.",
+          "description": "Puntuación de dolor de 0 a 10. Cero representa ausencia de dolor. Se resta la media del espray a la del placebo.",
+          "points": [
+            {
+              "id": "chx-ben-viral-3-final",
+              "time": "Día 3",
+              "kind": "mean",
+              "unit": "/10",
+              "ref": 0,
+              "invert": true,
+              "a": {
+                "n": 80,
+                "mean": 4.15,
+                "sd": 1.2
+              },
+              "b": {
+                "n": 84,
+                "mean": 6.31,
+                "sd": 1.06
+              }
+            },
+            {
+              "id": "chx-ben-viral-7-final",
+              "time": "Día 7",
+              "kind": "mean",
+              "unit": "/10",
+              "ref": 0,
+              "invert": true,
+              "a": {
+                "n": 80,
+                "mean": 2.83,
+                "sd": 1.09
+              },
+              "b": {
+                "n": 84,
+                "mean": 5.01,
+                "sd": 0.99
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "bac-flu",
       "group": "bacterial",
       "a": "Flurbiprofeno",
@@ -1477,6 +1598,128 @@
                 "n": 13,
                 "mean": 36.5,
                 "sd": 20.89
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clorhexidina-bencidamina-estreptococo",
+      "group": "bacterial",
+      "antiseptic": true,
+      "combo": true,
+      "indirect": true,
+      "sprayStudy": "strep",
+      "a": "Clorhexidina + bencidamina",
+      "b": "Espray placebo",
+      "form": "Espray",
+      "cause": "Estreptococo A confirmado",
+      "n": 147,
+      "aliases": "Bencidamina + clorhexidina bencidamina y clorhexidina clorhexidina y bencidamina bencidamina clorhexidina clorhexidina bencidamina Cingi Penicilina V",
+      "question": "Mejoría general",
+      "scope": "Estreptococo A · Con penicilina V · Espray de otro país",
+      "summary": "Ambos grupos recibieron penicilina V. Se evaluó el malestar general, sin aislar el dolor de garganta.",
+      "population": "Ensayo en Turquía. Los dos grupos tomaron penicilina V. Se evaluó el estado de salud general, de 0 (mejor) a 10 (peor). Se analizaron 147 de 171 personas. Se admitieron mayores de 15 y menores de 65 años. Prueba rápida positiva para estreptococo A.",
+      "measurement": "Puntuación de malestar de 0 a 10. Cero representa el mejor estado de salud. Se resta la media del espray a la del placebo.",
+      "evidence": "La tabla III mide la salud general. La combinación se probó con antibiótico y se desconoce el resultado sin él. Se excluyeron del análisis final 24 personas. El ensayo admitió menores y no publicó un cálculo exclusivo para adultos.",
+      "caveat": "La comparación con placebo no mide la eliminación del patógeno ni la ventaja de cambiar el cetilpiridinio. La correlación supuesta para la mejoría es 0,5 en la tabla. La tabla III mide la salud general. La combinación se probó con antibiótico y se desconoce el resultado sin él.",
+      "safety": "El estreptococo A confirmado requiere antibiótico prescrito. No se identificó el espray combinado sin receta en España. Evita mezclar antisépticos.",
+      "refs": [
+        "clorEstrep",
+        "clorEstrepDatos",
+        "cdc",
+        "antiseptic",
+        "euro"
+      ],
+      "mols": [
+        "chx",
+        "ben"
+      ],
+      "cima": [],
+      "series": [
+        {
+          "label": "Mejoría del malestar",
+          "axis": "Disminución del malestar desde el inicio. Más es mejor.",
+          "description": "A la diferencia de malestar entre grupos se le descuenta la diferencia inicial. El cambio se calcula con las medias publicadas y su dispersión depende de la correlación supuesta.",
+          "points": [
+            {
+              "id": "chx-ben-strep-3-cambio-0.5",
+              "time": "Día 3",
+              "kind": "mean",
+              "unit": "/10",
+              "ref": 0,
+              "invert": false,
+              "a": {
+                "n": 72,
+                "mean": 3.34,
+                "sd": 1.335514881983724
+              },
+              "b": {
+                "n": 75,
+                "mean": 1.9300000000000006,
+                "sd": 1.3651739815862298
+              }
+            },
+            {
+              "id": "chx-ben-strep-7-cambio-0.5",
+              "time": "Día 7",
+              "kind": "mean",
+              "unit": "/10",
+              "ref": 0,
+              "invert": false,
+              "a": {
+                "n": 72,
+                "mean": 4.6899999999999995,
+                "sd": 1.3067516979135707
+              },
+              "b": {
+                "n": 75,
+                "mean": 3.49,
+                "sd": 1.423797738444615
+              }
+            }
+          ]
+        },
+        {
+          "label": "Malestar en cada visita",
+          "axis": "Malestar general en cada visita. Menos es mejor.",
+          "description": "Puntuación de malestar de 0 a 10. Cero representa el mejor estado de salud. Se resta la media del espray a la del placebo.",
+          "points": [
+            {
+              "id": "chx-ben-strep-3-final",
+              "time": "Día 3",
+              "kind": "mean",
+              "unit": "/10",
+              "ref": 0,
+              "invert": true,
+              "a": {
+                "n": 72,
+                "mean": 4.13,
+                "sd": 1.16
+              },
+              "b": {
+                "n": 75,
+                "mean": 5.52,
+                "sd": 1.21
+              }
+            },
+            {
+              "id": "chx-ben-strep-7-final",
+              "time": "Día 7",
+              "kind": "mean",
+              "unit": "/10",
+              "ref": 0,
+              "invert": true,
+              "a": {
+                "n": 72,
+                "mean": 2.78,
+                "sd": 1.06
+              },
+              "b": {
+                "n": 75,
+                "mean": 3.96,
+                "sd": 1.36
               }
             }
           ]
@@ -1714,38 +1957,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "clorhexidina-bencidamina",
-      "group": "foreign",
-      "antiseptic": true,
-      "combo": true,
-      "indirect": true,
-      "contextOnly": true,
-      "a": "Clorhexidina + bencidamina",
-      "b": "Espray placebo",
-      "form": "Espray",
-      "cause": "Faringitis vírica o por estreptococo A",
-      "n": 0,
-      "question": "Dos ensayos",
-      "scope": "Contexto internacional",
-      "summary": "La combinación se estudió como complemento de otro tratamiento. No se localizó como fórmula fija sin receta en la selección española.",
-      "population": "En faringitis vírica hubo 164 personas evaluables y ambos grupos tomaron paracetamol. En un segundo estudio con estreptococo A, 147 pacientes recibieron penicilina además del espray activo o del placebo.",
-      "measurement": "En el primer estudio se registró menos dolor los días 3 y 7 con el espray activo. En el segundo mejoraron los signos clínicos con la combinación añadida a la penicilina.",
-      "evidence": "Se describen como contexto. La muestra del ensayo de faringitis vírica incluía menores de edad y no tenemos un resultado separado para adultos. El ensayo bacteriano no permite estimar la recuperación sin antibiótico.",
-      "caveat": "Estos resultados no demuestran eliminación del patógeno y no se aplican a la combinación de bencidamina y cetilpiridinio.",
-      "safety": "No mezcles productos para reproducir el espray. Si se confirma faringitis por estreptococo A, se necesita un antibiótico prescrito.",
-      "refs": [
-        "clorViral",
-        "clorEstrep",
-        "cdc"
-      ],
-      "mols": [
-        "chx",
-        "ben"
-      ],
-      "cima": [],
-      "series": []
     },
     {
       "id": "clorhexidina",
@@ -2320,14 +2531,24 @@
       "https://www.frontierspartnerships.org/journals/journal-of-pharmacy-pharmaceutical-sciences/articles/10.18433/j31309/pdf#page=6"
     ],
     "clorViral": [
-      "Cingi et al. · Faringitis vírica",
+      "Cingi et al. · Faringitis de probable origen vírico",
       "Espray de clorhexidina y bencidamina frente a placebo. Ambos grupos recibieron paracetamol. Dolor y calidad de vida.",
       "https://pubmed.ncbi.nlm.nih.gov/21086279/"
+    ],
+    "clorViralDatos": [
+      "Dolor en faringitis · Texto completo",
+      "Cingi et al., 2010. Medias y desviaciones del dolor en los resultados junto a la figura 1.",
+      "https://www.academia.edu/35730927/Effects_of_chlorhexidine_benzydamine_mouth_spray_on_pain_and_quality_of_life_in_acute_viral_pharyngitis_a_prospective_randomized_double_blind_placebo_controlled_multicenter_study"
     ],
     "clorEstrep": [
       "Cingi et al. · Estreptococo A",
       "Clorhexidina y bencidamina como complemento de penicilina en faringoamigdalitis estreptocócica.",
       "https://pubmed.ncbi.nlm.nih.gov/21310101/"
+    ],
+    "clorEstrepDatos": [
+      "Salud general · Texto completo",
+      "Cingi et al., 2011. Tabla III sobre el estado de salud subjetivo en los días 3 y 7.",
+      "https://www.academia.edu/90640492/Effect_of_chlorhexidine_gluconate_and_benzydamine_hydrochloride_mouth_spray_on_clinical_signs_and_quality_of_life_of_patients_with_streptococcal_tonsillopharyngitis_multicentre_prospective_randomised_double_blinded_placebo_controlled_study"
     ],
     "saliva": [
       "Ferrer et al. · 2021",

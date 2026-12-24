@@ -63,13 +63,93 @@ async function main(){
   async function checkLayout(name){
     const problem=await page.evaluate(()=>{
       const body=document.documentElement;
-      const list=[...document.querySelectorAll('button:not(.rowwrap),.search,.filtertabs,.tabs, .panel, .tablebox, .datarows, .story,.rangebox,.viewbox,.timeplay,.timeactions,.workspace,.wrap,.filters,.stagecontrols, .mainTable .word, nav,td,.salivaControls,.salivaTable, .visitcontrols')];
+      const list=[...document.querySelectorAll('button:not(.rowwrap),.search,.filtertabs,.tabs, .panel, .tablebox, .datarows, .story,.rangebox,.viewbox,.timeplay,.timeactions,.workspace,.wrap,.filters,.stagecontrols, .mainTable .word, nav,td,.salivaControls,.salivaTable, .visitcontrols,.spEstimate,.spScale div,#espray .crossdetail,#spObserved')];
       const overflowing=list.filter(e=>e.clientWidth>0&&e.scrollWidth-e.clientWidth>3).map(e=>[e.id||e.className,e.clientWidth,e.scrollWidth]);
       if(body.scrollWidth>innerWidth+2)overflowing.unshift(['document',innerWidth,body.scrollWidth]);
       if([...document.querySelectorAll('svg')].some(s=>/NaN|Infinity|undefined/.test(s.innerHTML)))overflowing.push(['SVG no válido']);
       return overflowing;
     });
     if(problem.length)issues.push([name,problem]);
+  }
+  async function checkSpray(){
+    const E=require('./espray.js'),{grid}=require('../datos/espray.json');
+    const fmt2=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const effectInterval=z=>z.interval.map(fmt2).join(' a ');
+    await q('#search').fill('bencidamina + clorohexidina');
+    assert.equal(await q('.dataRow').count(),2);
+    await q('#search').fill('');
+    for(const id of E.studyIds){
+      await click('[data-choose="'+E.rowIds[id]+'"]');
+      const sample=E.arms[id];
+      assert.ok((await text('#inspector')).toLowerCase().includes(sample.background.toLowerCase()));
+      assert.match(await text('.panel .risk'),/sin receta en España/);
+      const subset=grid.filter(z=>z.id===id);
+      await choose('model','effect');
+      await choose('time',1);
+      await choose('sprayRho','-0.5');
+      const alternative=subset.find(z=>z.day===7&&z.rho===-.5);
+      assert.ok((await text('#range')).includes(effectInterval(alternative.t)));
+      const saved=await download('#inspector [data-act=exportRun]');
+      assert.equal(saved.correlacionSupuesta,-.5);
+      assert.equal(saved.tratamientoComun,sample.background);
+      assert.deepEqual(saved.resultado,alternative.t);
+      await choose('outcome',1);
+      assert.equal(await q('#sprayRho').count(),0);
+      assert.equal(await q('#time').inputValue(),'1');
+      assert.ok((await text('#range')).includes(effectInterval(subset.find(z=>z.day===7&&z.rho===null).t)));
+      await choose('outcome',0);
+      await click('#inspector [data-act=reset]');
+      assert.equal(await q('#sprayRho').inputValue(),'0.5');
+      await click('#inspector .summary a');
+      await q('#spResult').waitFor();
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'espray');
+      assert.equal(await q('#spStudy').inputValue(),id);
+      assert.equal(await q('#spViralDetails').isVisible(),id==='viral');
+      assert.equal(await q('#spObserved tbody tr').count(),3);
+      assert.ok((await text('#spScope')).toLowerCase().includes(sample.background.toLowerCase()));
+      for(const model of ['t','r']){
+        await choose('spModel',model);
+        for(const rho of [null,...E.correlations]){
+          await choose('spMeasure',rho===null?'final':'change');
+          assert.equal(await q('#spRhoBlock').isVisible(),rho!==null);
+          if(rho!==null)await q('#spRho').fill(String(E.correlations.indexOf(rho)));
+          const summary=await text('#spResult');
+          for(const row of subset.filter(x=>x.rho===rho)){
+            assert.ok(summary.includes(effectInterval(row[model])),row.e.id+' '+model);
+            assert.ok(summary.includes('+'+fmt2(row.t.observed)),row.e.id);
+          }
+        }
+      }
+      if(id==='viral'){
+        await click('#spZero summary');await click('#spAge summary');await click('#spCpc summary');
+        assert.equal(await text('#spZero tbody tr:last-child td'),'0 a 10');
+        for(const n of [2,10,63]){
+          await q('#spTeens').fill(String(n));
+          assert.ok((await text('#spAgeText')).includes('Con '+n+' menores'));
+        }
+        for(const [act,file] of [['sprayCSV','espray.csv'],['ageCSV','espray-edad.csv'],['zeroCSV','espray-dolor-cero.csv']]){
+          const data=await download('#espray [data-act='+act+']');
+          assert.equal(data,fs.readFileSync(path.join(root,'datos',file),'utf8'),file);
+        }
+        assert.deepEqual(await download('#espray [data-act=sprayCima]'),require('../datos/espray-cima.json'));
+      }
+      await click('#spMethod summary');
+      await checkOutline('espray '+id);
+      await checkLayout('espray '+id);
+      if(id==='strep'){
+        await choose('spMeasure','final');
+        await choose('spModel','t');
+      }
+      await click('#spJump7');
+      await q('#hist').waitFor();
+      assert.equal(await q('.picked').getAttribute('data-row'),E.rowIds[id]);
+      assert.equal(await q('#time').inputValue(),'1');
+      assert.equal(await q('#model').inputValue(),id==='viral'?'rep':'effect');
+      assert.equal(await q('#outcome').inputValue(),id==='viral'?'0':'1');
+      if(id==='viral')assert.equal(await q('#sprayRho').inputValue(),'1');
+    }
+    await click('[data-filter=all]');
+    console.log(engine,'espray, dos ensayos y los 32 escenarios verificados con ambos modelos.');
   }
   async function checkPoint(point){
     const reference=numbers[point.id].r;
@@ -150,6 +230,7 @@ async function main(){
     await click('[data-act=clear]');
     assert.equal(await q('.dataRow').count(),base.length);
     console.log(engine,'filtros, descargas, cronología, cálculo manual y restablecimiento correctos.');
+    await checkSpray();
     let count=0;
     for(const r of base.filter(x=>detailed||['resol','amccero','oral','agregar','dual','flu','ben','bac-via'].includes(x.id))){
       await click('[data-choose="'+r.id+'"]');
@@ -288,6 +369,20 @@ async function main(){
     await checkLayout('supuestos móvil');await page.goBack();await q('.reading .panel').waitFor();
     await page.goBack();await q('#listpane').waitFor();
     assert.equal(await q('[data-filter=antiseptic]').getAttribute('aria-pressed'),'true');
+    await click('#context a[href="#infeccion/bencidamina-clorhexidina"]');await q('#spStudy').waitFor();
+    assert.equal(await q('#spStudy').inputValue(),'viral');
+    await click('#spAge summary');
+    await size(320,840);await checkLayout('límites de edad móvil');
+    await choose('spStudy','strep');
+    assert.match(page.url(),/clorhexidina\/estreptococo$/);
+    assert.ok(await q('#spAge').isHidden());
+    await checkLayout('estreptococo móvil');
+    await click('#spJump');await q('.reading .panel').waitFor();
+    assert.match(await text('.summary'),/penicilina V/);
+    assert.equal(await q('#model').inputValue(),'effect');
+    assert.equal(await q('#time').inputValue(),'0');
+    await checkLayout('espray móvil');
+    await click('[data-act=back]');await q('#listpane').waitFor();await size(390,844);
     await click('[data-filter=all]');
     await click('[data-choose="amccero"]');await q('.reading .panel').waitFor();await capture('detalle-movil');
     await checkOutline('detalle móvil');

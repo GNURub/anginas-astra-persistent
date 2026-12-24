@@ -6,13 +6,17 @@ const output=path.resolve(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(output,f),'utf8');
 const readData=f=>read('datos/'+f);
 const data=f=>JSON.stringify(JSON.parse(readData(f))).replaceAll('<','\\u003c');
-const js=['antisepticos','ensayos','simulador','sensibilidad','modelo3d','interfaz'].map(f=>read('src/'+f+'.js')).join('\n').replaceAll('\r\n','\n');
+const js=['espray','antisepticos','ensayos','simulador','sensibilidad','modelo3d','vista_espray','interfaz'].map(f=>read('src/'+f+'.js')).join('\n').replaceAll('\r\n','\n');
 const font=fs.readFileSync(path.join(output,'datos','tipografia.woff2')).toString('base64');
 const css=read('src/panel.css').replace('/*FONT*/',()=>font);
 const content={
   STYLE:css, REPORTS:data('resultados.json'), VISITS:data('visitas.json'), CROSS:data('sensibilidad.json'), CROSSCSV:readData('sensibilidad.csv'),
   MOLECULES:data('conformaciones.json'), CIMA:data('cima.json'), ENERGY:readData('energias.csv'), RESCUE:readData('rescate.csv'),
   CHXCSV:readData('clorhexidina-escenarios.csv'),
+  SPRAY:JSON.stringify(JSON.parse(readData('espray.json')).grid.map(({id,day,rho,t,r})=>
+    ({id,day,rho,observed:t.observed,t:t.interval,r:r.interval}))),
+  SPRAYCSV:readData('espray.csv'), SPRAYCIMA:data('espray-cima.json'),
+  ZEROES:readData('espray-dolor-cero.csv'), AGES:readData('espray-edad.csv'),
   CSV:readData('resultados.csv'), SALIVA:data('saliva.json'), SALIVACSV:readData('saliva.csv'),
   LICENSE:readData('FUENTE.txt'), SCRIPTS:js,
   HASH:createHash('sha256').update('\n'+js+'\n').digest('base64')

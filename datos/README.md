@@ -6,7 +6,7 @@
 
 | Archivo | Contenido |
 | --- | --- |
-| [Comparaciones](comparaciones.json) | Exportación de [ensayos.js](../src/ensayos.js) y [antisepticos.js](../src/antisepticos.js). `base` contiene las 30 filas. `refs` de cada fila enlaza con `sources`. `labels` identifica los registros españoles por número de autorización. |
+| [Comparaciones](comparaciones.json) | Exportación de [ensayos.js](../src/ensayos.js) y [antisepticos.js](../src/antisepticos.js). `base` contiene las 31 filas. `refs` de cada fila enlaza con `sources`. `labels` identifica los registros españoles por número de autorización. |
 | [CIMA](cima.json) | Selección de la [AEMPS](https://cima.aemps.es/cima/publico/home.html). Los números de registro identifican medicamentos. Los códigos nacionales de `presentaciones` identifican envases concretos comercializados. |
 | [Estructuras](pubchem.json) | Identificadores CID, fórmulas moleculares y SMILES de [PubChem](https://pubchem.ncbi.nlm.nih.gov/). Los cambios de forma química o estereoquímica se documentan en [moleculas.py](../src/moleculas.py). |
 
@@ -16,7 +16,7 @@ Las filas del primer archivo se dividen en series de resultados y puntos de medi
 - `mean` usa media, desviación estándar y tamaño por grupo. `invert` invierte el signo si una puntuación menor favorece a la primera opción.
 - `adjusted` usa la diferencia ajustada, su error estándar y el intervalo publicado. `derived` marca errores estándar aproximados a partir de los límites publicados.
 - Las series vacías se conservan cuando falta información suficiente para simular una comparación. En ese caso, `n: 0` significa que no se asigna un tamaño muestral a una estimación.
-- `antiseptic` selecciona la vista de antisépticos. `catalog` distingue las fichas españolas sin contraste modelado. `indirect` indica una fórmula o comparador distinto de la referencia española en esta ampliación. `contextOnly` señala el espray de clorhexidina y bencidamina, incluido únicamente para explicar los estudios. Un enlace de CIMA identifica un producto relacionado y no implica equivalencia entre marcas.
+- `antiseptic` selecciona la vista de antisépticos. `catalog` distingue las fichas españolas sin contraste modelado. `indirect` indica una fórmula o comparador distinto de la referencia española en esta ampliación. `sprayStudy` identifica los ensayos del espray combinado por separado. El valor `viral` indica faringitis de probable origen vírico y `strep` corresponde a estreptococo A confirmado. Un enlace de CIMA identifica un producto relacionado y no implica equivalencia entre marcas.
 
 ## Resultados reproducibles
 
@@ -26,7 +26,11 @@ Los CSV clínicos están en UTF-8 con marca de orden de bytes, separador de punt
 | --- | --- |
 | [Hipótesis de clorhexidina y lidocaína](clorhexidina-escenarios.csv) | Una de las 15 hipótesis sobre el alivio completo a las dos horas. Son supuestos condicionales. |
 | [ARN salival CSV](saliva.csv) · [JSON](saliva.json) | Un contraste de un enjuague frente al agua. Se combinan tres opciones, tres controles y dos umbrales para obtener 18 estimaciones dependientes entre sí. |
-| [Resultados CSV](resultados.csv) · [JSON](resultados.json) | Una de las 55 mediciones. La tabla presenta la diferencia observada o ajustada y el intervalo simulado del efecto medio. El detalle se abre en el modo de ensayos virtuales. |
+| [Resultados CSV](resultados.csv) · [JSON](resultados.json) | Una de las 63 mediciones. La tabla presenta la diferencia observada o ajustada y el intervalo simulado del efecto medio. El detalle se abre en el modo de ensayos virtuales. |
+| [Espray de bencidamina y clorhexidina CSV](espray.csv) · [JSON](espray.json) | Un contraste de los 32 escenarios, con sus supuestos y resultados. Hay ocho que figuran también en el CSV general. |
+| [Límites de dolor cero](espray-dolor-cero.csv) | Cuatro intervalos de recuentos compatibles, uno por grupo y visita de seguimiento en el ensayo de probable origen vírico. |
+| [Sensibilidad por edad](espray-edad.csv) | 124 pares de límites para la diferencia en adultos, con 62 supuestos por día sobre el número de menores. |
+| [Cruce de medicamentos de CIMA](espray-cima.json) | Consultas por principio activo y números de registro de medicamentos sin receta comercializados el 24 de diciembre de 2026. Abarca todas las vías únicamente para comprobar coincidencias. |
 | [Visitas](visitas.json) | Una serie de respuestas acumulativas con una distribución inicial determinada. Cada meta contiene el número de réplicas en que se alcanzó por primera vez en cada control. El último elemento de cada lista cuenta las que no llegaron a la meta. |
 | [Antibacterianos CSV](sensibilidad.csv) · [JSON](sensibilidad.json) | Cada uno de 28 solapamientos posibles entre la respuesta estricta hasta el tercer día y el uso de antibacterianos sistémicos en TH0705. |
 | [Rescate CSV](rescate.csv) | Cada uno de 234 solapamientos posibles entre la resolución clínica tras cuatro días y el uso registrado de paracetamol de rescate durante el seguimiento de EudraCT 2013-002970-32. |
@@ -48,6 +52,20 @@ En el [ensayo frente a placebo](https://www.researchgate.net/profile/Zourabichvi
 La figura 5 da cuatro porcentajes de alivio por grupo. El código de [sensibilidad](../src/sensibilidad.js) examina todos los denominadores enteros hasta los totales originales. Si cada porcentaje es una proporción simple redondeada a una décima, con las cuatro categorías excluyentes y exhaustivas, solo encajan 23, 32, 41 y 6 respuestas sobre 102 en el grupo de la pastilla y 8, 28, 52 y 13 sobre 101 con placebo. Se trata de una reconstrucción condicional. Asignando entre 0 y 4 respuestas completas adicionales al primer grupo y entre 0 y 2 al segundo se obtienen 15 supuestos, con los denominadores originales. El rango resultante de 12,0 a 17,7 pp describe las posibilidades aritméticas y es diferente de los intervalos modelados de cada hipótesis.
 
 En los registros de [pastillas](https://clinicaltrials.gov/study/NCT03095521?tab=results) y [espráis](https://clinicaltrials.gov/study/NCT03095508?tab=results) se publicaron los denominadores y porcentajes sin dolor al día 4. En cada caso existe un único numerador entero compatible con el redondeo a dos decimales. Se obtienen 97/115 frente a 82/112 y 102/114 frente a 87/115. La mejoría de intensidad se analiza por separado y puede usar otra población de análisis. El tiempo medio hasta la desaparición de los síntomas solo está disponible en subconjuntos, con seguimiento limitado, y no se extrapola a quienes permanecen enfermos.
+
+### Espray de bencidamina y clorhexidina
+
+[Modelo y datos de partida](../src/espray.js) · [Verificación numérica](../src/verificar_espray.py) · [Vista interactiva](https://gnurub.github.io/anginas-astra-persistent/#infeccion/bencidamina-clorhexidina)
+
+Los tamaños de grupo finales se aplican a cada visita. En la [faringitis de probable origen vírico](https://pubmed.ncbi.nlm.nih.gov/21086279/) se transcribieron las medias y desviaciones del dolor del texto junto a la figura 1. Participaron personas de 17 a 81 años y ambos grupos tomaron paracetamol. En el [ensayo de estreptococo A](https://doi.org/10.1017/S0022215111000065) se usó la tabla III, que mide la salud general en una escala de 0 (mejor) a 10 (peor). Ambos grupos recibieron penicilina V. Los estudios admitieron menores y cada uno dejó fuera del análisis a 24 personas.
+
+En cada visita se contrasta la puntuación del placebo menos la del espray. Para comparar la mejoría, se resta a esa cifra la diferencia inicial entre grupos. Con desviaciones s₀ y s₁, la desviación del cambio es √(s₀² + s₁² − 2ρs₀s₁). Como la correlación no está publicada se consideran siete supuestos comunes a las dos ramas, de −1 a 1. El valor inicial de 0,5 es ilustrativo. Las visitas se analizan de forma independiente y el modelo normal no trunca la escala individual.
+
+Dos estudios por dos visitas por ocho cálculos dan 32 escenarios. Cada escenario utiliza 100.000 muestras del efecto medio y 100.000 réplicas, con semilla de base 24122026. Solo los ocho contrastes de puntuación final o cambio con ρ = 0,5 entran en la tabla general. El verificador opcional usa SciPy para integrar por separado las distribuciones t. En el ensayo de probable origen vírico, el artículo informa de p = 0,002 al día 7, mientras que la prueba de Welch simple para esa visita da un valor mucho menor. Se describen medidas repetidas y no hay datos individuales para resolver la discrepancia.
+
+**Dolor cero.** Con n participantes, media m, desviación s y k ceros, la suma de cuadrados cumple (n−1)s² ≥ nkm²/(n−k). Se permiten desviaciones por redondeo de 0,005 y se aplica el límite superior de la escala. Se verifica la factibilidad de cada recuento en una escala continua de 0 a 10 y se comprueba que el entero siguiente excede la dispersión publicada.
+
+**Edad.** Para k menores en una rama de n participantes, la media adulta puede apartarse de la global como máximo s√((n−1)k/(n(n−k))). Se aplican también las restricciones de la escala y el redondeo. La edad mínima de 17 años en ambos sexos implica al menos dos menores. El límite superior conservador de 63 se deduce de la varianza por sexo y el umbral de 18 años. Cada escenario contempla todos los repartos posibles entre los dos grupos. Las cotas son por visita y no representan intervalos de confianza, recuentos reales ni estimaciones para la población española.
 
 ### Recuento de ARN en saliva
 

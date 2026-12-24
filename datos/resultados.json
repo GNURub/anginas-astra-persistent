@@ -1785,6 +1785,158 @@
       "ref": 0
     }
   },
+  "chx-ben-viral-3-cambio-0.5": {
+    "t": {
+      "id": "chx-ben-viral-3-cambio-0.5",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 1.8099999999999996,
+      "mean": 1.8111420237264046,
+      "median": 1.8116755564498828,
+      "interval": [
+        1.3899163439292008,
+        2.2345785409386294
+      ],
+      "sd": 0.2151762375971764,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "chx-ben-viral-3-cambio-0.5",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 1.8099999999999996,
+      "mean": 1.8109160694374205,
+      "median": 1.8107556303355201,
+      "interval": [
+        1.2397334353439655,
+        2.382602137555807
+      ],
+      "sd": 0.28972561840348915,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    }
+  },
+  "chx-ben-viral-7-cambio-0.5": {
+    "t": {
+      "id": "chx-ben-viral-7-cambio-0.5",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 1.83,
+      "mean": 1.8297049128560754,
+      "median": 1.829616278998132,
+      "interval": [
+        1.420153515956015,
+        2.2398969006289065
+      ],
+      "sd": 0.20951185458653893,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "chx-ben-viral-7-cambio-0.5",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 1.83,
+      "mean": 1.8300559860576777,
+      "median": 1.829701342665948,
+      "interval": [
+        1.2721568592477657,
+        2.388337257517335
+      ],
+      "sd": 0.2836951019605442,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    }
+  },
+  "chx-ben-viral-3-final": {
+    "t": {
+      "id": "chx-ben-viral-3-final",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 2.1599999999999993,
+      "mean": 2.1604623515195596,
+      "median": 2.1600094437107584,
+      "interval": [
+        1.8083596253089442,
+        2.5098814705181
+      ],
+      "sd": 0.17866900636375832,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "chx-ben-viral-3-final",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 2.1599999999999993,
+      "mean": 2.160668461621268,
+      "median": 2.161027320031931,
+      "interval": [
+        1.6837462878843148,
+        2.633316330996042
+      ],
+      "sd": 0.24110384972095256,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    }
+  },
+  "chx-ben-viral-7-final": {
+    "t": {
+      "id": "chx-ben-viral-7-final",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 2.1799999999999997,
+      "mean": 2.179622099553052,
+      "median": 2.178963998581543,
+      "interval": [
+        1.855426376761037,
+        2.5048445125663013
+      ],
+      "sd": 0.1651327716312934,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "chx-ben-viral-7-final",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 2.1799999999999997,
+      "mean": 2.1805207063248764,
+      "median": 2.180978393407471,
+      "interval": [
+        1.7425508345774345,
+        2.6173793226225373
+      ],
+      "sd": 0.2223939581057813,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    }
+  },
   "flu-ac": {
     "t": {
       "id": "flu-ac",
@@ -1859,6 +2011,158 @@
       "over0": 0.74922,
       "overRef": 0.41952,
       "ref": 10
+    }
+  },
+  "chx-ben-strep-3-cambio-0.5": {
+    "t": {
+      "id": "chx-ben-strep-3-cambio-0.5",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 1.4099999999999993,
+      "mean": 1.4103082800553393,
+      "median": 1.4107035028361388,
+      "interval": [
+        0.9667296710220992,
+        1.8526929674073302
+      ],
+      "sd": 0.22580731872013418,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "chx-ben-strep-3-cambio-0.5",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 1.4099999999999993,
+      "mean": 1.4088876162707638,
+      "median": 1.4099304266415036,
+      "interval": [
+        0.8290776135706887,
+        1.990372274672499
+      ],
+      "sd": 0.29748774379842163,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    }
+  },
+  "chx-ben-strep-7-cambio-0.5": {
+    "t": {
+      "id": "chx-ben-strep-7-cambio-0.5",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 1.1999999999999993,
+      "mean": 1.2003232251451599,
+      "median": 1.201711686994909,
+      "interval": [
+        0.7502657535759636,
+        1.646803185731537
+      ],
+      "sd": 0.2285238742268937,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "chx-ben-strep-7-cambio-0.5",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 1.1999999999999993,
+      "mean": 1.2006442596901472,
+      "median": 1.1999245429856973,
+      "interval": [
+        0.6053863181928754,
+        1.795557838901663
+      ],
+      "sd": 0.302398459795917,
+      "over0": 0.99997,
+      "overRef": 0.99997,
+      "ref": 0
+    }
+  },
+  "chx-ben-strep-3-final": {
+    "t": {
+      "id": "chx-ben-strep-3-final",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 1.3899999999999997,
+      "mean": 1.3899935148056544,
+      "median": 1.389748704286222,
+      "interval": [
+        1.0005931375936392,
+        1.7800500847984586
+      ],
+      "sd": 0.19821969248863136,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "chx-ben-strep-3-final",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 1.3899999999999997,
+      "mean": 1.3890900094450749,
+      "median": 1.3883565916157388,
+      "interval": [
+        0.8771676598085114,
+        1.901019280481832
+      ],
+      "sd": 0.2606694649635225,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    }
+  },
+  "chx-ben-strep-7-final": {
+    "t": {
+      "id": "chx-ben-strep-7-final",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 1.1800000000000002,
+      "mean": 1.179520209860388,
+      "median": 1.178799361594835,
+      "interval": [
+        0.7833946864092949,
+        1.5784227689992816
+      ],
+      "sd": 0.20246787400388022,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "chx-ben-strep-7-final",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 1.1800000000000002,
+      "mean": 1.1797638405049309,
+      "median": 1.1799268164368195,
+      "interval": [
+        0.6562231001518858,
+        1.7082361739728673
+      ],
+      "sd": 0.2678974382659971,
+      "over0": 0.99999,
+      "overRef": 0.99999,
+      "ref": 0
     }
   },
   "angal-tss": {

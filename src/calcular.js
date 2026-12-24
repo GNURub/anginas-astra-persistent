@@ -69,3 +69,32 @@ const timing=base.filter(r=>['resol','flu'].includes(r.id)).flatMap(row=>row.ser
   [.5,1].map(prior=>({id:row.id,outcome:s.label,reference:sources[row.refs[0]][2],...Motor.milestones(s.points,{prior})}))));
 fs.writeFileSync(path.join(folder,'visitas.json'),JSON.stringify(timing,null,2)+'\n');
 console.log('Simulación conjunta de controles, tres series y dos supuestos previos.');
+
+// Los ocho contrastes de referencia ya están en el CSV general del panel.
+// Las otras correlaciones son análisis de sensibilidad de los mismos ensayos.
+{
+  const E=require('./espray.js');
+  const writeData=(name,value)=>fs.writeFileSync(path.join(folder,name),value);
+  const writeCSV=(name,rows)=>writeData(name,'\uFEFF'+rows.map(r=>r.map(quote).join(';')).join('\r\n')+'\r\n');
+  const grid=[],table=[['poblacion_original_con_posibles_menores','tratamiento_comun','resultado_sobre_10','dia','analisis','correlacion_supuesta','n_espray','n_placebo','ventaja_puntos','efecto_p025','efecto_p975','replica_p025','replica_p975','n_por_brazo_simulado','iteraciones_por_modelo','semilla','fuente','alcance']];
+  for(const id of E.studyIds)for(const day of E.days)for(const rho of [null,...E.correlations]){
+    const e=E.endpoint(id,day,rho),data=E.arms[id];
+    const {t,r}=summary[e.id]||{t:Motor.simulate(e).result,r:Motor.simulate(e,{predictive:true}).result};
+    grid.push({id,day,rho,e,t,r});
+    const mode=rho===null?'Diferencia en el control':'Diferencia de mejorías desde el inicio';
+    table.push([data.title,data.background,data.outcome,day,mode,rho??'No se utiliza',...data.n,t.observed,...t.interval,...r.interval,r.size,t.runs,t.seed,data.source,'Espray de bencidamina con clorhexidina frente a espray placebo. No mide la eliminación del patógeno ni compara con cetilpiridinio. '+data.note]);
+  }
+  const zeros=[['dia','grupo','n','minimo_sin_dolor','maximo_sin_dolor','interpretacion']];
+  for(const day of E.days)E.painFree(day).forEach(({n,min,max},i)=>{
+    zeros.push([day,i?'Placebo + paracetamol':'Bencidamina y clorhexidina + paracetamol',n,min,max,'Límites matemáticos a partir de media, DE muestral, n y escala continua de 0 a 10. Se desconocen los recuentos reales.']);
+  });
+  writeCSV('espray-dolor-cero.csv',zeros);
+  const age=[['dia','menores_hipoteticos','cota_inferior_adultos','cota_superior_adultos','alcance']];
+  for(const day of E.days)for(let n=2;n<=E.maxTeens;n++){
+    const {lo,hi}=E.adultBounds(day,n);
+    age.push([day,n,lo,hi,'Cotas exteriores condicionales de la diferencia de medias en la muestra adulta. No son intervalos de confianza ni recuentos reales.']);
+  }
+  writeCSV('espray.csv',table);writeCSV('espray-edad.csv',age);
+  writeData('espray.json',JSON.stringify({arms:E.arms,grid},null,2)+'\n');
+  console.log(grid.length,'escenarios para el espray de bencidamina y clorhexidina.');
+}

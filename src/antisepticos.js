@@ -1,6 +1,7 @@
 /* Ampliación del catálogo. La marca sirve para comprobar la situación en
    España y no identifica necesariamente el producto administrado en el ensayo. */
 function incluirAntisepticos({base,sources,labels,mean,rate,adj}) {
+  const sprayStudy=typeof module!=='undefined'&&module.exports?require('./espray.js'):Espray;
   const benz='Clorhexidina + benzocaína';
   const enox=benz+' + enoxolona';
   const lido='Clorhexidina + lidocaína';
@@ -46,10 +47,12 @@ function incluirAntisepticos({base,sources,labels,mean,rate,adj}) {
       'https://cdn.clinicaltrials.gov/large-docs/08/NCT03095508/Prot_000.pdf#page=11'],
     tripleUK:['McNally et al. · 2012','Pastilla triple del Reino Unido. Tabla 2 y apartado sobre el primer alivio al menos moderado. La cantidad de lidocaína difiere de la española.',
       'https://www.frontierspartnerships.org/journals/journal-of-pharmacy-pharmaceutical-sciences/articles/10.18433/j31309/pdf#page=6'],
-    clorViral:['Cingi et al. · Faringitis vírica','Espray de clorhexidina y bencidamina frente a placebo. Ambos grupos recibieron paracetamol. Dolor y calidad de vida.',
-      'https://pubmed.ncbi.nlm.nih.gov/21086279/'],
+    clorViral:['Cingi et al. · Faringitis de probable origen vírico','Espray de clorhexidina y bencidamina frente a placebo. Ambos grupos recibieron paracetamol. Dolor y calidad de vida.',
+      sprayStudy.arms.viral.source],
+    clorViralDatos:['Dolor en faringitis · Texto completo','Cingi et al., 2010. Medias y desviaciones del dolor en los resultados junto a la figura 1.',sprayStudy.arms.viral.paper],
     clorEstrep:['Cingi et al. · Estreptococo A','Clorhexidina y bencidamina como complemento de penicilina en faringoamigdalitis estreptocócica.',
-      'https://pubmed.ncbi.nlm.nih.gov/21310101/'],
+      sprayStudy.arms.strep.source],
+    clorEstrepDatos:['Salud general · Texto completo','Cingi et al., 2011. Tabla III sobre el estado de salud subjetivo en los días 3 y 7.',sprayStudy.arms.strep.paper],
     saliva:['Ferrer et al. · 2021','Ensayo aleatorizado en cinco hospitales españoles. ARN de SARS-CoV-2 en saliva tras enjuagues. La figura 5 compara los cambios respecto al inicio.',
       'https://www.nature.com/articles/s41598-021-03461-y'],
     salivaTabla:['Ferrer et al. · Tabla suplementaria 1','Valores publicados de 58 participantes con cuatro medidas válidas. Hay discrepancias de tiempos y porcentajes entre el artículo y este anexo.',
@@ -127,18 +130,36 @@ function incluirAntisepticos({base,sources,labels,mean,rate,adj}) {
         points:[rate('triple-alivio','Hasta 2 h',64,39,62,13)]}
     ]
   });
-  base.push({
-    id:'clorhexidina-bencidamina',group:'foreign',antiseptic:true,combo:true,indirect:true,contextOnly:true,
-    a:'Clorhexidina + bencidamina',b:'Espray placebo',form:'Espray',cause:'Faringitis vírica o por estreptococo A',n:0,
-    question:'Dos ensayos',scope:'Contexto internacional',
-    summary:'La combinación se estudió como complemento de otro tratamiento. No se localizó como fórmula fija sin receta en la selección española.',
-    population:'En faringitis vírica hubo 164 personas evaluables y ambos grupos tomaron paracetamol. En un segundo estudio con estreptococo A, 147 pacientes recibieron penicilina además del espray activo o del placebo.',
-    measurement:'En el primer estudio se registró menos dolor los días 3 y 7 con el espray activo. En el segundo mejoraron los signos clínicos con la combinación añadida a la penicilina.',
-    evidence:'Se describen como contexto. La muestra del ensayo de faringitis vírica incluía menores de edad y no tenemos un resultado separado para adultos. El ensayo bacteriano no permite estimar la recuperación sin antibiótico.',
-    caveat:'Estos resultados no demuestran eliminación del patógeno y no se aplican a la combinación de bencidamina y cetilpiridinio.',
-    safety:'No mezcles productos para reproducir el espray. Si se confirma faringitis por estreptococo A, se necesita un antibiótico prescrito.',
-    refs:['clorViral','clorEstrep','cdc'],mols:['chx','ben'],cima:[],series:[]
-  });
+  // Se conservan las poblaciones separadas. El enlace anterior abre el ensayo
+  // vírico, sin que la penicilina ni el desenlace del otro estudio se mezclen.
+  for(const study of sprayStudy.studyIds){
+    const data=sprayStudy.arms[study],viral=study==='viral';
+    const group=viral?'viral':'bacterial',symptom=viral?'dolor':'malestar';
+    const measurement='Puntuación de '+symptom+' de 0 a 10. Cero representa '+(viral?'ausencia de dolor':'el mejor estado de salud')+'. Se resta la media del espray a la del placebo.';
+    const scope=(viral?'Probable origen vírico · Con paracetamol':'Estreptococo A · Con penicilina V')+' · Espray de otro país';
+    const summary=viral?'Ambos grupos tomaron paracetamol. Se evaluó el dolor en personas de 17 a 81 años.':'Ambos grupos recibieron penicilina V. Se evaluó el malestar general, sin aislar el dolor de garganta.';
+    const warning=viral?'El valor p del día 7 difiere del que se obtiene al comparar las medias de esa visita por separado. Los intervalos son exploratorios.':'La tabla III mide la salud general. La combinación se probó con antibiótico y se desconoce el resultado sin él.';
+    const row={
+      id:sprayStudy.rowIds[study],group,antiseptic:true,combo:true,indirect:true,sprayStudy:study,
+      a:'Clorhexidina + bencidamina',b:'Espray placebo',form:'Espray',cause:data.title,n:data.n[0]+data.n[1],
+      aliases:'Bencidamina + clorhexidina bencidamina y clorhexidina clorhexidina y bencidamina bencidamina clorhexidina clorhexidina bencidamina Cingi '+data.background,
+      question:viral?'Alivio del dolor':'Mejoría general',scope,summary,
+      population:'Ensayo en Turquía. '+data.note+(viral?' Los dos grupos tomaron paracetamol.':' Prueba rápida positiva para estreptococo A.'),
+      measurement,evidence:warning+' Se excluyeron del análisis final 24 personas. El ensayo admitió menores y no publicó un cálculo exclusivo para adultos.',
+      caveat:'La comparación con placebo no mide la eliminación del patógeno ni la ventaja de cambiar el cetilpiridinio. La correlación supuesta para la mejoría es 0,5 en la tabla. '+warning,
+      safety:(viral?'':'El estreptococo A confirmado requiere antibiótico prescrito. ')+'No se identificó el espray combinado sin receta en España. Evita mezclar antisépticos.',
+      refs:[...(viral?['clorViral','clorViralDatos']:['clorEstrep','clorEstrepDatos','cdc']),'antiseptic','euro'],
+      mols:['chx','ben'],cima:[],
+      series:[
+        {label:viral?'Mejoría del dolor':'Mejoría del malestar',axis:'Disminución del '+symptom+' desde el inicio. Más es mejor.',
+          description:'A la diferencia de '+symptom+' entre grupos se le descuenta la diferencia inicial. El cambio se calcula con las medias publicadas y su dispersión depende de la correlación supuesta.',
+          points:sprayStudy.days.map(day=>sprayStudy.endpoint(study,day,sprayStudy.defaultRho))},
+        {label:viral?'Dolor en cada visita':'Malestar en cada visita',axis:data.outcome+' en cada visita. Menos es mejor.',
+          description:measurement,points:sprayStudy.days.map(day=>sprayStudy.endpoint(study,day))}
+      ]
+    };
+    base.splice(base.findLastIndex(r=>r.group===group)+1,0,row);
+  }
   const fichaLocal=(id,a,form,cima,mols,summary,evidence,extra={})=>{
     base.push({id,group:'catalog',antiseptic:true,catalog:true,combo:mols.length>1,a,form,cima,mols,summary,evidence,
       b:'',n:0,cause:'Sin comparación clínica aplicable',question:form,refs:cima.map(ficha),series:[],

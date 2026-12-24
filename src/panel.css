@@ -880,3 +880,57 @@ main>section{scroll-margin-block-start:180px}
  .antiContext h2{font-size:16px}
  .antiContext>span{display:none}
 }
+
+/* Espray de bencidamina y clorhexidina */
+label.rhoChoice{margin-top:10px;justify-content:space-between;color:var(--muted)}
+.rhoChoice select{flex:none}
+#espray .visitcontrols{margin:18px 0 0}
+#espray .visitcontrols select{width:100%}
+#espray .notice{max-width:none;margin-top:18px}
+#espray .crosslayout>div{min-width:0}
+#espray output{font-weight:710;color:var(--violet-ink)}
+#espray .spread label{font-size:15px;font-weight:625}
+#espray .spTable thead th+th{text-align:right}
+#espray .spTable{max-width:620px}
+#espray .spTable th,#espray .spTable td{padding:10px 7px;font-size:15px}
+#spObserved tbody td:last-child{color:var(--violet-ink);font-weight:710}
+#espray .spAgeLabel,#spTeens,#espray details button{max-width:580px}
+#espray .spAgeLabel,#espray details button{margin-top:15px}
+#espray details button{white-space:normal;text-align:left;max-width:100%}
+#espray .rowactions a{font-size:15px}
+#espray .rowactions button{white-space:normal;text-align:left}
+#spRhoBlock{margin-top:14px}
+#espray #spRhoHelp{margin-top:0}
+#spResult{margin-top:19px}
+.spEstimate{display:grid;grid-template-columns:52px minmax(0,1fr) 113px;gap:14px;align-items:center;font-size:15px}
+.spEstimate>span:last-child{text-align:right;white-space:nowrap}
+.spEstimate strong{font-weight:630}
+.spLegend{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:610;color:var(--muted)}
+.spTrack{position:relative;height:1px;margin-block:36px 12px;background:var(--line)}
+.spTrack span,.spTrack b,.spTrack i{position:absolute;display:block}
+.spTrack span,.spTrack b{transform:translateX(-50%)}
+.spTrack span{bottom:8px;color:var(--violet-ink);font-weight:710}
+.spTrack i{height:5px;top:-2px;border-radius:4px;background:var(--violet)}
+.spTrack b{top:-7px;border-radius:50%;border:2px solid white;width:15px;height:15px;background:var(--violet)}
+.spEstimate:not(.spLegend)>:is(strong,span){align-self:end;margin-bottom:1px}
+.spScale div{grid-column:2;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.spScale span{width:0;display:grid;justify-content:center}
+.spScale span:first-child{justify-content:start}
+.spScale span:last-child{justify-content:end}
+#espray .crosslayout{border-bottom:0;margin-bottom:0}
+@media(prefers-reduced-motion:no-preference){
+ .spTrack i{animation:spSpread .3s var(--ease)}
+ @keyframes spSpread{from{transform:scaleX(.4);opacity:.45}to{transform:scaleX(1);opacity:1}}
+}
+@media(min-width:701px) and (max-width:960px),(max-width:460px){
+ #espray .spTable th,#espray .spTable td{padding:9px 3px;font-size:13px}
+ .spEstimate{grid-template-columns:40px minmax(0,1fr) 91px;gap:9px;font-size:13px}
+ .spLegend{font-size:12px}
+ #espray .crosslayout{grid-template-columns:1fr}
+ #espray .crossdetail{border-top:1px solid var(--line);padding-top:20px}
+}
+@media print{
+ #espray .rowactions,#espray .textbtn{display:none}
+ .spEstimate,#espray .spTable{break-inside:avoid}
+ .spTrack :is(i,b){print-color-adjust:exact}
+}

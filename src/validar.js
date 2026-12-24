@@ -27,8 +27,39 @@ assert.equal(new Set(rows.map(e=>e.id)).size,rows.length);
 assert.equal(Object.keys(stats).length,rows.length);
 assert.deepEqual(new Set(drugs.map(d=>d.nregistro)),new Set(Object.keys(labels)));
 assert.deepEqual(new Set(base.flatMap(r=>r.cima)),new Set(Object.keys(labels)));
-assert.equal(base.filter(r=>r.antiseptic).length,18);
-assert.equal(base.filter(r=>r.mols.includes('chx')).length,8);
+assert.equal(base.filter(r=>r.antiseptic).length,19);
+assert.equal(base.filter(r=>r.mols.includes('chx')).length,9);
+const Espray=require('./espray.js');
+const spray=require('../datos/espray.json');
+const registry=require('../datos/espray-cima.json');
+assert.deepEqual(spray.arms,Espray.arms);
+assert.equal(spray.grid.length,32);
+assert.equal(new Set(spray.grid.map(z=>z.e.id)).size,32);
+for(const [id,expected] of [['viral',[1.81,1.83,2.16,2.18]],['strep',[1.41,1.20,1.39,1.18]]]){
+  const row=base.find(r=>r.id===Espray.rowIds[id]);
+  assert.equal(row.group,id==='viral'?'viral':'bacterial');
+  assert.equal(row.sprayStudy,id);
+  assert.equal(row.n,Espray.arms[id].n.reduce((a,b)=>a+b));
+  assert.equal(sources[row.refs[0]][2],Espray.arms[id].source);
+  const pts=row.series.flatMap(s=>s.points);
+  assert.equal(pts.length,4);
+  for(const [i,p] of pts.entries())approx(Motor.observed(p),expected[i],1e-8);
+  for(const day of Espray.days)for(const rho of [null,...Espray.correlations]){
+    const z=spray.grid.find(x=>x.id===id&&x.day===day&&x.rho===rho);
+    assert.deepEqual(z.e,Espray.endpoint(id,day,rho));
+    const {e,t,r}=z;
+    assert.equal(t.id,e.id);
+    assert.equal(r.id,e.id);
+    if(rho===null||rho===Espray.defaultRho){
+      assert.deepEqual(pts.find(p=>p.id===e.id),e);
+      assert.deepEqual(clinical[e.id],{t,r});
+    }else assert.ok(!clinical[e.id]);
+  }
+}
+const {bencidamina,clorhexidina}=registry.busquedas;
+for(const reg of [bencidamina,clorhexidina])assert.equal(reg.total,new Set(reg.nregistro).size);
+assert.deepEqual(bencidamina.nregistro.filter(n=>clorhexidina.nregistro.includes(n)),registry.interseccion);
+assert.deepEqual(registry.interseccion,[]);
 for(const row of base) {
   if(row.catalog)assert.ok(!row.series.length&&!row.b&&row.cima.length&&row.evidence);
   if(!row.cima.length)assert.ok(row.indirect&&row.safety&&row.scope);
@@ -117,7 +148,7 @@ assert.equal(Motor.countAbove([1,2,2,3,4],2),2);
 assert.throws(()=>Motor.simulate(rows[0],{size:0}));
 assert.throws(()=>Motor.validate({...rows[0],a:{n:2,sd:-1,mean:1}}));
 assert.equal(base.filter(r=>r.catalog).length,8);
-assert.deepEqual(base.filter(r=>!r.series.length&&!r.catalog).map(r=>r.id),['agregar','dual','clorhexidina-bencidamina']);
+assert.deepEqual(base.filter(r=>!r.series.length&&!r.catalog).map(r=>r.id),['agregar','dual']);
 approx(stats['clor-AUC'].t.observed,(1694.6-1339.7)/120,1e-10);
 for(const [id,n,a,m,b] of [['angal-tss',115,97,112,82],['angal-s-tss',114,102,115,87],['triple-alivio',64,39,62,13]]){
   const pt=rows.find(e=>e.id===id);

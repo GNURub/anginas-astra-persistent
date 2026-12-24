@@ -1,0 +1,1984 @@
+{
+  "arms": {
+    "viral": {
+      "n": [
+        80,
+        84
+      ],
+      "title": "Faringitis de probable origen vírico",
+      "background": "Paracetamol",
+      "outcome": "Dolor de garganta",
+      "scale": 10,
+      "initial": [
+        [
+          7.41,
+          1.49
+        ],
+        [
+          7.76,
+          1.51
+        ]
+      ],
+      "visits": {
+        "3": [
+          [
+            4.15,
+            1.2
+          ],
+          [
+            6.31,
+            1.06
+          ]
+        ],
+        "7": [
+          [
+            2.83,
+            1.09
+          ],
+          [
+            5.01,
+            0.99
+          ]
+        ]
+      },
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21086279/",
+      "paper": "https://www.academia.edu/35730927/Effects_of_chlorhexidine_benzydamine_mouth_spray_on_pain_and_quality_of_life_in_acute_viral_pharyngitis_a_prospective_randomized_double_blind_placebo_controlled_multicenter_study",
+      "note": "La selección fue clínica y participaron personas de 17 a 81 años. No hubo confirmación virológica. Se analizaron 164 de 188 personas."
+    },
+    "strep": {
+      "n": [
+        72,
+        75
+      ],
+      "title": "Estreptococo A confirmado",
+      "background": "Penicilina V",
+      "outcome": "Malestar general",
+      "scale": 10,
+      "initial": [
+        [
+          7.47,
+          1.46
+        ],
+        [
+          7.45,
+          1.48
+        ]
+      ],
+      "visits": {
+        "3": [
+          [
+            4.13,
+            1.16
+          ],
+          [
+            5.52,
+            1.21
+          ]
+        ],
+        "7": [
+          [
+            2.78,
+            1.06
+          ],
+          [
+            3.96,
+            1.36
+          ]
+        ]
+      },
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21310101/",
+      "paper": "https://www.academia.edu/90640492/Effect_of_chlorhexidine_gluconate_and_benzydamine_hydrochloride_mouth_spray_on_clinical_signs_and_quality_of_life_of_patients_with_streptococcal_tonsillopharyngitis_multicentre_prospective_randomised_double_blinded_placebo_controlled_study",
+      "note": "Los dos grupos tomaron penicilina V. Se evaluó el estado de salud general, de 0 (mejor) a 10 (peor). Se analizaron 147 de 171 personas. Se admitieron mayores de 15 y menores de 65 años."
+    }
+  },
+  "grid": [
+    {
+      "id": "viral",
+      "day": 3,
+      "rho": null,
+      "e": {
+        "id": "chx-ben-viral-3-final",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": true,
+        "a": {
+          "n": 80,
+          "mean": 4.15,
+          "sd": 1.2
+        },
+        "b": {
+          "n": 84,
+          "mean": 6.31,
+          "sd": 1.06
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-3-final",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 2.1599999999999993,
+        "mean": 2.1604623515195596,
+        "median": 2.1600094437107584,
+        "interval": [
+          1.8083596253089442,
+          2.5098814705181
+        ],
+        "sd": 0.17866900636375832,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-3-final",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 2.1599999999999993,
+        "mean": 2.160668461621268,
+        "median": 2.161027320031931,
+        "interval": [
+          1.6837462878843148,
+          2.633316330996042
+        ],
+        "sd": 0.24110384972095256,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 3,
+      "rho": -1,
+      "e": {
+        "id": "chx-ben-viral-3-cambio--1",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 3.26,
+          "sd": 2.69
+        },
+        "b": {
+          "n": 84,
+          "mean": 1.4500000000000002,
+          "sd": 2.5700000000000003
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-3-cambio--1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.8099999999999996,
+        "mean": 1.8103349594564537,
+        "median": 1.8105173128599175,
+        "interval": [
+          0.9948381997976081,
+          2.620358003540986
+        ],
+        "sd": 0.41462858628238713,
+        "over0": 0.99999,
+        "overRef": 0.99999,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-3-cambio--1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.8099999999999996,
+        "mean": 1.8094583828539044,
+        "median": 1.8111501982353506,
+        "interval": [
+          0.7053614846496868,
+          2.91248798761772
+        ],
+        "sd": 0.5628237112958855,
+        "over0": 0.99928,
+        "overRef": 0.99928,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 3,
+      "rho": -0.5,
+      "e": {
+        "id": "chx-ben-viral-3-cambio--0.5",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 3.26,
+          "sd": 2.3341165352226954
+        },
+        "b": {
+          "n": 84,
+          "mean": 1.4500000000000002,
+          "sd": 2.237029280094474
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-3-cambio--0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.8099999999999996,
+        "mean": 1.8087795602937788,
+        "median": 1.808601465631205,
+        "interval": [
+          1.0975172105737374,
+          2.5217303641978903
+        ],
+        "sd": 0.36273057581752666,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-3-cambio--0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.8099999999999996,
+        "mean": 1.808397134290858,
+        "median": 1.8077709509019846,
+        "interval": [
+          0.8480466812815903,
+          2.76456751012559
+        ],
+        "sd": 0.48823986410319586,
+        "over0": 0.99979,
+        "overRef": 0.99979,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 3,
+      "rho": 0,
+      "e": {
+        "id": "chx-ben-viral-3-cambio-0",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 3.26,
+          "sd": 1.9131387822110553
+        },
+        "b": {
+          "n": 84,
+          "mean": 1.4500000000000002,
+          "sd": 1.844911922016875
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-3-cambio-0",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.8099999999999996,
+        "mean": 1.8105347453239817,
+        "median": 1.809886297636921,
+        "interval": [
+          1.2274961927580101,
+          2.3969979048685146
+        ],
+        "sd": 0.2980424233775075,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-3-cambio-0",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.8099999999999996,
+        "mean": 1.8092142309097412,
+        "median": 1.8082290260516085,
+        "interval": [
+          1.0217882380607426,
+          2.597536896120156
+        ],
+        "sd": 0.40139100291598345,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 3,
+      "rho": 0.25,
+      "e": {
+        "id": "chx-ben-viral-3-cambio-0.25",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 3.26,
+          "sd": 1.663159643570033
+        },
+        "b": {
+          "n": 84,
+          "mean": 1.4500000000000002,
+          "sd": 1.6135055004554524
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-3-cambio-0.25",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.8099999999999996,
+        "mean": 1.8099375991265554,
+        "median": 1.8095353343457388,
+        "interval": [
+          1.3021123903902978,
+          2.3190410494041096
+        ],
+        "sd": 0.25952679472229273,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-3-cambio-0.25",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.8099999999999996,
+        "mean": 1.8095172126622443,
+        "median": 1.8102886221080579,
+        "interval": [
+          1.1210232937696096,
+          2.4939597496731163
+        ],
+        "sd": 0.3493498268202088,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 3,
+      "rho": 0.5,
+      "e": {
+        "id": "chx-ben-viral-3-cambio-0.5",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 3.26,
+          "sd": 1.368247053715081
+        },
+        "b": {
+          "n": 84,
+          "mean": 1.4500000000000002,
+          "sd": 1.3427955912945202
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-3-cambio-0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.8099999999999996,
+        "mean": 1.8111420237264046,
+        "median": 1.8116755564498828,
+        "interval": [
+          1.3899163439292008,
+          2.2345785409386294
+        ],
+        "sd": 0.2151762375971764,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-3-cambio-0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.8099999999999996,
+        "mean": 1.8109160694374205,
+        "median": 1.8107556303355201,
+        "interval": [
+          1.2397334353439655,
+          2.382602137555807
+        ],
+        "sd": 0.28972561840348915,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 3,
+      "rho": 0.75,
+      "e": {
+        "id": "chx-ben-viral-3-cambio-0.75",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 3.26,
+          "sd": 0.9889893831583836
+        },
+        "b": {
+          "n": 84,
+          "mean": 1.4500000000000002,
+          "sd": 1.0013990213696038
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-3-cambio-0.75",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.8099999999999996,
+        "mean": 1.8100722640112616,
+        "median": 1.8107538682844133,
+        "interval": [
+          1.5034289117780608,
+          2.1167328530518974
+        ],
+        "sd": 0.15711554231269134,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-3-cambio-0.75",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.8099999999999996,
+        "mean": 1.809481061787849,
+        "median": 1.8094062449898014,
+        "interval": [
+          1.391762217164389,
+          2.2285381071417154
+        ],
+        "sd": 0.2127108663082798,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 3,
+      "rho": 1,
+      "e": {
+        "id": "chx-ben-viral-3-cambio-1",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 3.26,
+          "sd": 0.2899999999999997
+        },
+        "b": {
+          "n": 84,
+          "mean": 1.4500000000000002,
+          "sd": 0.4500000000000001
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-3-cambio-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.8099999999999996,
+        "mean": 1.810231681031651,
+        "median": 1.8102989876690037,
+        "interval": [
+          1.6924068078002001,
+          1.9279053939277502
+        ],
+        "sd": 0.05995174247822967,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-3-cambio-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.8099999999999996,
+        "mean": 1.809880966218128,
+        "median": 1.8098106600201027,
+        "interval": [
+          1.6520739632112171,
+          1.96735971470509
+        ],
+        "sd": 0.08048874917836457,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 7,
+      "rho": null,
+      "e": {
+        "id": "chx-ben-viral-7-final",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": true,
+        "a": {
+          "n": 80,
+          "mean": 2.83,
+          "sd": 1.09
+        },
+        "b": {
+          "n": 84,
+          "mean": 5.01,
+          "sd": 0.99
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-7-final",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 2.1799999999999997,
+        "mean": 2.179622099553052,
+        "median": 2.178963998581543,
+        "interval": [
+          1.855426376761037,
+          2.5048445125663013
+        ],
+        "sd": 0.1651327716312934,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-7-final",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 2.1799999999999997,
+        "mean": 2.1805207063248764,
+        "median": 2.180978393407471,
+        "interval": [
+          1.7425508345774345,
+          2.6173793226225373
+        ],
+        "sd": 0.2223939581057813,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 7,
+      "rho": -1,
+      "e": {
+        "id": "chx-ben-viral-7-cambio--1",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 4.58,
+          "sd": 2.58
+        },
+        "b": {
+          "n": 84,
+          "mean": 2.75,
+          "sd": 2.5
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-7-cambio--1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.83,
+        "mean": 1.8302174584027437,
+        "median": 1.8306589167804144,
+        "interval": [
+          1.0405007140082125,
+          2.6204418884116585
+        ],
+        "sd": 0.4021376213526266,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-7-cambio--1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.83,
+        "mean": 1.8295018097806663,
+        "median": 1.8291783679659446,
+        "interval": [
+          0.766658432903218,
+          2.89180408638488
+        ],
+        "sd": 0.5393455200571149,
+        "over0": 0.99955,
+        "overRef": 0.99955,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 7,
+      "rho": -0.5,
+      "e": {
+        "id": "chx-ben-viral-7-cambio--0.5",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 4.58,
+          "sd": 2.243278850254689
+        },
+        "b": {
+          "n": 84,
+          "mean": 2.75,
+          "sd": 2.1806191781234983
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-7-cambio--0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.83,
+        "mean": 1.829700133697481,
+        "median": 1.8303652958955836,
+        "interval": [
+          1.1384074858011966,
+          2.5160511256449483
+        ],
+        "sd": 0.350563760554353,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-7-cambio--0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.83,
+        "mean": 1.8299071278270456,
+        "median": 1.8272023540533393,
+        "interval": [
+          0.9053667762823369,
+          2.7581971580187536
+        ],
+        "sd": 0.4717712738331489,
+        "over0": 0.99993,
+        "overRef": 0.99993,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 7,
+      "rho": 0,
+      "e": {
+        "id": "chx-ben-viral-7-cambio-0",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 4.58,
+          "sd": 1.8461310896033358
+        },
+        "b": {
+          "n": 84,
+          "mean": 2.75,
+          "sd": 1.8056023925549058
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-7-cambio-0",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.83,
+        "mean": 1.8278565608722555,
+        "median": 1.8303339727169063,
+        "interval": [
+          1.2593662024457846,
+          2.394677499120783
+        ],
+        "sd": 0.2888791285817917,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-7-cambio-0",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.83,
+        "mean": 1.8302716113345927,
+        "median": 1.8294327728715383,
+        "interval": [
+          1.0628103160088311,
+          2.5934570833412476
+        ],
+        "sd": 0.3907271394892426,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 7,
+      "rho": 0.25,
+      "e": {
+        "id": "chx-ben-viral-7-cambio-0.25",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 4.58,
+          "sd": 1.6112572730634918
+        },
+        "b": {
+          "n": 84,
+          "mean": 2.75,
+          "sd": 1.5851656064903756
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-7-cambio-0.25",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.83,
+        "mean": 1.8312800029839704,
+        "median": 1.832303679024179,
+        "interval": [
+          1.3328661810413385,
+          2.326748444539016
+        ],
+        "sd": 0.25249934214875097,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-7-cambio-0.25",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.83,
+        "mean": 1.827809693520462,
+        "median": 1.82811110194741,
+        "interval": [
+          1.1568318080188944,
+          2.4939427858508028
+        ],
+        "sd": 0.3412712486138604,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 7,
+      "rho": 0.5,
+      "e": {
+        "id": "chx-ben-viral-7-cambio-0.5",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 4.58,
+          "sd": 1.3357020625873122
+        },
+        "b": {
+          "n": 84,
+          "mean": 2.75,
+          "sd": 1.328645927250748
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-7-cambio-0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.83,
+        "mean": 1.8297049128560754,
+        "median": 1.829616278998132,
+        "interval": [
+          1.420153515956015,
+          2.2398969006289065
+        ],
+        "sd": 0.20951185458653893,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-7-cambio-0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.83,
+        "mean": 1.8300559860576777,
+        "median": 1.829701342665948,
+        "interval": [
+          1.2721568592477657,
+          2.388337257517335
+        ],
+        "sd": 0.2836951019605442,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 7,
+      "rho": 0.75,
+      "e": {
+        "id": "chx-ben-viral-7-cambio-0.75",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 4.58,
+          "sd": 0.9859259607090178
+        },
+        "b": {
+          "n": 84,
+          "mean": 2.75,
+          "sd": 1.0088855237339864
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-7-cambio-0.75",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.83,
+        "mean": 1.8299167018865052,
+        "median": 1.829062236356878,
+        "interval": [
+          1.520563898463844,
+          2.1405371453619026
+        ],
+        "sd": 0.15775598767110474,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-7-cambio-0.75",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.83,
+        "mean": 1.829770586066469,
+        "median": 1.8300331710058313,
+        "interval": [
+          1.4115565299791988,
+          2.248822579696011
+        ],
+        "sd": 0.21320380001311687,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "viral",
+      "day": 7,
+      "rho": 1,
+      "e": {
+        "id": "chx-ben-viral-7-cambio-1",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 80,
+          "mean": 4.58,
+          "sd": 0.39999999999999963
+        },
+        "b": {
+          "n": 84,
+          "mean": 2.75,
+          "sd": 0.5200000000000004
+        }
+      },
+      "t": {
+        "id": "chx-ben-viral-7-cambio-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.83,
+        "mean": 1.8298555228685631,
+        "median": 1.8299054189381911,
+        "interval": [
+          1.6859436919581146,
+          1.9735790571684813
+        ],
+        "sd": 0.07330470188675903,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-viral-7-cambio-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.83,
+        "mean": 1.829781416353802,
+        "median": 1.8299916245012975,
+        "interval": [
+          1.6362133577570361,
+          2.0238962600510604
+        ],
+        "sd": 0.09882527060325251,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 3,
+      "rho": null,
+      "e": {
+        "id": "chx-ben-strep-3-final",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": true,
+        "a": {
+          "n": 72,
+          "mean": 4.13,
+          "sd": 1.16
+        },
+        "b": {
+          "n": 75,
+          "mean": 5.52,
+          "sd": 1.21
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-3-final",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.3899999999999997,
+        "mean": 1.3899935148056544,
+        "median": 1.389748704286222,
+        "interval": [
+          1.0005931375936392,
+          1.7800500847984586
+        ],
+        "sd": 0.19821969248863136,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-3-final",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.3899999999999997,
+        "mean": 1.3890900094450749,
+        "median": 1.3883565916157388,
+        "interval": [
+          0.8771676598085114,
+          1.901019280481832
+        ],
+        "sd": 0.2606694649635225,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 3,
+      "rho": -1,
+      "e": {
+        "id": "chx-ben-strep-3-cambio--1",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 3.34,
+          "sd": 2.62
+        },
+        "b": {
+          "n": 75,
+          "mean": 1.9300000000000006,
+          "sd": 2.69
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-3-cambio--1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.4099999999999993,
+        "mean": 1.409120087137447,
+        "median": 1.4073089287620109,
+        "interval": [
+          0.5357959028701564,
+          2.2800270046024003
+        ],
+        "sd": 0.44396788299361395,
+        "over0": 0.99913,
+        "overRef": 0.99913,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-3-cambio--1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.4099999999999993,
+        "mean": 1.4094250815093634,
+        "median": 1.4092633934760606,
+        "interval": [
+          0.2564185961530951,
+          2.5613659746655166
+        ],
+        "sd": 0.5864844083352495,
+        "over0": 0.99157,
+        "overRef": 0.99157,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 3,
+      "rho": -0.5,
+      "e": {
+        "id": "chx-ben-strep-3-cambio--0.5",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 3.34,
+          "sd": 2.2739393131743864
+        },
+        "b": {
+          "n": 75,
+          "mean": 1.9300000000000006,
+          "sd": 2.3335166594648515
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-3-cambio--0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.4099999999999993,
+        "mean": 1.4103202609490195,
+        "median": 1.4102941859809892,
+        "interval": [
+          0.6564035071073167,
+          2.163380531378675
+        ],
+        "sd": 0.38358949132907766,
+        "over0": 0.99983,
+        "overRef": 0.99983,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-3-cambio--0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.4099999999999993,
+        "mean": 1.414576057762225,
+        "median": 1.414585024745825,
+        "interval": [
+          0.42076503978575025,
+          2.41002496408349
+        ],
+        "sd": 0.5072255352947528,
+        "over0": 0.99709,
+        "overRef": 0.99709,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 3,
+      "rho": 0,
+      "e": {
+        "id": "chx-ben-strep-3-cambio-0",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 3.34,
+          "sd": 1.8647251808242413
+        },
+        "b": {
+          "n": 75,
+          "mean": 1.9300000000000006,
+          "sd": 1.911674658512792
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-3-cambio-0",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.4099999999999993,
+        "mean": 1.4096060712376934,
+        "median": 1.4094143697152748,
+        "interval": [
+          0.7889368807288251,
+          2.0305633327725916
+        ],
+        "sd": 0.31602502148879585,
+        "over0": 0.99999,
+        "overRef": 0.99999,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-3-cambio-0",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.4099999999999993,
+        "mean": 1.4094718261767347,
+        "median": 1.4094583867956982,
+        "interval": [
+          0.5923532392117975,
+          2.224750111131272
+        ],
+        "sd": 0.4157396023046747,
+        "over0": 0.99955,
+        "overRef": 0.99955,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 3,
+      "rho": 0.25,
+      "e": {
+        "id": "chx-ben-strep-3-cambio-0.25",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 3.34,
+          "sd": 1.6218507946170633
+        },
+        "b": {
+          "n": 75,
+          "mean": 1.9300000000000006,
+          "sd": 1.6610538823289267
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-3-cambio-0.25",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.4099999999999993,
+        "mean": 1.410323828570404,
+        "median": 1.4102425409315942,
+        "interval": [
+          0.870371234842686,
+          1.9496372845673444
+        ],
+        "sd": 0.2746709824056125,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-3-cambio-0.25",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.4099999999999993,
+        "mean": 1.411654708891867,
+        "median": 1.4106919325550207,
+        "interval": [
+          0.7044401765578359,
+          2.1207661828854416
+        ],
+        "sd": 0.3610457528744902,
+        "over0": 0.99995,
+        "overRef": 0.99995,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 3,
+      "rho": 0.5,
+      "e": {
+        "id": "chx-ben-strep-3-cambio-0.5",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 3.34,
+          "sd": 1.335514881983724
+        },
+        "b": {
+          "n": 75,
+          "mean": 1.9300000000000006,
+          "sd": 1.3651739815862298
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-3-cambio-0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.4099999999999993,
+        "mean": 1.4103082800553393,
+        "median": 1.4107035028361388,
+        "interval": [
+          0.9667296710220992,
+          1.8526929674073302
+        ],
+        "sd": 0.22580731872013418,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-3-cambio-0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.4099999999999993,
+        "mean": 1.4088876162707638,
+        "median": 1.4099304266415036,
+        "interval": [
+          0.8290776135706887,
+          1.990372274672499
+        ],
+        "sd": 0.29748774379842163,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 3,
+      "rho": 0.75,
+      "e": {
+        "id": "chx-ben-strep-3-cambio-0.75",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 3.34,
+          "sd": 0.967884290605029
+        },
+        "b": {
+          "n": 75,
+          "mean": 1.9300000000000006,
+          "sd": 0.9840223574695852
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-3-cambio-0.75",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.4099999999999993,
+        "mean": 1.4094853395521894,
+        "median": 1.4098510125369648,
+        "interval": [
+          1.0883554857732782,
+          1.7313904679754897
+        ],
+        "sd": 0.16401802403131827,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-3-cambio-0.75",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.4099999999999993,
+        "mean": 1.4104207029489113,
+        "median": 1.4103913248623248,
+        "interval": [
+          0.9896620817139323,
+          1.8338429086257555
+        ],
+        "sd": 0.21508828088165075,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 3,
+      "rho": 1,
+      "e": {
+        "id": "chx-ben-strep-3-cambio-1",
+        "time": "Día 3",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 3.34,
+          "sd": 0.3000000000000005
+        },
+        "b": {
+          "n": 75,
+          "mean": 1.9300000000000006,
+          "sd": 0.2699999999999995
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-3-cambio-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.4099999999999993,
+        "mean": 1.4100474998403403,
+        "median": 1.410078730015687,
+        "interval": [
+          1.3160332826821821,
+          1.5035535627182768
+        ],
+        "sd": 0.047685338592362465,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-3-cambio-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.4099999999999993,
+        "mean": 1.409900802069157,
+        "median": 1.409731447473227,
+        "interval": [
+          1.2871086627784236,
+          1.533110740530837
+        ],
+        "sd": 0.06270157502444935,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 7,
+      "rho": null,
+      "e": {
+        "id": "chx-ben-strep-7-final",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": true,
+        "a": {
+          "n": 72,
+          "mean": 2.78,
+          "sd": 1.06
+        },
+        "b": {
+          "n": 75,
+          "mean": 3.96,
+          "sd": 1.36
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-7-final",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.1800000000000002,
+        "mean": 1.179520209860388,
+        "median": 1.178799361594835,
+        "interval": [
+          0.7833946864092949,
+          1.5784227689992816
+        ],
+        "sd": 0.20246787400388022,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-7-final",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.1800000000000002,
+        "mean": 1.1797638405049309,
+        "median": 1.1799268164368195,
+        "interval": [
+          0.6562231001518858,
+          1.7082361739728673
+        ],
+        "sd": 0.2678974382659971,
+        "over0": 0.99999,
+        "overRef": 0.99999,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 7,
+      "rho": -1,
+      "e": {
+        "id": "chx-ben-strep-7-cambio--1",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 4.6899999999999995,
+          "sd": 2.52
+        },
+        "b": {
+          "n": 75,
+          "mean": 3.49,
+          "sd": 2.84
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-7-cambio--1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.1999999999999993,
+        "mean": 1.2005832097686013,
+        "median": 1.1982404117695098,
+        "interval": [
+          0.31781142739049395,
+          2.078662994944991
+        ],
+        "sd": 0.4481886431827724,
+        "over0": 0.99616,
+        "overRef": 0.99616,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-7-cambio--1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.1999999999999993,
+        "mean": 1.2015795069701545,
+        "median": 1.2006835554973927,
+        "interval": [
+          0.030948303758572607,
+          2.364301729782633
+        ],
+        "sd": 0.5919268021726289,
+        "over0": 0.97813,
+        "overRef": 0.97813,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 7,
+      "rho": -0.5,
+      "e": {
+        "id": "chx-ben-strep-7-cambio--0.5",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 4.6899999999999995,
+          "sd": 2.19152914650935
+        },
+        "b": {
+          "n": 75,
+          "mean": 3.49,
+          "sd": 2.460243890349085
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-7-cambio--0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.1999999999999993,
+        "mean": 1.1994893393729609,
+        "median": 1.2007670428185468,
+        "interval": [
+          0.4327427323567337,
+          1.9614283070659135
+        ],
+        "sd": 0.38897609426744445,
+        "over0": 0.99883,
+        "overRef": 0.99883,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-7-cambio--0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.1999999999999993,
+        "mean": 1.2010810739043578,
+        "median": 1.2029538907813973,
+        "interval": [
+          0.19517072259814872,
+          2.2065909685325447
+        ],
+        "sd": 0.5119184721656759,
+        "over0": 0.99063,
+        "overRef": 0.99063,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 7,
+      "rho": 0,
+      "e": {
+        "id": "chx-ben-strep-7-cambio-0",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 4.6899999999999995,
+          "sd": 1.8042172818150257
+        },
+        "b": {
+          "n": 75,
+          "mean": 3.49,
+          "sd": 2.009975124224178
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-7-cambio-0",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.1999999999999993,
+        "mean": 1.200341658929463,
+        "median": 1.1990058365759706,
+        "interval": [
+          0.578287574784613,
+          1.8240575387882998
+        ],
+        "sd": 0.3186573661935776,
+        "over0": 0.99992,
+        "overRef": 0.99992,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-7-cambio-0",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.1999999999999993,
+        "mean": 1.2011597181780307,
+        "median": 1.2008256964910353,
+        "interval": [
+          0.37077257881320513,
+          2.0290015151897562
+        ],
+        "sd": 0.4204011963432927,
+        "over0": 0.99741,
+        "overRef": 0.99741,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 7,
+      "rho": 0.25,
+      "e": {
+        "id": "chx-ben-strep-7-cambio-0.25",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 4.6899999999999995,
+          "sd": 1.5752460125326455
+        },
+        "b": {
+          "n": 75,
+          "mean": 3.49,
+          "sd": 1.7417232845661792
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-7-cambio-0.25",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.1999999999999993,
+        "mean": 1.1994588172119913,
+        "median": 1.1994277937681705,
+        "interval": [
+          0.6537996931912706,
+          1.7416350411594899
+        ],
+        "sd": 0.277203388384382,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-7-cambio-0.25",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.1999999999999993,
+        "mean": 1.2006730069209133,
+        "median": 1.2005050722469888,
+        "interval": [
+          0.48546841495745996,
+          1.9158757275693739
+        ],
+        "sd": 0.36587705118150854,
+        "over0": 0.99947,
+        "overRef": 0.99947,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 7,
+      "rho": 0.5,
+      "e": {
+        "id": "chx-ben-strep-7-cambio-0.5",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 4.6899999999999995,
+          "sd": 1.3067516979135707
+        },
+        "b": {
+          "n": 75,
+          "mean": 3.49,
+          "sd": 1.423797738444615
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-7-cambio-0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.1999999999999993,
+        "mean": 1.2003232251451599,
+        "median": 1.201711686994909,
+        "interval": [
+          0.7502657535759636,
+          1.646803185731537
+        ],
+        "sd": 0.2285238742268937,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-7-cambio-0.5",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.1999999999999993,
+        "mean": 1.2006442596901472,
+        "median": 1.1999245429856973,
+        "interval": [
+          0.6053863181928754,
+          1.795557838901663
+        ],
+        "sd": 0.302398459795917,
+        "over0": 0.99997,
+        "overRef": 0.99997,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 7,
+      "rho": 0.75,
+      "e": {
+        "id": "chx-ben-strep-7-cambio-0.75",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 4.6899999999999995,
+          "sd": 0.9663332758422426
+        },
+        "b": {
+          "n": 75,
+          "mean": 3.49,
+          "sd": 1.0103464752252074
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-7-cambio-0.75",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.1999999999999993,
+        "mean": 1.1999413996094999,
+        "median": 1.199467161228682,
+        "interval": [
+          0.8763852417982638,
+          1.527602614957912
+        ],
+        "sd": 0.1655265531722456,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-7-cambio-0.75",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.1999999999999993,
+        "mean": 1.2008530365193524,
+        "median": 1.2009400593022357,
+        "interval": [
+          0.775475702735777,
+          1.6278008527072776
+        ],
+        "sd": 0.21781420406472263,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    },
+    {
+      "id": "strep",
+      "day": 7,
+      "rho": 1,
+      "e": {
+        "id": "chx-ben-strep-7-cambio-1",
+        "time": "Día 7",
+        "kind": "mean",
+        "unit": "/10",
+        "ref": 0,
+        "invert": false,
+        "a": {
+          "n": 72,
+          "mean": 4.6899999999999995,
+          "sd": 0.39999999999999963
+        },
+        "b": {
+          "n": 75,
+          "mean": 3.49,
+          "sd": 0.12000000000000079
+        }
+      },
+      "t": {
+        "id": "chx-ben-strep-7-cambio-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 1.1999999999999993,
+        "mean": 1.2003097922696606,
+        "median": 1.2001983122933717,
+        "interval": [
+          1.1021383153710471,
+          1.2980806413901924
+        ],
+        "sd": 0.049840928735757156,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      },
+      "r": {
+        "id": "chx-ben-strep-7-cambio-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 1.1999999999999993,
+        "mean": 1.2001148162264663,
+        "median": 1.199916912387586,
+        "interval": [
+          1.0715090518708883,
+          1.3288442862558438
+        ],
+        "sd": 0.06530423019209373,
+        "over0": 1,
+        "overRef": 1,
+        "ref": 0
+      }
+    }
+  ]
+}

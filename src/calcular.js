@@ -1,0 +1,50 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const Motor = require('./simulador.js');
+const {base,sources,labels} = require('./ensayos.js');
+const Cruces = require('./sensibilidad.js');
+const folder = path.resolve(__dirname,'..','datos');
+const summary = {};
+const csv=[['id','opcion','comparador','causa','desenlace','plazo','unidad','diferencia_observada','mediana_efecto','efecto_p025','efecto_p975','umbral_ilustrativo','fraccion_efecto_supera_umbral','n_por_grupo_virtual','mediana_replica','replica_p025','replica_p975','fraccion_replicas_supera_umbral','iteraciones_por_modelo','semilla','referencia']];
+const quote=x=>typeof x==='number'?String(+x.toFixed(7)).replace('.',','):'"'+String(x??'').replaceAll('"','""')+'"';
+for(const row of base) {
+  for(const s of row.series) for(const e of s.points){
+    if (summary[e.id]) throw Error('ID duplicado');
+    const t=Motor.simulate(e).result;
+    const r=Motor.simulate(e,{predictive:true}).result;
+    summary[e.id]={t,r};
+    csv.push([e.id,row.a,row.b,row.cause,s.label,e.time,e.unit,t.observed,t.median,...t.interval,t.ref,t.overRef,
+              r.size??'diseño original',r.median,...r.interval,r.overRef,t.runs,t.seed,sources[row.refs[0]][2]]);
+    if(s===row.series[0]&&e===s.points[s.start||0]) {
+      console.log(e.id,'Δ', t.observed.toFixed(2), 'ICr', t.interval.map(x=>+x.toFixed(2)), 'IP', r.interval.map(x=>+x.toFixed(2)),'P>',r.ref,(100*r.overRef).toFixed(2)+' %');
+    }
+  }
+}
+fs.writeFileSync(path.join(folder,'resultados.json'),JSON.stringify(summary,null,2)+'\n');
+fs.writeFileSync(path.join(folder,'comparaciones.json'),JSON.stringify({base,sources,labels},null,2)+'\n');
+fs.writeFileSync(path.join(folder,'resultados.csv'),'\uFEFF'+csv.map(r=>r.map(quote).join(';')).join('\r\n')+'\r\n');
+console.log(Object.keys(summary).length,'desenlaces y tiempos. Dos distribuciones por punto,',Motor.RUNS,'iteraciones por distribución.');
+const {a,b,cases}=Cruces.enumerate(base);
+const grid=[['escenario_hipotetico','coinciden_en_activo','coinciden_en_placebo','dolor_cero_sin_antibacteriano_registrado_activo','n_activo','dolor_cero_sin_antibacteriano_registrado_placebo','n_placebo','diferencia_supuesta_pp','efecto_p025','efecto_mediana','efecto_p975','replica_p025','replica_mediana','replica_p975','n_grupo_virtual','iteraciones_por_modelo','semilla','criterio_estricto','uso_antibacterianos']];
+const allCases=cases.map(({x,y,endpoint,delta})=>{
+  const t=Motor.simulate(endpoint).result;
+  const r=Motor.simulate(endpoint,{predictive:true}).result;
+  grid.push([endpoint.id,x,y,endpoint.a.events,a.n,endpoint.b.events,b.n,delta,t.interval[0],t.median,t.interval[1],r.interval[0],r.median,r.interval[1],r.size,r.runs,r.seed,sources.th[2],sources.amc[2]]);
+  return {x,y,endpoint,delta,t,r};
+});
+fs.writeFileSync(path.join(folder,'sensibilidad.json'),JSON.stringify(allCases,null,2)+'\n');
+fs.writeFileSync(path.join(folder,'sensibilidad.csv'),'\uFEFF'+grid.map(r=>r.map(quote).join(';')).join('\r\n')+'\r\n');
+console.log(cases.length,'cruces hipotéticos. Guardados aparte de los datos observados.');
+const rescue=Cruces.enumerate(base,'rescue');
+const rescueTable=[['escenario_hipotetico','resueltos_con_rescate_activo','resueltos_con_rescate_placebo','resueltos_sin_rescate_activo','n_activo','resueltos_sin_rescate_placebo','n_placebo','diferencia_supuesta_pp','efecto_p025','efecto_mediana','efecto_p975','replica_p025','replica_mediana','replica_p975','n_grupo_virtual','iteraciones_por_modelo','semilla','fuente']];
+for(const {x,y,endpoint:e,delta} of rescue.cases){
+  const t=Motor.simulate(e).result,r=Motor.simulate(e,{predictive:true}).result;
+  rescueTable.push([e.id,x,y,e.a.events,e.a.n,e.b.events,e.b.n,delta,t.interval[0],t.median,t.interval[1],r.interval[0],r.median,r.interval[1],r.size,r.runs,r.seed,sources.euro[2]]);
+}
+fs.writeFileSync(path.join(folder,'rescate.csv'),'\uFEFF'+rescueTable.map(r=>r.map(quote).join(';')).join('\r\n')+'\r\n');
+console.log(rescue.cases.length,'escenarios de resolución a 4 días sin paracetamol de rescate documentado.');
+const timing=base.filter(r=>['resol','flu'].includes(r.id)).flatMap(row=>row.series.flatMap(s=>
+  [.5,1].map(prior=>({id:row.id,outcome:s.label,reference:sources[row.refs[0]][2],...Motor.milestones(s.points,{prior})}))));
+fs.writeFileSync(path.join(folder,'visitas.json'),JSON.stringify(timing,null,2)+'\n');
+console.log('Simulación conjunta de controles, tres series y dos supuestos previos.');

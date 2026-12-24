@@ -1,0 +1,285 @@
+[
+  {
+    "nregistro": "78529",
+    "nombre": "IBUDOL 400 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+    "pactivos": "IBUPROFENO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "IBUPROFENO",
+        "cantidad": "400",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "701702",
+        "nombre": "IBUDOL 400 MG COMPRIMIDOS RECUBIERTOS CON PELICULA, 20 comprimidos"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/78529/P_78529.html"
+  },
+  {
+    "nregistro": "66204",
+    "nombre": "GELOCATIL 1 g COMPRIMIDOS",
+    "pactivos": "PARACETAMOL",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "PARACETAMOL",
+        "cantidad": "1000",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "715240",
+        "nombre": "GELOCATIL 1 g COMPRIMIDOS,10 comprimidos"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/66204/P_66204.html"
+  },
+  {
+    "nregistro": "72938",
+    "nombre": "STREFEN 8,75 mg PASTILLAS PARA CHUPAR SABOR MIEL Y LIMON",
+    "pactivos": "FLURBIPROFENO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "FLURBIPROFENO",
+        "cantidad": "8,75",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "675820",
+        "nombre": "STREFEN 8,75 mg PASTILLAS PARA CHUPAR SABOR MIEL Y LIMON, 16 pastillas"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/72938/P_72938.html"
+  },
+  {
+    "nregistro": "79428",
+    "nombre": "STREFEN SPRAY 8,75 MG/DOSIS SOLUCION PARA PULVERIZACION BUCAL SABOR MENTA",
+    "pactivos": "FLURBIPROFENO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "FLURBIPROFENO",
+        "cantidad": "1,62000",
+        "unidad": "% P/V"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "704906",
+        "nombre": "STREFEN SPRAY 8,75 MG/DOSIS SOLUCION PARA PULVERIZACION BUCAL SABOR MENTA , 15 ml"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/79428/P_79428.html"
+  },
+  {
+    "nregistro": "56418",
+    "nombre": "STREPSILS PASTILLAS PARA CHUPAR SABOR MIEL Y LIMON",
+    "pactivos": "DICLOROBENCILICO ALCOHOL, AMILMETACRESOL",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "DICLOROBENCILICO ALCOHOL",
+        "cantidad": "1,2",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "AMILMETACRESOL",
+        "cantidad": "0,6",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "961664",
+        "nombre": "STREPSILS PASTILLAS PARA CHUPAR SABOR MIEL Y LIMON , 24 pastillas"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/56418/P_56418.html"
+  },
+  {
+    "nregistro": "86116",
+    "nombre": "SEPTOLETE 3 MG/1 MG PASTILLAS PARA CHUPAR SABOR MIEL Y LIMON",
+    "pactivos": "BENCIDAMINA HIDROCLORURO, CETILPIRIDINIO CLORURO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "BENCIDAMINA HIDROCLORURO",
+        "cantidad": "3",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "CETILPIRIDINIO CLORURO",
+        "cantidad": "1",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "731409",
+        "nombre": "SEPTOLETE 3 MG/1 MG PASTILLAS PARA CHUPAR SABOR MIEL Y LIMON 16 pastillas"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/86116/P_86116.html"
+  },
+  {
+    "nregistro": "89654",
+    "nombre": "ANTIDOL DUAL 500 MG/200 MG COMPRIMIDOS RECUBIERTOS CON PELÍCULA",
+    "pactivos": "PARACETAMOL, IBUPROFENO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "PARACETAMOL",
+        "cantidad": "500",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "IBUPROFENO",
+        "cantidad": "200",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "765207",
+        "nombre": "ANTIDOL DUAL 500 MG/200 MG COMPRIMIDOS RECUBIERTOS CON PELÍCULA, 20 comprimidos"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/89654/P_89654.html"
+  },
+  {
+    "nregistro": "83348",
+    "nombre": "ACTROMADOL 660 MG COMPRIMIDOS DE LIBERACIÓN MODIFICADA",
+    "pactivos": "NAPROXENO SODICO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "NAPROXENO SODICO",
+        "cantidad": "660",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "723358",
+        "nombre": "ACTROMADOL 660 MG COMPRIMIDOS DE LIBERACIÓN MODIFICADA 8 comprimidos"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/83348/P_83348.html"
+  },
+  {
+    "nregistro": "2011",
+    "nombre": "ASPIRINA 500 mg COMPRIMIDOS",
+    "pactivos": "ACETILSALICILICO ACIDO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "ACETILSALICILICO ACIDO",
+        "cantidad": "500",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "712786",
+        "nombre": "ASPIRINA 500 mg COMPRIMIDOS , 20 comprimidos"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/2011/P_2011.html"
+  },
+  {
+    "nregistro": "77753",
+    "nombre": "JUANOLGAR 0,51 MG/PULSACION SOLUCION PARA PULVERIZACION BUCAL",
+    "pactivos": "BENCIDAMINA HIDROCLORURO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "BENCIDAMINA HIDROCLORURO",
+        "cantidad": "0,30",
+        "unidad": "g"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "698671",
+        "nombre": "JUANOLGAR 0,51 MG/PULSACION SOLUCION PARA PULVERIZACION BUCAL, frasco de 15 ml"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/77753/P_77753.html"
+  },
+  {
+    "nregistro": "66467",
+    "nombre": "JUANOLGAR 3 mg PASTILLAS PARA CHUPAR SABOR LIMON",
+    "pactivos": "BENCIDAMINA HIDROCLORURO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "BENCIDAMINA HIDROCLORURO",
+        "cantidad": "3",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "650438",
+        "nombre": "JUANOLGAR 3 mg PASTILLAS PARA CHUPAR SABOR LIMON, 20 pastillas (PE/Papel/Al)"
+      },
+      {
+        "cn": "763085",
+        "nombre": "JUANOLGAR 3 mg PASTILLAS PARA CHUPAR SABOR LIMON, 20 pastillas (PVC/PE/PVDC/Al)"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/66467/P_66467.html"
+  },
+  {
+    "nregistro": "80208",
+    "nombre": "BUCOXON 20 MG PASTILLAS PARA CHUPAR SABOR MENTA",
+    "pactivos": "AMBROXOL HIDROCLORURO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "AMBROXOL HIDROCLORURO",
+        "cantidad": "20,000",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "707797",
+        "nombre": "BUCOXON 20 MG PASTILLAS PARA CHUPAR SABOR MENTA ,18 pastillas"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/80208/P_80208.html"
+  }
+]

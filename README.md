@@ -1,0 +1,83 @@
+# Anginas en adultos · Alivio, resolución clínica e infección
+
+> **Proyecto de prueba de Astra persistent.** Herramienta educativa con simulaciones exploratorias. No diagnostica, prescribe ni sustituye una valoración médica. No interrumpas ni retrases un tratamiento indicado por un profesional.
+
+**[Abrir el panel interactivo](https://gnurub.github.io/anginas-astra-persistent/)** · [Plazos de respuesta](https://gnurub.github.io/anginas-astra-persistent/#infeccion/plazos) · [Análisis sin antibióticos](https://gnurub.github.io/anginas-astra-persistent/#infeccion/sin-antibioticos) · [Método y fuentes](https://gnurub.github.io/anginas-astra-persistent/#metodo)
+
+Para usarlo sin conexión, abre el panel y elige **Guardar HTML**. También puedes descargar [el archivo único](https://github.com/GNURub/anginas-astra-persistent/raw/refs/heads/main/docs/index.html) o abrir [docs/index.html](docs/index.html) en un navegador con JavaScript. Las simulaciones, los datos, los gráficos y las moléculas están integrados. Solo necesitas conexión para consultar las fuentes externas.
+
+## Qué permite averiguar
+
+El panel abre con 17 comparaciones, incluidas seis filas sobre combinaciones. Selecciona una fila para consultar el ensayo y reproducir los cálculos. Hay 44 mediciones simulables en 15 filas. Otras dos muestran los límites de los datos. Algunas filas proceden del mismo ensayo y los tamaños de las muestras no se pueden sumar.
+
+| Pregunta | Dato que responde a ella | Qué queda sin responder |
+| --- | --- | --- |
+| ¿Cuándo empieza el alivio? | Tiempo hasta percibir una mejora o un alivio importante en el [ensayo de flurbiprofeno](https://pmc.ncbi.nlm.nih.gov/articles/PMC6194974/). | Cuándo desaparece todo el dolor. |
+| ¿Cuántas personas cumplieron un criterio de resolución clínica? | Tras 4 días, 63 de 118 con bencidamina y cetilpiridinio en pastilla y 18 de 57 con placebo. [Registro europeo](https://www.clinicaltrialsregister.eu/ctr-search/trial/2013-002970-32/results) y [publicación, p. 3](https://researchopenworld.com/wp-content/uploads/2021/03/JCRM-4-422.pdf#page=3). | Cuántos días se ganaron, si la mejoría se mantuvo y si todo el seguimiento transcurrió sin antibióticos. |
+| ¿Cuántas tuvieron dolor cero sin antibacteriano registrado? | Para amilmetacresol y alcohol 2,4-diclorobencílico se pueden acotar los recuentos con los datos del [informe TH0705, p. 63](https://www.clinicaltrialsregister.eu/ctr-search/rest/download/result/attachment/2007-004375-19/2/22113#page=63) y de [McNally y colaboradores](https://pmc.ncbi.nlm.nih.gov/articles/PMC7202229/). | Qué habría pasado si nadie hubiera tomado antibióticos. |
+| ¿Se elimina antes la bacteria o el virus? | Los estudios incluidos no permiten estimar ese efecto en anginas. La [ficha de la AEMPS](https://cima.aemps.es/cima/dochtml/ft/86116/FT_86116.html) indica que se desconoce la relevancia clínica de la actividad antiviral del cetilpiridinio en laboratorio. | El tiempo de eliminación del microorganismo o el fin del contagio. |
+
+**La primera fila se eligió por el desenlace estudiado.** Exigía a la vez dolor cero, alivio completo y signos faríngeos mínimos. Era un objetivo terciario de un ensayo promovido por el fabricante, con medicación de rescate y sin separación por causa. Se excluyeron al inicio los antibióticos y la amigdalitis estreptocócica grave. En el resultado a siete días se contaron como resueltas las personas que ya lo estaban en el control anterior sin volver a examinarlas. Véanse el [protocolo](https://www.clinicaltrialsregister.eu/ctr-search/trial/2013-002970-32/SI) y el [informe de seguimiento, p. 6](https://webapi.krka.biz/media/uploads/en/kmf/pdf/septolete-total.pdf#page=6).
+
+Los ensayos usan escalas, comparadores y plazos distintos. No se pueden ordenar los medicamentos por la cifra más alta. No hay un ganador demostrado para la curación más rápida. Los días de control del ensayo tampoco indican cuánto esperar antes de consultar.
+
+## Seguridad y alcance
+
+- El panel está orientado a adultos en España. Incluye estudios de distintos países y cuadros más amplios de dolor de garganta. Las filas sobre resfriado y faringitis sin signos bacterianos aportan evidencia indirecta para las anginas víricas. Es una selección de fuentes clínicas y oficiales, sin foros y sin pretensión de revisión sistemática.
+- La faringitis **confirmada por estreptococo del grupo A** requiere tratamiento antibiótico prescrito. Los antibióticos no tratan los virus. Consulta la [guía clínica de los CDC](https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html).
+- No combines ibuprofeno con flurbiprofeno u otros antiinflamatorios para el dolor. Comprueba los principios activos para evitar duplicidades. Consulta el [prospecto de flurbiprofeno](https://cima.aemps.es/cima/dochtml/p/72938/P_72938.html) y las [precauciones del panel](https://gnurub.github.io/anginas-astra-persistent/#seguridad).
+- **Si te cuesta respirar o no puedes tragar saliva, llama al 112**. La dificultad para abrir la boca y el empeoramiento rápido son signos de alarma. [Información del NHS sobre amigdalitis](https://www.nhs.uk/conditions/tonsillitis/).
+- El [catálogo local](datos/cima.json) recoge 12 medicamentos y 13 envases que figuraban en [CIMA](https://cima.aemps.es/cima/publico/home.html) como comercializados y sin receta el 24 de diciembre de 2026. La disponibilidad puede cambiar. Un mismo principio activo puede tener presentaciones con condiciones diferentes. Los nombres y concentraciones sirven para identificar productos. El panel no proporciona pautas de administración.
+
+## Simulaciones propias
+
+El [motor estadístico](src/simulador.js) trabaja con datos agregados. Separa la diferencia observada de la incertidumbre del efecto medio y de lo que podría ocurrir al repetir el ensayo. La semilla de referencia es `24122026`. Cada medición usa su propio flujo pseudoaleatorio reproducible.
+
+- **Efecto medio.** 100.000 muestras por medición. Para proporciones se usa una distribución beta independiente por brazo con distribución inicial de Jeffreys. Para medias se supone normalidad, con varianza desconocida y distribución t de Student por brazo. Para contrastes ajustados se usa una aproximación normal a partir del error estándar publicado o reconstruido.
+- **Ensayos virtuales.** 100.000 réplicas predictivas por medición. El tamaño inicial es de 100 adultos por grupo, salvo en contrastes ajustados, que conservan la precisión del estudio. Los resultados binarios usan una beta-binomial. La dispersión adicional representa variabilidad de muestreo. No incorpora cambios de población, sesgo de publicación, efectos adversos ni interacciones entre fármacos.
+- **Plazos.** Se simulan las respuestas nuevas entre controles de tres series acumulativas. Las personas que ya respondieron no vuelven a contarse como respuestas nuevas. Hay cuatro metas y dos distribuciones iniciales por serie. El momento exacto entre visitas queda desconocido.
+- **Otros medicamentos.** Se enumeran 28 cruces posibles con antibacterianos sistémicos en TH0705 y, por separado, 234 cruces con [paracetamol de rescate](https://www.clinicaltrialsregister.eu/ctr-search/rest/download/result/attachment/2013-002970-32/1/12234) en el ensayo de bencidamina y cetilpiridinio. Cada supuesto conserva el denominador original y se simula por separado. Los extremos de estos cruces son límites aritméticos. No se atribuye una probabilidad a los supuestos.
+- **Moléculas 3D.** Se generaron y optimizaron 1.280 geometrías iniciales de 10 estructuras aisladas con RDKit, ETKDGv3 y MMFF94s, a partir de [PubChem](https://pubchem.ncbi.nlm.nih.gov/). Se muestran hasta cuatro formas por molécula. Las energías relativas se comparan solo dentro de una misma estructura. No predicen actividad contra microorganismos, eficacia clínica o sinergia.
+
+Los intervalos centrales del 95 % se calculan con los percentiles 2,5 y 97,5. El porcentaje de simulaciones que supera un umbral depende del modelo y del valor elegido. No es la probabilidad individual de curación. Consulta el [diccionario de datos](datos/README.md) para interpretar las descargas.
+
+## Reproducir el proyecto
+
+El HTML publicado ya está completo. Para reconstruirlo desde los datos incluidos solo hace falta Node.js. Para recalcular y contrastar los resultados estadísticos se utilizan Node.js y Python 3.10 o posterior, sin paquetes adicionales. Se comprobó con Node.js 26.1.0 y Python 3.14.6.
+
+```sh
+node src/calcular.js
+node src/validar.js
+python3 src/verificar_visitas.py
+node src/construir.js
+```
+
+El último comando crea `Anginas.html` y la copia idéntica `docs/index.html` para GitHub Pages. Las comprobaciones contrastan momentos teóricos, cuantiles, proporciones predictivas y distribuciones de primera respuesta. Verifican los cálculos condicionados a las entradas. No validan clínicamente el modelo.
+
+Para **recalcular las geometrías** de forma opcional, se usó Python 3.12.12 en un entorno separado. Puede haber diferencias numéricas según la versión y la plataforma. Después, vuelve a ejecutar las comprobaciones y la construcción.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install rdkit==2026.9.3 numpy==2.5.5
+.venv/bin/python src/moleculas.py
+```
+
+La comprobación opcional `python3 src/comprobar_cima.py` consulta la [API oficial de CIMA](https://cima.aemps.es/cima/resources/docs/CIMA_REST_API.pdf) y señala cambios sin editar la copia local. Necesita conexión. El navegador no ejecuta esta consulta.
+
+Para probar la interfaz con [Playwright](https://playwright.dev/), instala los navegadores en el entorno de desarrollo y ejecuta las pruebas desde la raíz después de construir el archivo.
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium firefox webkit
+node src/probar-panel.js chromium --completo
+node src/probar-panel.js firefox --completo
+node src/probar-panel.js webkit --completo
+```
+
+Las pruebas cargan el archivo local con la red desactivada. Otra prueba reproduce la carga de Pages con una respuesta local interceptada, corta la conexión y comprueba la descarga byte por byte. No se necesita un servidor local.
+
+## Créditos y privacidad
+
+Los datos originales se atribuyen en [las entradas y referencias](src/ensayos.js) y en cada ficha. Los cálculos y resúmenes se incluyen en el repositorio. La tipografía Hanken Grotesk se distribuye con su [licencia SIL Open Font License 1.1](datos/FUENTE.txt).
+
+El panel se ejecuta en el navegador, sin analítica ni envío de los filtros o cálculos. La versión web se aloja en GitHub Pages. Abrir la web, seguir un enlace externo o ejecutar la comprobación opcional de CIMA requiere contactar con el servicio correspondiente.

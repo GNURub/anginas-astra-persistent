@@ -1,0 +1,568 @@
+[
+  {
+    "id": "resol",
+    "outcome": "Resolución clínica",
+    "reference": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2013-002970-32/results",
+    "seed": 24122026,
+    "runs": 100000,
+    "prior": 0.5,
+    "size": 100,
+    "results": [
+      {
+        "target": 25,
+        "count": 25,
+        "a": [
+          99999,
+          1,
+          0
+        ],
+        "b": [
+          83372,
+          16628,
+          0
+        ],
+        "earlierA": 16628,
+        "earlierB": 1,
+        "sameVisit": 83371,
+        "neither": 0
+      },
+      {
+        "target": 50,
+        "count": 50,
+        "a": [
+          71497,
+          28503,
+          0
+        ],
+        "b": [
+          1357,
+          97087,
+          1556
+        ],
+        "earlierA": 70992,
+        "earlierB": 395,
+        "sameVisit": 28613,
+        "neither": 0
+      },
+      {
+        "target": 75,
+        "count": 75,
+        "a": [
+          53,
+          99691,
+          256
+        ],
+        "b": [
+          0,
+          16056,
+          83944
+        ],
+        "earlierA": 83745,
+        "earlierB": 52,
+        "sameVisit": 15999,
+        "neither": 204
+      },
+      {
+        "target": 90,
+        "count": 90,
+        "a": [
+          0,
+          46038,
+          53962
+        ],
+        "b": [
+          0,
+          34,
+          99966
+        ],
+        "earlierA": 46024,
+        "earlierB": 20,
+        "sameVisit": 14,
+        "neither": 53942
+      }
+    ],
+    "visits": [
+      "4 días",
+      "7 días"
+    ],
+    "ids": [
+      "resol-4",
+      "resol-7"
+    ]
+  },
+  {
+    "id": "resol",
+    "outcome": "Resolución clínica",
+    "reference": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2013-002970-32/results",
+    "seed": 24122026,
+    "runs": 100000,
+    "prior": 1,
+    "size": 100,
+    "results": [
+      {
+        "target": 25,
+        "count": 25,
+        "a": [
+          99999,
+          1,
+          0
+        ],
+        "b": [
+          84515,
+          15485,
+          0
+        ],
+        "earlierA": 15485,
+        "earlierB": 1,
+        "sameVisit": 84514,
+        "neither": 0
+      },
+      {
+        "target": 50,
+        "count": 50,
+        "a": [
+          71386,
+          28614,
+          0
+        ],
+        "b": [
+          1476,
+          97079,
+          1445
+        ],
+        "earlierA": 70768,
+        "earlierB": 433,
+        "sameVisit": 28799,
+        "neither": 0
+      },
+      {
+        "target": 75,
+        "count": 75,
+        "a": [
+          53,
+          99663,
+          284
+        ],
+        "b": [
+          0,
+          16224,
+          83776
+        ],
+        "earlierA": 83554,
+        "earlierB": 56,
+        "sameVisit": 16162,
+        "neither": 228
+      },
+      {
+        "target": 90,
+        "count": 90,
+        "a": [
+          0,
+          43913,
+          56087
+        ],
+        "b": [
+          0,
+          35,
+          99965
+        ],
+        "earlierA": 43899,
+        "earlierB": 21,
+        "sameVisit": 14,
+        "neither": 56066
+      }
+    ],
+    "visits": [
+      "4 días",
+      "7 días"
+    ],
+    "ids": [
+      "resol-4",
+      "resol-7"
+    ]
+  },
+  {
+    "id": "flu",
+    "outcome": "Alivio importante",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6194974/",
+    "seed": 24122026,
+    "runs": 100000,
+    "prior": 0.5,
+    "size": 100,
+    "results": [
+      {
+        "target": 25,
+        "count": 25,
+        "a": [
+          87305,
+          12695,
+          0,
+          0
+        ],
+        "b": [
+          30685,
+          65944,
+          2549,
+          822
+        ],
+        "earlierA": 60908,
+        "earlierB": 3855,
+        "sameVisit": 35237,
+        "neither": 0
+      },
+      {
+        "target": 50,
+        "count": 50,
+        "a": [
+          521,
+          98758,
+          721,
+          0
+        ],
+        "b": [
+          364,
+          33418,
+          21892,
+          44326
+        ],
+        "earlierA": 66237,
+        "earlierB": 614,
+        "sameVisit": 33149,
+        "neither": 0
+      },
+      {
+        "target": 75,
+        "count": 75,
+        "a": [
+          0,
+          10878,
+          65116,
+          24006
+        ],
+        "b": [
+          0,
+          378,
+          1378,
+          98244
+        ],
+        "earlierA": 74846,
+        "earlierB": 690,
+        "sameVisit": 916,
+        "neither": 23548
+      },
+      {
+        "target": 90,
+        "count": 90,
+        "a": [
+          0,
+          4,
+          1786,
+          98210
+        ],
+        "b": [
+          0,
+          0,
+          5,
+          99995
+        ],
+        "earlierA": 1790,
+        "earlierB": 5,
+        "sameVisit": 0,
+        "neither": 98205
+      }
+    ],
+    "visits": [
+      "30 min",
+      "1 h",
+      "3 h"
+    ],
+    "ids": [
+      "flu-30",
+      "flu-60",
+      "flu-180"
+    ]
+  },
+  {
+    "id": "flu",
+    "outcome": "Alivio importante",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6194974/",
+    "seed": 24122026,
+    "runs": 100000,
+    "prior": 1,
+    "size": 100,
+    "results": [
+      {
+        "target": 25,
+        "count": 25,
+        "a": [
+          87933,
+          12067,
+          0,
+          0
+        ],
+        "b": [
+          35629,
+          62241,
+          1833,
+          297
+        ],
+        "earlierA": 56839,
+        "earlierB": 4263,
+        "sameVisit": 38898,
+        "neither": 0
+      },
+      {
+        "target": 50,
+        "count": 50,
+        "a": [
+          550,
+          98771,
+          679,
+          0
+        ],
+        "b": [
+          481,
+          38627,
+          26936,
+          33956
+        ],
+        "earlierA": 60950,
+        "earlierB": 762,
+        "sameVisit": 38288,
+        "neither": 0
+      },
+      {
+        "target": 75,
+        "count": 75,
+        "a": [
+          0,
+          11004,
+          66035,
+          22961
+        ],
+        "b": [
+          0,
+          469,
+          2417,
+          97114
+        ],
+        "earlierA": 75104,
+        "earlierB": 973,
+        "sameVisit": 1646,
+        "neither": 22277
+      },
+      {
+        "target": 90,
+        "count": 90,
+        "a": [
+          0,
+          4,
+          1890,
+          98106
+        ],
+        "b": [
+          0,
+          0,
+          7,
+          99993
+        ],
+        "earlierA": 1894,
+        "earlierB": 7,
+        "sameVisit": 0,
+        "neither": 98099
+      }
+    ],
+    "visits": [
+      "30 min",
+      "1 h",
+      "3 h"
+    ],
+    "ids": [
+      "flu-30",
+      "flu-60",
+      "flu-180"
+    ]
+  },
+  {
+    "id": "flu",
+    "outcome": "Primer alivio",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6194974/",
+    "seed": 24122026,
+    "runs": 100000,
+    "prior": 0.5,
+    "size": 100,
+    "results": [
+      {
+        "target": 25,
+        "count": 25,
+        "a": [
+          100000,
+          0,
+          0
+        ],
+        "b": [
+          99980,
+          20,
+          0
+        ],
+        "earlierA": 20,
+        "earlierB": 0,
+        "sameVisit": 99980,
+        "neither": 0
+      },
+      {
+        "target": 50,
+        "count": 50,
+        "a": [
+          100000,
+          0,
+          0
+        ],
+        "b": [
+          92326,
+          6933,
+          741
+        ],
+        "earlierA": 7674,
+        "earlierB": 0,
+        "sameVisit": 92326,
+        "neither": 0
+      },
+      {
+        "target": 75,
+        "count": 75,
+        "a": [
+          97012,
+          2988,
+          0
+        ],
+        "b": [
+          22445,
+          38894,
+          38661
+        ],
+        "earlierA": 76377,
+        "earlierB": 676,
+        "sameVisit": 22947,
+        "neither": 0
+      },
+      {
+        "target": 90,
+        "count": 90,
+        "a": [
+          17876,
+          80792,
+          1332
+        ],
+        "b": [
+          616,
+          6697,
+          92687
+        ],
+        "earlierA": 92701,
+        "earlierB": 581,
+        "sameVisit": 5488,
+        "neither": 1230
+      }
+    ],
+    "visits": [
+      "30 min",
+      "1 h"
+    ],
+    "ids": [
+      "flu-primer-30",
+      "flu-primer-60"
+    ]
+  },
+  {
+    "id": "flu",
+    "outcome": "Primer alivio",
+    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6194974/",
+    "seed": 24122026,
+    "runs": 100000,
+    "prior": 1,
+    "size": 100,
+    "results": [
+      {
+        "target": 25,
+        "count": 25,
+        "a": [
+          100000,
+          0,
+          0
+        ],
+        "b": [
+          99980,
+          20,
+          0
+        ],
+        "earlierA": 20,
+        "earlierB": 0,
+        "sameVisit": 99980,
+        "neither": 0
+      },
+      {
+        "target": 50,
+        "count": 50,
+        "a": [
+          100000,
+          0,
+          0
+        ],
+        "b": [
+          91725,
+          7701,
+          574
+        ],
+        "earlierA": 8275,
+        "earlierB": 0,
+        "sameVisit": 91725,
+        "neither": 0
+      },
+      {
+        "target": 75,
+        "count": 75,
+        "a": [
+          96588,
+          3412,
+          0
+        ],
+        "b": [
+          20088,
+          42389,
+          37523
+        ],
+        "earlierA": 78468,
+        "earlierB": 688,
+        "sameVisit": 20844,
+        "neither": 0
+      },
+      {
+        "target": 90,
+        "count": 90,
+        "a": [
+          16252,
+          81993,
+          1755
+        ],
+        "b": [
+          431,
+          6636,
+          92933
+        ],
+        "earlierA": 92465,
+        "earlierB": 497,
+        "sameVisit": 5418,
+        "neither": 1620
+      }
+    ],
+    "visits": [
+      "30 min",
+      "1 h"
+    ],
+    "ids": [
+      "flu-primer-30",
+      "flu-primer-60"
+    ]
+  }
+]

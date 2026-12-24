@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/*HASH*/'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Proyecto de prueba de Astra persistent. Comparación de medicamentos sin receta para las anginas en adultos. Simulaciones exploratorias y moléculas en 3D.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%234b44ba'/%3E%3Cpath d='M9 29L17 14 26 25 33 12' fill='none' stroke='white' stroke-width='3'/%3E%3Cg fill='white'%3E%3Ccircle cx='9' cy='29' r='4'/%3E%3Ccircle cx='17' cy='14' r='4'/%3E%3Ccircle cx='26' cy='25' r='4'/%3E%3Ccircle cx='33' cy='12' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<title>Anginas · Dolor, resolución clínica e infección en adultos</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir a los resultados</a>
+<header class="mast">
+  <div class="disclaimer">
+    <div class="wrap">
+      <p><strong>Proyecto de prueba de Astra persistent.</strong> <span>No sustituye una valoración médica.</span></p>
+      <a id="offline" href="./index.html" download="Anginas.html" hidden=""><span data-ico="download"></span>Guardar HTML<span class="offlineExtra"> sin conexión</span></a>
+    </div>
+  </div>
+  <div class="wrap mastrow">
+    <a class="brand" href="#comparar" aria-label="Anginas, volver al comparador">
+      <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"><path d="M7 25 15 11 25 29 33 15M7 25l9 5m9-1 7-13M15 11l9-3"></path></g><g fill="currentColor"><circle cx="7" cy="25" r="4.3"></circle><circle cx="15" cy="11" r="5.6"></circle><circle cx="25" cy="29" r="5.6"></circle><circle cx="33" cy="15" r="4.4"></circle><circle cx="24" cy="8" r="3.4"></circle><circle cx="16" cy="30" r="3.4"></circle></g></svg>
+      Anginas
+    </a>
+    <nav class="tabs" aria-label="Secciones">
+      <a href="#comparar" data-route="comparar" aria-current="page">Comparar</a>
+      <a href="#infeccion" data-route="infeccion"><span class="wideNav">Rapidez e infección</span><span class="shortNav">Infección</span></a>
+      <a href="#moleculas" data-route="moleculas" aria-label="Moléculas 3D"><span class="wideNav">Moléculas 3D</span><span class="shortNav">3D</span></a>
+      <a href="#seguridad" data-route="seguridad">Seguridad</a>
+      <a href="#metodo" data-route="metodo"><span class="wideNav">Método y fuentes</span><span class="shortNav">Fuentes</span></a>
+    </nav>
+    <div class="mastact">
+      <button type="button" class="btn plain icononly" data-act="print" aria-label="Imprimir esta vista" title="Imprimir esta vista"><span data-ico="print"></span></button>
+      <button type="button" class="btn light" data-act="download" title="Descargar los resultados de referencia"><span data-ico="download"></span><span>Datos CSV</span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <noscript><h1>Alivio del dolor de anginas</h1><p>Abre el archivo en un navegador con JavaScript para ver los cálculos, las tablas y los modelos 3D sin conexión.</p><p>Estos medicamentos solo alivian síntomas. La faringitis por estreptococo A confirmada requiere valoración y antibiótico prescrito. No combines ibuprofeno con flurbiprofeno. Si te cuesta respirar o no puedes tragar saliva llama al 112.</p></noscript>
+  <section id="comparar" aria-labelledby="headingCompare">
+    <div class="lead">
+      <div>
+        <h1 id="headingCompare">¿Cuándo desaparece el dolor de anginas?</h1>
+        <p>Adultos en España · Sin receta. <a href="#infeccion">En estos ensayos no se demostró que se eliminara antes la bacteria o el virus.</a></p>
+      </div>
+      <a class="keywarning" href="#seguridad"><span data-ico="shield"></span><span><b>No mezcles ibuprofeno y flurbiprofeno.</b><br>Consulta las precauciones</span><span data-ico="chev"></span></a>
+    </div>
+    <div class="workspace">
+      <div class="leftpane" id="listpane">
+        <div class="filters">
+          <div class="filtertabs" role="group" aria-label="Filtrar por causa o combinación">
+            <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button type="button" data-filter="zero" aria-pressed="false">Sin dolor</button>
+            <button type="button" data-filter="viral" aria-pressed="false">Vírica</button>
+            <button type="button" data-filter="bacterial" aria-pressed="false">Bacteriana</button>
+            <button type="button" data-filter="combo" aria-pressed="false">Combinaciones</button>
+          </div>
+          <label class="search"><span data-ico="search"></span><input id="search" type="search" placeholder="Buscar" aria-label="Buscar por principio activo o comparador" autocomplete="off"></label>
+        </div>
+        <div id="context" class="context" hidden=""></div>
+        <div class="tablehelp"><span><span class="deskCue">Intervalos para el efecto medio. </span><span class="touchCue">Toca una fila para simular. </span><span class="ppNote"><b>pp</b> = puntos porcentuales.</span></span><button class="textbtn" data-act="read"><span data-ico="info"></span>Cómo leerla</button></div>
+        <div class="tablebox">
+          <table class="mainTable">
+            <caption class="sr">Principios activos y combinaciones frente a su propio comparador. Elige una fila para ver la simulación.</caption>
+            <thead><tr>
+              <th scope="col">Principios activos<span>y comparador</span></th>
+              <th scope="col" class="headData">Resultado<span>y plazo</span></th>
+              <th scope="col" class="end"><b class="wideHelp">Diferencia observada</b><b class="narrowHelp">Diferencia</b><span>Intervalo simulado del 95 %</span></th><th aria-label="Detalle"></th>
+            </tr></thead>
+            <tbody id="results"></tbody>
+          </table>
+          <div id="empty" hidden=""><h3>No hay coincidencias</h3><p>Prueba con otro nombre o quita el filtro.</p><button class="btn light" data-act="clear">Ver todas</button></div>
+          <div class="tablefoot"><span id="rowcount"></span><a href="#metodo">Método y fuentes</a></div>
+        </div>
+        <p class="explain"><strong>Cada fila responde a una pregunta distinta.</strong> El signo positivo favorece a la primera opción. Los estudios usaron medidas y plazos diferentes. No compares las cifras entre filas.</p>
+        <p class="explain" id="footBen">* El control del espray se cronometró desde la pulverización. Con la pastilla, el reloj empezó cuando terminó de disolverse, unos 9 minutos después de la toma.</p>
+      </div>
+      <aside class="rightpane" id="inspector" aria-label="Análisis de la comparación seleccionada" tabindex="-1"></aside>
+    </div>
+  </section>
+  <section id="infeccion" class="route" aria-labelledby="headingInfection" hidden=""></section>
+  <section id="moleculas" class="route" aria-labelledby="headingMol" hidden=""></section>
+  <section id="seguridad" class="route" aria-labelledby="headingSafe" hidden=""></section>
+  <section id="metodo" class="route" aria-labelledby="headingHow" hidden=""></section>
+</main>
+<footer class="wrap foot"><p><span data-ico="alert"></span><span><b>Llama al 112</b> si te cuesta respirar o no puedes tragar saliva. Si la inflamación te impide abrir la boca, acude a urgencias.</span></p>
+<div class="fine"><span>Adultos en España · 24 dic 2026</span><span>Simulaciones exploratorias. Las fuentes externas requieren internet y algunas piden acceso.</span><a href="https://github.com/GNURub/anginas-astra-persistent" target="_blank" rel="noopener noreferrer">Código y datos en GitHub</a></div></footer>
+<p class="sr" id="announce" role="status" aria-live="polite"></p>
+<dialog id="dialog" aria-labelledby="dialogtitle"><div id="dlgbody"></div></dialog>
+<script id="data-reports" type="application/json">/*REPORTS*/</script>
+<script id="data-visits" type="application/json">/*VISITS*/</script>
+<script id="data-cross" type="application/json">/*CROSS*/</script>
+<script id="data-crosscsv" type="text/plain">/*CROSSCSV*/</script>
+<script id="data-rescue" type="text/plain">/*RESCUE*/</script>
+<script id="data-molecules" type="application/json">/*MOLECULES*/</script>
+<script id="data-cima" type="application/json">/*CIMA*/</script>
+<script id="data-energy" type="text/plain">/*ENERGY*/</script>
+<script id="data-csv" type="text/plain">/*CSV*/</script>
+<script id="font-license" type="text/plain">/*LICENSE*/</script>
+<script>
+/*SCRIPTS*/
+</script></body></html>

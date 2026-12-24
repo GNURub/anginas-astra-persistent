@@ -1,0 +1,20 @@
+# Duplicado local del archivo que distribuye Pages
+/Anginas.html
+/Anginas-proyecto.zip
+
+# Comprobaciones, copias de consulta y borradores locales
+/trabajo/
+/output/
+/.impeccable/
+/PRODUCT.md
+/DESIGN.md
+
+# Entornos y archivos propios del equipo
+.env
+.env.*
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.log

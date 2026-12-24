@@ -1,0 +1,52 @@
+[
+  {
+    "CID": 1983,
+    "MolecularFormula": "C8H9NO2",
+    "SMILES": "CC(=O)NC1=CC=C(C=C1)O"
+  },
+  {
+    "CID": 2132,
+    "MolecularFormula": "C13H18Br2N2O",
+    "SMILES": "C1CC(CCC1NCC2=C(C(=CC(=C2)Br)Br)N)O"
+  },
+  {
+    "CID": 2244,
+    "MolecularFormula": "C9H8O4",
+    "SMILES": "CC(=O)OC1=CC=CC=C1C(=O)O"
+  },
+  {
+    "CID": 2683,
+    "MolecularFormula": "C21H38N+",
+    "SMILES": "CCCCCCCCCCCCCCCC[N+]1=CC=CC=C1"
+  },
+  {
+    "CID": 3394,
+    "MolecularFormula": "C15H13FO2",
+    "SMILES": "CC(C1=CC(=C(C=C1)C2=CC=CC=C2)F)C(=O)O"
+  },
+  {
+    "CID": 3672,
+    "MolecularFormula": "C13H18O2",
+    "SMILES": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O"
+  },
+  {
+    "CID": 12555,
+    "MolecularFormula": "C19H23N3O",
+    "SMILES": "CN(C)CCCOC1=NN(C2=CC=CC=C21)CC3=CC=CC=C3"
+  },
+  {
+    "CID": 14759,
+    "MolecularFormula": "C12H18O",
+    "SMILES": "CCCCCC1=C(C=C(C=C1)C)O"
+  },
+  {
+    "CID": 15684,
+    "MolecularFormula": "C7H6Cl2O",
+    "SMILES": "C1=CC(=C(C=C1Cl)Cl)CO"
+  },
+  {
+    "CID": 156391,
+    "MolecularFormula": "C14H14O3",
+    "SMILES": "C[C@@H](C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O"
+  }
+]

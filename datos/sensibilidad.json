@@ -1,0 +1,1570 @@
+[
+  {
+    "x": 0,
+    "y": 0,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-0-0",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 21
+      },
+      "b": {
+        "n": 155,
+        "events": 3
+      }
+    },
+    "delta": 11.612903225806454,
+    "t": {
+      "id": "hipotesis-0-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 11.612903225806454,
+      "mean": 11.539929034492381,
+      "median": 11.430275383544384,
+      "interval": [
+        5.937791423080381,
+        17.710790774607684
+      ],
+      "sd": 2.9942573334743106,
+      "over0": 0.99997,
+      "overRef": 0.99997,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-0-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 11.612903225806454,
+      "mean": 11.52121,
+      "median": 11,
+      "interval": [
+        3,
+        21
+      ],
+      "sd": 4.781620935926201,
+      "over0": 0.99351,
+      "overRef": 0.99351,
+      "ref": 0
+    }
+  },
+  {
+    "x": 0,
+    "y": 1,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-0-1",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 21
+      },
+      "b": {
+        "n": 155,
+        "events": 2
+      }
+    },
+    "delta": 12.258064516129034,
+    "t": {
+      "id": "hipotesis-0-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 12.258064516129034,
+      "mean": 12.172355333149326,
+      "median": 12.055012725091618,
+      "interval": [
+        6.770557629106135,
+        18.248972260182892
+      ],
+      "sd": 2.9259237258699433,
+      "over0": 0.99999,
+      "overRef": 0.99999,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-0-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 12.258064516129034,
+      "mean": 12.16273,
+      "median": 12,
+      "interval": [
+        4,
+        22
+      ],
+      "sd": 4.687334920633108,
+      "over0": 0.99693,
+      "overRef": 0.99693,
+      "ref": 0
+    }
+  },
+  {
+    "x": 0,
+    "y": 2,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-0-2",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 21
+      },
+      "b": {
+        "n": 155,
+        "events": 1
+      }
+    },
+    "delta": 12.903225806451616,
+    "t": {
+      "id": "hipotesis-0-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 12.903225806451616,
+      "mean": 12.821832192089259,
+      "median": 12.689077660789867,
+      "interval": [
+        7.614443107808816,
+        18.782223029695576
+      ],
+      "sd": 2.8590784236629085,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-0-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 12.903225806451616,
+      "mean": 12.83648,
+      "median": 13,
+      "interval": [
+        5,
+        22
+      ],
+      "sd": 4.573315029790057,
+      "over0": 0.99888,
+      "overRef": 0.99888,
+      "ref": 0
+    }
+  },
+  {
+    "x": 0,
+    "y": 3,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-0-3",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 21
+      },
+      "b": {
+        "n": 155,
+        "events": 0
+      }
+    },
+    "delta": 13.548387096774196,
+    "t": {
+      "id": "hipotesis-0-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 13.548387096774196,
+      "mean": 13.454238595122574,
+      "median": 13.297745234352318,
+      "interval": [
+        8.43228018794227,
+        19.357053371872574
+      ],
+      "sd": 2.786200909311298,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-0-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 13.548387096774196,
+      "mean": 13.46175,
+      "median": 13,
+      "interval": [
+        6,
+        23
+      ],
+      "sd": 4.468534056652823,
+      "over0": 0.99981,
+      "overRef": 0.99981,
+      "ref": 0
+    }
+  },
+  {
+    "x": 1,
+    "y": 0,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-1-0",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 20
+      },
+      "b": {
+        "n": 155,
+        "events": 3
+      }
+    },
+    "delta": 10.967741935483872,
+    "t": {
+      "id": "hipotesis-1-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 10.967741935483872,
+      "mean": 10.931212021034,
+      "median": 10.821022087524074,
+      "interval": [
+        5.429487923799518,
+        16.994801439144446
+      ],
+      "sd": 2.944057855357777,
+      "over0": 0.99996,
+      "overRef": 0.99996,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-1-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 10.967741935483872,
+      "mean": 10.87847,
+      "median": 11,
+      "interval": [
+        2,
+        21
+      ],
+      "sd": 4.709671142354071,
+      "over0": 0.99028,
+      "overRef": 0.99028,
+      "ref": 0
+    }
+  },
+  {
+    "x": 1,
+    "y": 1,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-1-1",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 20
+      },
+      "b": {
+        "n": 155,
+        "events": 2
+      }
+    },
+    "delta": 11.61290322580645,
+    "t": {
+      "id": "hipotesis-1-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 11.61290322580645,
+      "mean": 11.549562364242608,
+      "median": 11.425689714630561,
+      "interval": [
+        6.226520890313803,
+        17.544641664301075
+      ],
+      "sd": 2.8829179248967938,
+      "over0": 0.99998,
+      "overRef": 0.99998,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-1-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 11.61290322580645,
+      "mean": 11.53052,
+      "median": 11,
+      "interval": [
+        3,
+        21
+      ],
+      "sd": 4.621062872524106,
+      "over0": 0.99538,
+      "overRef": 0.99538,
+      "ref": 0
+    }
+  },
+  {
+    "x": 1,
+    "y": 2,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-1-2",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 20
+      },
+      "b": {
+        "n": 155,
+        "events": 1
+      }
+    },
+    "delta": 12.258064516129032,
+    "t": {
+      "id": "hipotesis-1-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 12.258064516129032,
+      "mean": 12.175901695757611,
+      "median": 12.034143224187826,
+      "interval": [
+        7.0545831015209375,
+        18.05789736484643
+      ],
+      "sd": 2.806751191379958,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-1-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 12.258064516129032,
+      "mean": 12.14002,
+      "median": 12,
+      "interval": [
+        4,
+        22
+      ],
+      "sd": 4.475492676783977,
+      "over0": 0.99826,
+      "overRef": 0.99826,
+      "ref": 0
+    }
+  },
+  {
+    "x": 1,
+    "y": 3,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-1-3",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 20
+      },
+      "b": {
+        "n": 155,
+        "events": 0
+      }
+    },
+    "delta": 12.903225806451612,
+    "t": {
+      "id": "hipotesis-1-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 12.903225806451612,
+      "mean": 12.801507493273864,
+      "median": 12.652758401359726,
+      "interval": [
+        7.880374069077429,
+        18.536958928323088
+      ],
+      "sd": 2.7230631452930094,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-1-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 12.903225806451612,
+      "mean": 12.81646,
+      "median": 13,
+      "interval": [
+        5,
+        22
+      ],
+      "sd": 4.363384404293828,
+      "over0": 0.99964,
+      "overRef": 0.99964,
+      "ref": 0
+    }
+  },
+  {
+    "x": 2,
+    "y": 0,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-2-0",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 19
+      },
+      "b": {
+        "n": 155,
+        "events": 3
+      }
+    },
+    "delta": 10.322580645161288,
+    "t": {
+      "id": "hipotesis-2-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 10.322580645161288,
+      "mean": 10.257149710102558,
+      "median": 10.150763887915902,
+      "interval": [
+        4.8760593952162345,
+        16.2212185100265
+      ],
+      "sd": 2.895073657690764,
+      "over0": 0.99988,
+      "overRef": 0.99988,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-2-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 10.322580645161288,
+      "mean": 10.25027,
+      "median": 10,
+      "interval": [
+        2,
+        20
+      ],
+      "sd": 4.633742509332648,
+      "over0": 0.98777,
+      "overRef": 0.98777,
+      "ref": 0
+    }
+  },
+  {
+    "x": 2,
+    "y": 1,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-2-1",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 19
+      },
+      "b": {
+        "n": 155,
+        "events": 2
+      }
+    },
+    "delta": 10.96774193548387,
+    "t": {
+      "id": "hipotesis-2-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 10.96774193548387,
+      "mean": 10.885612668191603,
+      "median": 10.754112545533161,
+      "interval": [
+        5.696878152598722,
+        16.732709519438274
+      ],
+      "sd": 2.8284748642930952,
+      "over0": 0.99999,
+      "overRef": 0.99999,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-2-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 10.96774193548387,
+      "mean": 10.87865,
+      "median": 11,
+      "interval": [
+        3,
+        20
+      ],
+      "sd": 4.518347964929584,
+      "over0": 0.9938,
+      "overRef": 0.9938,
+      "ref": 0
+    }
+  },
+  {
+    "x": 2,
+    "y": 2,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-2-2",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 19
+      },
+      "b": {
+        "n": 155,
+        "events": 1
+      }
+    },
+    "delta": 11.61290322580645,
+    "t": {
+      "id": "hipotesis-2-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 11.61290322580645,
+      "mean": 11.536918363448596,
+      "median": 11.408686584199124,
+      "interval": [
+        6.526638658231404,
+        17.32332754816796
+      ],
+      "sd": 2.7527688711608316,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-2-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 11.61290322580645,
+      "mean": 11.55236,
+      "median": 11,
+      "interval": [
+        4,
+        21
+      ],
+      "sd": 4.414917139124296,
+      "over0": 0.99771,
+      "overRef": 0.99771,
+      "ref": 0
+    }
+  },
+  {
+    "x": 2,
+    "y": 3,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-2-3",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 19
+      },
+      "b": {
+        "n": 155,
+        "events": 0
+      }
+    },
+    "delta": 12.258064516129032,
+    "t": {
+      "id": "hipotesis-2-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 12.258064516129032,
+      "mean": 12.175843331297692,
+      "median": 12.035978851056031,
+      "interval": [
+        7.356321924974237,
+        17.79936736985777
+      ],
+      "sd": 2.665238739258463,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-2-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 12.258064516129032,
+      "mean": 12.17432,
+      "median": 12,
+      "interval": [
+        5,
+        21
+      ],
+      "sd": 4.272195577703641,
+      "over0": 0.99963,
+      "overRef": 0.99963,
+      "ref": 0
+    }
+  },
+  {
+    "x": 3,
+    "y": 0,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-3-0",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 18
+      },
+      "b": {
+        "n": 155,
+        "events": 3
+      }
+    },
+    "delta": 9.67741935483871,
+    "t": {
+      "id": "hipotesis-3-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 9.67741935483871,
+      "mean": 9.59296142206845,
+      "median": 9.47755318296166,
+      "interval": [
+        4.303522559848174,
+        15.458766541293876
+      ],
+      "sd": 2.842226282327311,
+      "over0": 0.99981,
+      "overRef": 0.99981,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-3-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 9.67741935483871,
+      "mean": 9.62119,
+      "median": 9,
+      "interval": [
+        1,
+        19
+      ],
+      "sd": 4.548483249490834,
+      "over0": 0.98336,
+      "overRef": 0.98336,
+      "ref": 0
+    }
+  },
+  {
+    "x": 3,
+    "y": 1,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-3-1",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 18
+      },
+      "b": {
+        "n": 155,
+        "events": 2
+      }
+    },
+    "delta": 10.32258064516129,
+    "t": {
+      "id": "hipotesis-3-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 10.32258064516129,
+      "mean": 10.254131730978921,
+      "median": 10.147798408550127,
+      "interval": [
+        5.124291219359379,
+        15.962831822785374
+      ],
+      "sd": 2.759492366828055,
+      "over0": 0.99994,
+      "overRef": 0.99994,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-3-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 10.32258064516129,
+      "mean": 10.21104,
+      "median": 10,
+      "interval": [
+        2,
+        19
+      ],
+      "sd": 4.4223950178808025,
+      "over0": 0.99142,
+      "overRef": 0.99142,
+      "ref": 0
+    }
+  },
+  {
+    "x": 3,
+    "y": 2,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-3-2",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 18
+      },
+      "b": {
+        "n": 155,
+        "events": 1
+      }
+    },
+    "delta": 10.967741935483872,
+    "t": {
+      "id": "hipotesis-3-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 10.967741935483872,
+      "mean": 10.901902249221303,
+      "median": 10.756253305455758,
+      "interval": [
+        6.005349897482851,
+        16.51837266070293
+      ],
+      "sd": 2.690759471147117,
+      "over0": 0.99999,
+      "overRef": 0.99999,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-3-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 10.967741935483872,
+      "mean": 10.89309,
+      "median": 11,
+      "interval": [
+        3,
+        20
+      ],
+      "sd": 4.309840600203213,
+      "over0": 0.9969,
+      "overRef": 0.9969,
+      "ref": 0
+    }
+  },
+  {
+    "x": 3,
+    "y": 3,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-3-3",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 18
+      },
+      "b": {
+        "n": 155,
+        "events": 0
+      }
+    },
+    "delta": 11.612903225806452,
+    "t": {
+      "id": "hipotesis-3-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 11.612903225806452,
+      "mean": 11.536392767443042,
+      "median": 11.37901727125426,
+      "interval": [
+        6.858481527751403,
+        17.075644442825123
+      ],
+      "sd": 2.621438318023922,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-3-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 11.612903225806452,
+      "mean": 11.52972,
+      "median": 11,
+      "interval": [
+        4,
+        20
+      ],
+      "sd": 4.185373566973319,
+      "over0": 0.99932,
+      "overRef": 0.99932,
+      "ref": 0
+    }
+  },
+  {
+    "x": 4,
+    "y": 0,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-4-0",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 17
+      },
+      "b": {
+        "n": 155,
+        "events": 3
+      }
+    },
+    "delta": 9.03225806451613,
+    "t": {
+      "id": "hipotesis-4-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 9.03225806451613,
+      "mean": 8.971065226796648,
+      "median": 8.872928148325071,
+      "interval": [
+        3.785482090985357,
+        14.740676662538998
+      ],
+      "sd": 2.7829320956342958,
+      "over0": 0.99965,
+      "overRef": 0.99965,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-4-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 9.03225806451613,
+      "mean": 8.97318,
+      "median": 9,
+      "interval": [
+        1,
+        18
+      ],
+      "sd": 4.432545223928531,
+      "over0": 0.97935,
+      "overRef": 0.97935,
+      "ref": 0
+    }
+  },
+  {
+    "x": 4,
+    "y": 1,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-4-1",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 17
+      },
+      "b": {
+        "n": 155,
+        "events": 2
+      }
+    },
+    "delta": 9.67741935483871,
+    "t": {
+      "id": "hipotesis-4-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 9.67741935483871,
+      "mean": 9.621643526953413,
+      "median": 9.502165639724868,
+      "interval": [
+        4.607858793591376,
+        15.261163855335276
+      ],
+      "sd": 2.7163591265736815,
+      "over0": 0.99994,
+      "overRef": 0.99994,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-4-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 9.67741935483871,
+      "mean": 9.60999,
+      "median": 9,
+      "interval": [
+        2,
+        19
+      ],
+      "sd": 4.331208814360944,
+      "over0": 0.9885,
+      "overRef": 0.9885,
+      "ref": 0
+    }
+  },
+  {
+    "x": 4,
+    "y": 2,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-4-2",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 17
+      },
+      "b": {
+        "n": 155,
+        "events": 1
+      }
+    },
+    "delta": 10.32258064516129,
+    "t": {
+      "id": "hipotesis-4-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 10.32258064516129,
+      "mean": 10.24902221151765,
+      "median": 10.106411818729185,
+      "interval": [
+        5.472322427447318,
+        15.78167764826508
+      ],
+      "sd": 2.633699874369046,
+      "over0": 0.99999,
+      "overRef": 0.99999,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-4-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 10.32258064516129,
+      "mean": 10.26065,
+      "median": 10,
+      "interval": [
+        3,
+        19
+      ],
+      "sd": 4.216226908409156,
+      "over0": 0.9956,
+      "overRef": 0.9956,
+      "ref": 0
+    }
+  },
+  {
+    "x": 4,
+    "y": 3,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-4-3",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 17
+      },
+      "b": {
+        "n": 155,
+        "events": 0
+      }
+    },
+    "delta": 10.967741935483872,
+    "t": {
+      "id": "hipotesis-4-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 10.967741935483872,
+      "mean": 10.897447517872026,
+      "median": 10.744090413692586,
+      "interval": [
+        6.323941220833875,
+        16.411438012050716
+      ],
+      "sd": 2.567284842385676,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-4-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 10.967741935483872,
+      "mean": 10.89485,
+      "median": 11,
+      "interval": [
+        4,
+        20
+      ],
+      "sd": 4.085530613409222,
+      "over0": 0.99909,
+      "overRef": 0.99909,
+      "ref": 0
+    }
+  },
+  {
+    "x": 5,
+    "y": 0,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-5-0",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 16
+      },
+      "b": {
+        "n": 155,
+        "events": 3
+      }
+    },
+    "delta": 8.387096774193548,
+    "t": {
+      "id": "hipotesis-5-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 8.387096774193548,
+      "mean": 8.337366080271021,
+      "median": 8.237663345597745,
+      "interval": [
+        3.2535686711577485,
+        13.98615451242155
+      ],
+      "sd": 2.7274798924100208,
+      "over0": 0.99937,
+      "overRef": 0.99937,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-5-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 8.387096774193548,
+      "mean": 8.34233,
+      "median": 8,
+      "interval": [
+        0,
+        17
+      ],
+      "sd": 4.358936816977477,
+      "over0": 0.97188,
+      "overRef": 0.97188,
+      "ref": 0
+    }
+  },
+  {
+    "x": 5,
+    "y": 1,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-5-1",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 16
+      },
+      "b": {
+        "n": 155,
+        "events": 2
+      }
+    },
+    "delta": 9.032258064516128,
+    "t": {
+      "id": "hipotesis-5-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 9.032258064516128,
+      "mean": 8.976903040350528,
+      "median": 8.848865150950765,
+      "interval": [
+        4.091818460151515,
+        14.537487436493281
+      ],
+      "sd": 2.6457856795062193,
+      "over0": 0.99984,
+      "overRef": 0.99984,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-5-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 9.032258064516128,
+      "mean": 8.95694,
+      "median": 9,
+      "interval": [
+        1,
+        18
+      ],
+      "sd": 4.23893683867255,
+      "over0": 0.98442,
+      "overRef": 0.98442,
+      "ref": 0
+    }
+  },
+  {
+    "x": 5,
+    "y": 2,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-5-2",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 16
+      },
+      "b": {
+        "n": 155,
+        "events": 1
+      }
+    },
+    "delta": 9.67741935483871,
+    "t": {
+      "id": "hipotesis-5-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 9.67741935483871,
+      "mean": 9.627980391777271,
+      "median": 9.485855965110117,
+      "interval": [
+        4.940274986148334,
+        15.0753042614202
+      ],
+      "sd": 2.582741845211467,
+      "over0": 0.99994,
+      "overRef": 0.99994,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-5-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 9.67741935483871,
+      "mean": 9.59301,
+      "median": 9,
+      "interval": [
+        2,
+        18
+      ],
+      "sd": 4.108150180906133,
+      "over0": 0.994,
+      "overRef": 0.994,
+      "ref": 0
+    }
+  },
+  {
+    "x": 5,
+    "y": 3,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-5-3",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 16
+      },
+      "b": {
+        "n": 155,
+        "events": 0
+      }
+    },
+    "delta": 10.32258064516129,
+    "t": {
+      "id": "hipotesis-5-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 10.32258064516129,
+      "mean": 10.261479227885975,
+      "median": 10.108041458538143,
+      "interval": [
+        5.8639719023809205,
+        15.554986251143779
+      ],
+      "sd": 2.4828783550851687,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-5-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 10.32258064516129,
+      "mean": 10.2639,
+      "median": 10,
+      "interval": [
+        3,
+        19
+      ],
+      "sd": 4.007959259694922,
+      "over0": 0.99852,
+      "overRef": 0.99852,
+      "ref": 0
+    }
+  },
+  {
+    "x": 6,
+    "y": 0,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-6-0",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 15
+      },
+      "b": {
+        "n": 155,
+        "events": 3
+      }
+    },
+    "delta": 7.741935483870968,
+    "t": {
+      "id": "hipotesis-6-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 7.741935483870968,
+      "mean": 7.68628229887048,
+      "median": 7.581739861793844,
+      "interval": [
+        2.7216165454040437,
+        13.234540018371046
+      ],
+      "sd": 2.6707874573940305,
+      "over0": 0.99877,
+      "overRef": 0.99877,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-6-0",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 7.741935483870968,
+      "mean": 7.68659,
+      "median": 8,
+      "interval": [
+        0,
+        17
+      ],
+      "sd": 4.251151008226943,
+      "over0": 0.9636,
+      "overRef": 0.9636,
+      "ref": 0
+    }
+  },
+  {
+    "x": 6,
+    "y": 1,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-6-1",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 15
+      },
+      "b": {
+        "n": 155,
+        "events": 2
+      }
+    },
+    "delta": 8.387096774193548,
+    "t": {
+      "id": "hipotesis-6-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 8.387096774193548,
+      "mean": 8.338251097611442,
+      "median": 8.221561859947212,
+      "interval": [
+        3.5890548790614623,
+        13.740087443045464
+      ],
+      "sd": 2.5882938917985987,
+      "over0": 0.99976,
+      "overRef": 0.99976,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-6-1",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 8.387096774193548,
+      "mean": 8.31452,
+      "median": 8,
+      "interval": [
+        1,
+        17
+      ],
+      "sd": 4.140851197047096,
+      "over0": 0.97965,
+      "overRef": 0.97965,
+      "ref": 0
+    }
+  },
+  {
+    "x": 6,
+    "y": 2,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-6-2",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 15
+      },
+      "b": {
+        "n": 155,
+        "events": 1
+      }
+    },
+    "delta": 9.032258064516128,
+    "t": {
+      "id": "hipotesis-6-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 9.032258064516128,
+      "mean": 8.971915261501325,
+      "median": 8.832687246210153,
+      "interval": [
+        4.454886796774314,
+        14.222772674673452
+      ],
+      "sd": 2.504992293189494,
+      "over0": 0.99997,
+      "overRef": 0.99997,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-6-2",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 9.032258064516128,
+      "mean": 8.98725,
+      "median": 9,
+      "interval": [
+        2,
+        18
+      ],
+      "sd": 4.024081183300568,
+      "over0": 0.99144,
+      "overRef": 0.99144,
+      "ref": 0
+    }
+  },
+  {
+    "x": 6,
+    "y": 3,
+    "endpoint": {
+      "kind": "rate",
+      "id": "hipotesis-6-3",
+      "time": "Hasta día 3",
+      "unit": "pp",
+      "ref": 0,
+      "a": {
+        "n": 155,
+        "events": 15
+      },
+      "b": {
+        "n": 155,
+        "events": 0
+      }
+    },
+    "delta": 9.67741935483871,
+    "t": {
+      "id": "hipotesis-6-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": false,
+      "size": null,
+      "observed": 9.67741935483871,
+      "mean": 9.614871828036641,
+      "median": 9.456550668331705,
+      "interval": [
+        5.346787411853519,
+        14.806889095985033
+      ],
+      "sd": 2.419791042390964,
+      "over0": 1,
+      "overRef": 1,
+      "ref": 0
+    },
+    "r": {
+      "id": "hipotesis-6-3",
+      "seed": 24122026,
+      "runs": 100000,
+      "predictive": true,
+      "size": 100,
+      "observed": 9.67741935483871,
+      "mean": 9.61229,
+      "median": 9,
+      "interval": [
+        3,
+        18
+      ],
+      "sd": 3.872092572099598,
+      "over0": 0.998,
+      "overRef": 0.998,
+      "ref": 0
+    }
+  }
+]

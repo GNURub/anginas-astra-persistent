@@ -36,10 +36,21 @@ async function main(){
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
   };
   const capture=async(name)=>{if(debug)await page.screenshot({path:testFile(name+'.png'),animations:'disabled'});};
+  async function checkOutline(name){
+    const headings=await page.locator('main :is(h1,h2,h3,h4,h5,h6):visible').evaluateAll(nodes=>
+      nodes.map(n=>({level:+n.tagName[1],label:n.textContent.slice(0,55)})));
+    assert.equal(headings.filter(h=>h.level===1).length,1,name+' debe tener un título principal');
+    let level=0;
+    for (const h of headings){
+      assert.ok(h.level<=level+1,name+' salta del nivel '+level+' al '+h.level+' en '+h.label);
+      level=h.level;
+    }
+  }
   const go=async(name)=>{
     await click('[data-route="'+name+'"]');
     await q('[data-route="'+name+'"][aria-current="page"]').waitFor({state:'visible'});
     await q('#'+name+' h1').first().waitFor({state:'visible'});
+    await checkOutline(name);
   };
   const download=async sel=>{
     const [item]=await Promise.all([page.waitForEvent('download'),click(sel)]);
@@ -107,11 +118,14 @@ async function main(){
       await click('[data-filter='+filter+']');
       const count=base.filter(r=>filter==='all'||r.group===filter||(filter==='combo'&&r.combo)).length;
       assert.equal(await q('.dataRow').count(),count,filter);
+      await checkOutline('filtro '+filter);
       await checkLayout('filtro '+filter);
     }
     await q('#search').fill('cetilpiridinio');assert.equal(await q('.dataRow').count(),2);
     await q('#search').fill('acido acetILSALICILICO');assert.equal(await q('.dataRow').count(),1);
-    await q('#search').fill('x'.repeat(280));assert.ok(await q('#empty').isVisible());await click('[data-act=clear]');
+    await q('#search').fill('x'.repeat(280));assert.ok(await q('#empty').isVisible());
+    await checkOutline('búsqueda sin resultados');await capture('sin-resultados');
+    await click('[data-act=clear]');
     assert.equal(await q('.dataRow').count(),base.length);
     console.log(engine,'filtros, descargas, cronología, cálculo manual y restablecimiento correctos.');
     let count=0;
@@ -201,7 +215,10 @@ async function main(){
     const mol=await download('#metodo [data-act=coords]');assert.equal(mol.molecules.length,molecules.length);
     const energy=await download('#metodo [data-act=energies]');assert.equal(energy.trim().split('\n').length,1+molecules.reduce((sum,m)=>sum+m.attempted,0));
     const nDetails=await q('#metodo summary').count();
-    for(let i=0;i<nDetails;i++)await q('#metodo summary').nth(i).click();
+    for(let i=0;i<nDetails;i++){
+      await q('#metodo summary').nth(i).click();
+      await checkOutline('método desplegado '+i);
+    }
     await checkLayout('método abierto');
     console.log(engine,'escenarios, gráficos,',molecules.length,'modelos en 3D y exportaciones correctos.');
     await go('comparar');
@@ -210,6 +227,7 @@ async function main(){
     }
     await size(390,844);await page.goto(url);await page.reload();await q('#results').waitFor();await capture('vista-movil');
     await click('[data-choose="amccero"]');await q('.reading .panel').waitFor();await capture('detalle-movil');
+    await checkOutline('detalle móvil');
     await click('.panel [data-act=sensitivity]');await q('#matrix').waitFor();await click('[data-x="5"][data-y="1"]');await checkLayout('matriz móvil');
     await click('[data-jump=amccero]');await q('.reading .panel').waitFor();await click('[data-act=back]');await q('#listpane').waitFor();
     await click('[data-filter=bacterial]');await click('[data-choose="bac-flu"]');await q('.reading .panel').waitFor();await page.goBack();await q('#listpane').waitFor();

@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7+D/2IsSd+VhmOJYut2QVGWB2Zy/JrmfL6ELXcjFZbI='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S4RxCyZHe9FzTRckqAlCCZhKR246YIWm5Ui8Bh11lA8='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Proyecto de prueba de Astra persistent. Comparación de medicamentos sin receta para las anginas en adultos. Simulaciones exploratorias y moléculas en 3D.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%234b44ba'/%3E%3Cpath d='M9 29L17 14 26 25 33 12' fill='none' stroke='white' stroke-width='3'/%3E%3Cg fill='white'%3E%3Ccircle cx='9' cy='29' r='4'/%3E%3Ccircle cx='17' cy='14' r='4'/%3E%3Ccircle cx='26' cy='25' r='4'/%3E%3Ccircle cx='33' cy='12' r='4'/%3E%3C/g%3E%3C/svg%3E">
 <title>Anginas · Dolor, resolución clínica e infección en adultos</title>
@@ -33,8 +33,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,su
 .sr,.skip:not(:focus){position:absolute;overflow:hidden;white-space:nowrap;clip-path:inset(50%);width:1px;height:1px;margin:-1px;padding:0}
 .skip:focus{position:absolute;left:15px;top:10px;padding:10px;background:white;z-index:20}
 p,h1,h2,h3,h4,figure{margin:0}
-h1,h2,h3,h4{font-weight:710;line-height:1.18;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(30px,2.7vw,41px);letter-spacing:-.036em}
+h1,h2,h3,h4{font-weight:710;line-height:1.18;letter-spacing:-0.025em;text-wrap:balance}
+h1{font-size:clamp(30px,2.7vw,41px);letter-spacing:-0.036em}
 h2{font-size:24px}h3{font-size:19px}h4{font-size:16px}
 strong,b{font-weight:710}
 p,li{overflow-wrap:break-word;text-wrap:pretty}
@@ -105,7 +105,8 @@ main.wrap{padding-top:32px}
 .search input::placeholder{color:var(--muted)}
 .context,.infoBox{padding:16px 18px;font-size:15px;border-radius:12px;background:#e9eefc;color:#293867}
 .context{margin-bottom:14px}
-.context h3{margin-bottom:5px}
+.context h2{margin-bottom:5px}
+.context h2,#empty h2{font-size:19px}
 .context a{font-weight:650}
 .tablebox,.panel,.viewbox,.mol-stage{background:white;border:1px solid var(--line);border-radius:var(--radius)}
 .tablebox{overflow:hidden}
@@ -338,7 +339,8 @@ main :is(h1,h2,h3){overflow-wrap:break-word}
 .story summary{cursor:pointer;line-height:1.35;padding:15px 0;font-size:16px;font-weight:670;color:var(--violet-ink)}
 .story summary:hover{color:var(--violet)}
 .story summary span{font-weight:500;color:var(--muted)}
-.story summary+h4{margin-top:3px}
+#metodo .story details>h3{font-size:16px}
+#metodo .story summary+h3{margin-top:3px}
 .story #rescue{margin-top:16px;border-bottom:1px solid var(--line)}
 #rescue .visitcontrols{margin:18px 0 0;gap:12px}
 #rescue .visitcontrols label{flex:1;min-width:100px}
@@ -452,7 +454,8 @@ main :is(h1,h2,h3){overflow-wrap:break-word}
  .keywarning b{margin-right:6px}
  .keywarning [data-ico=shield] svg{width:19px;height:19px}
  .workspace{display:block}
- #comparar:not(.reading) .rightpane,#comparar.reading .lead{display:none}
+ #comparar:not(.reading) .rightpane,#comparar.reading .lead p,#comparar.reading .lead .keywarning{display:none}
+ #comparar.reading .lead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .rightpane{position:static;max-width:675px;margin:0 auto}
  .mobilebar{display:flex;margin:-5px 0 12px}
  .mobilebar .textbtn{min-height:36px;font-size:15px}
@@ -624,7 +627,7 @@ main :is(h1,h2,h3){overflow-wrap:break-word}
  .mainTable td.end small{font-size:12px}
  .mainTable .headData,.mainTable .word{overflow-wrap:anywhere;hyphens:auto}
  .context{font-size:14px;padding:14px}
- .context h3{font-size:17px}
+ .context h2{font-size:17px}
  dialog{padding:19px}
  .dialoghead{top:-19px}
  .dialoghead h2{font-size:19px}
@@ -807,7 +810,6 @@ main>section{scroll-margin-block-start:180px}
  .filtertabs button:nth-child(n+4){grid-column:span 3}
  .tablehelp{font-size:12.5px}
  .tablehelp .textbtn{font-size:12.5px}
- .mainTable thead th span{font-size:11.5px}
  .mainTable th span.word{font-size:14.5px}
  .mainTable tbody th{padding-left:10px}
 }
@@ -818,7 +820,7 @@ main>section{scroll-margin-block-start:180px}
 <header class="mast">
   <div class="disclaimer">
     <div class="wrap">
-      <p><strong>Proyecto de prueba de Astra persistent.</strong> <span>No sustituye una valoración médica.</span></p>
+      <p><strong>Proyecto de prueba de Astra persistent.</strong> <span>Este panel no sustituye una valoración médica.</span></p>
       <a id="offline" href="./index.html" download="Anginas.html" hidden=""><span data-ico="download"></span>Guardar HTML<span class="offlineExtra"> sin conexión</span></a>
     </div>
   </div>
@@ -874,10 +876,10 @@ main>section{scroll-margin-block-start:180px}
             </tr></thead>
             <tbody id="results"></tbody>
           </table>
-          <div id="empty" hidden=""><h3>No hay coincidencias</h3><p>Prueba con otro nombre o quita el filtro.</p><button class="btn light" data-act="clear">Ver todas</button></div>
+          <div id="empty" hidden=""><h2>Sin resultados para esta búsqueda</h2><p>Prueba con otro nombre o quita el filtro.</p><button class="btn light" data-act="clear">Ver todas</button></div>
           <div class="tablefoot"><span id="rowcount"></span><a href="#metodo">Método y fuentes</a></div>
         </div>
-        <p class="explain"><strong>Cada fila responde a una pregunta distinta.</strong> El signo positivo favorece a la primera opción. Los estudios usaron medidas y plazos diferentes. No compares las cifras entre filas.</p>
+        <p class="explain"><strong>Compara los dos grupos de cada fila.</strong> Una diferencia positiva favorece a la primera opción. Las medidas y los plazos varían entre estudios, por lo que las cifras de distintas filas no son directamente comparables.</p>
         <p class="explain" id="footBen">* El control del espray se cronometró desde la pulverización. Con la pastilla, el reloj empezó cuando terminó de disolverse, unos 9 minutos después de la toma.</p>
       </div>
       <aside class="rightpane" id="inspector" aria-label="Análisis de la comparación seleccionada" tabindex="-1"></aside>
@@ -3294,7 +3296,7 @@ function visibleRows(){
 function renderTable() {
   const rows=visibleRows(),ctx=contextText[state.filter];
   $('#context').hidden=!ctx;
-  $('#context').innerHTML=ctx?'<h3>'+ctx[0]+'</h3>'+ctx[1]+' <a href="#infeccion">Rapidez e infección</a>':'';
+  $('#context').innerHTML=ctx?'<h2>'+ctx[0]+'</h2>'+ctx[1]+' <a href="#infeccion">Rapidez e infección</a>':'';
   $$('.filtertabs button').forEach(b=>b.setAttribute('aria-pressed',String(state.filter===b.dataset.filter)));
   const prevId=state.id;
   if (rows.length&&!rows.includes(selected())){state.id=rows[0].id;resetChoices();}
@@ -3818,15 +3820,15 @@ function renderMethod(){
     '<p>Cada medición de la tabla se estudió por separado con <b>100.000 muestras del efecto medio y 100.000 ensayos virtuales</b>. Un contraste positivo favorece a la primera opción. Para las escalas de irritación en las que menos es mejor se invierte el signo. La tabla muestra el contraste observado o ajustado y, debajo, el intervalo creíble central del 95 % del efecto medio.</p>'+
     '<p>El detalle abre en ensayos virtuales. Cada réplica incorpora la incertidumbre del efecto y el azar de volver a medirlo con participantes similares. Se usan 100 personas por grupo inicialmente, salvo en los contrastes ajustados. No son pacientes reales adicionales. Cambiar el tamaño no multiplica la información original.</p>'+
     '<details><summary>Modelos, supuestos y comprobaciones</summary>'+
-    '<h4>Proporciones y respuestas binarias</h4><p>Para k respuestas de n, cada grupo se estima independientemente mediante una beta con parámetros k + 0,5 y n − k + 0,5, con distribución inicial de Jeffreys. Se resta la proporción del segundo grupo a la del primero y se multiplica por 100. La predicción usa una beta-binomial exacta por grupo, con m observaciones nuevas. Con muy pocos eventos, la elección de la distribución inicial tiene más influencia.</p>'+
-    '<h4>Visitas sucesivas</h4><p>El simulador de plazos es un análisis adicional. Para cada tramo se usan como numerador las nuevas respuestas desde el control previo y como denominador quienes aún no las habían registrado. Se modeliza una probabilidad independiente por tramo. Los recuentos se acumulan en cada réplica. Así se mantiene el orden temporal y puede haber pequeñas diferencias con los modelos de visitas sueltas. Se tratan las respuestas no documentadas como no registradas.</p><a href="#infeccion/plazos">Abrir el simulador de plazos</a>'+
-    '<h4>Medias y desviaciones estándar</h4><p>Se supone una distribución normal por grupo con media y varianza desconocidas y una densidad inicial proporcional al inverso de la varianza. Para la media se usa una t de Student con n − 1 grados de libertad centrada en la media publicada. Su escala es s/√n. Para una media futura se usa s × √(1/n + 1/m). Se simulan ambos grupos de forma independiente.</p>'+
-    '<h4>Contrastes ajustados</h4><p>Se usa una normal centrada en el contraste con el error estándar publicado o estimado como anchura del intervalo de confianza del 95 % dividida por 3,92. Para la réplica se mantiene el diseño original y se multiplica el error estándar por √2. Es una aproximación y puede no reproducir exactamente el intervalo del artículo.</p>'+
-    '<h4>Incertidumbre y límites</h4><p>Se calculan los percentiles 2,5 y 97,5 con interpolación lineal. La proporción que supera un umbral excluye los empates. El umbral es ilustrativo, sin valor clínico universal. La semilla inicial es '+Motor.BASE_SEED+', combinada con el identificador de cada medición y modelo. Volver a simular cambia la semilla. Los controles del tiempo no generan observaciones intermedias.</p>'+
+    '<h3>Proporciones y respuestas binarias</h3><p>Para k respuestas de n, cada grupo se estima independientemente mediante una beta con parámetros k + 0,5 y n − k + 0,5, con distribución inicial de Jeffreys. Se resta la proporción del segundo grupo a la del primero y se multiplica por 100. La predicción usa una beta-binomial exacta por grupo, con m observaciones nuevas. Con muy pocos eventos, la elección de la distribución inicial tiene más influencia.</p>'+
+    '<h3>Visitas sucesivas</h3><p>El simulador de plazos es un análisis adicional. Para cada tramo se usan como numerador las nuevas respuestas desde el control previo y como denominador quienes aún no las habían registrado. Se modeliza una probabilidad independiente por tramo. Los recuentos se acumulan en cada réplica. Así se mantiene el orden temporal y puede haber pequeñas diferencias con los modelos de visitas sueltas. Se tratan las respuestas no documentadas como no registradas.</p><a href="#infeccion/plazos">Abrir el simulador de plazos</a>'+
+    '<h3>Medias y desviaciones estándar</h3><p>Se supone una distribución normal por grupo con media y varianza desconocidas y una densidad inicial proporcional al inverso de la varianza. Para la media se usa una t de Student con n − 1 grados de libertad centrada en la media publicada. Su escala es s/√n. Para una media futura se usa s × √(1/n + 1/m). Se simulan ambos grupos de forma independiente.</p>'+
+    '<h3>Contrastes ajustados</h3><p>Se usa una normal centrada en el contraste con el error estándar publicado o estimado como anchura del intervalo de confianza del 95 % dividida por 3,92. Para la réplica se mantiene el diseño original y se multiplica el error estándar por √2. Es una aproximación y puede no reproducir exactamente el intervalo del artículo.</p>'+
+    '<h3>Incertidumbre y límites</h3><p>Se calculan los percentiles 2,5 y 97,5 con interpolación lineal. La proporción que supera un umbral excluye los empates. El umbral es ilustrativo, sin valor clínico universal. La semilla inicial es '+Motor.BASE_SEED+', combinada con el identificador de cada medición y modelo. Volver a simular cambia la semilla. Los controles del tiempo no generan observaciones intermedias.</p>'+
     '<p>Se contrastaron medias y varianzas con sus valores teóricos. Se comprobaron también 14 intervalos de referencia por integración, convolución o fórmula analítica, y los dos escenarios extremos del análisis sin antibióticos. Las simulaciones no corrigen sesgos de publicación, patrocinio, abandonos, uso de rescate, heterogeneidad entre centros ni comparaciones múltiples. No se estimó un balance individual de eficacia y riesgo.</p></details>'+
     '<details><summary>Qué significa «sin antibiótico registrado»</summary><p>El ensayo TH0705 informó de 21 y 3 respuestas estrictas al menos una vez, y de 6 y 8 personas con antibacteriano sistémico registrado, sobre 155 por grupo. Para dos conjuntos de tamaños a y b, el solapamiento puede variar entre el máximo de 0 y a + b − n, y el mínimo de a y b. Se resta el solapamiento del número de respuestas de cada grupo y se mantiene el denominador de 155.</p>'+
     '<p>Se evaluaron las 7 × 4 combinaciones enteras posibles sin dar más peso a ninguna. Se aplicó a cada recuento hipotético el mismo modelo binario. Los intervalos son condicionales a cada supuesto. La tabla no estima un efecto causal entre quienes nunca usaron antibióticos.</p>'+btn('sensitivity','Ver los 28 escenarios','textbtn','wave')+
-    '<h4>Análisis separado del paracetamol de rescate</h4><p>En el ensayo de bencidamina y cetilpiridinio se usó la misma regla con un desenlace diferente. Se resta del total de resoluciones a los 4 días el número hipotético que también usó paracetamol de rescate durante su seguimiento de 4 o 7 días. Hay 18 × 13 cruces posibles. Esta definición conserva 118 y 57 personas por grupo. No se conoce la secuencia individual de la medicación y la mejoría.</p></details>'+
+    '<h3>Análisis separado del paracetamol de rescate</h3><p>En el ensayo de bencidamina y cetilpiridinio se usó la misma regla con un desenlace diferente. Se resta del total de resoluciones a los 4 días el número hipotético que también usó paracetamol de rescate durante su seguimiento de 4 o 7 días. Hay 18 × 13 cruces posibles. Esta definición conserva 118 y 57 personas por grupo. No se conoce la secuencia individual de la medicación y la mejoría.</p></details>'+
     '<details><summary>Qué se calculó en las moléculas</summary><p>Partimos de las estructuras de PubChem. Con RDKit '+molecular.rdkit+' se generaron dos tandas de 64 configuraciones espaciales por estructura, semillas '+molecular.seeds.join(' y ')+'. Se usó ETKDGv3 y se minimizó la energía con MMFF94s, hasta 2.000 iteraciones. Se guardó la energía de cada cálculo convergente respecto del menor valor hallado para esa misma molécula.</p>'+
     '<p>Se muestran hasta cuatro formas separadas por al menos 0,05 kcal/mol en energía. No son una distribución en el organismo ni una búsqueda exhaustiva. Las geometrías aisladas no predicen la eficacia en personas, las interacciones entre fármacos ni la eliminación de virus o bacterias.</p><a href="#moleculas">Explorar las moléculas</a></details>'+
     '</article><aside class="minw"><section class="story viewbox resources"><h2>Datos para reproducir el análisis</h2><p>Los CSV conservan las simulaciones de referencia. Para guardar una simulación modificada, usa «Guardar cálculo» en la comparación.</p>'+

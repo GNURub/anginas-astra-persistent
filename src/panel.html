@@ -50,20 +50,21 @@
     <div class="workspace">
       <div class="leftpane" id="listpane">
         <div class="filters">
-          <div class="filtertabs" role="group" aria-label="Filtrar por causa o combinación">
+          <div class="filtertabs" role="group" aria-label="Filtrar por resultado, causa o tipo de medicamento">
             <button type="button" data-filter="all" aria-pressed="true">Todas</button>
             <button type="button" data-filter="zero" aria-pressed="false">Sin dolor</button>
             <button type="button" data-filter="viral" aria-pressed="false">Vírica</button>
             <button type="button" data-filter="bacterial" aria-pressed="false">Bacteriana</button>
             <button type="button" data-filter="combo" aria-pressed="false">Combinaciones</button>
+            <button type="button" data-filter="antiseptic" aria-pressed="false">Antisépticos</button>
           </div>
           <label class="search"><span data-ico="search"></span><input id="search" type="search" placeholder="Buscar" aria-label="Buscar por principio activo o comparador" autocomplete="off"></label>
         </div>
         <div id="context" class="context" hidden=""></div>
-        <div class="tablehelp"><span><span class="deskCue">Intervalos para el efecto medio. </span><span class="touchCue">Toca una fila para simular. </span><span class="ppNote"><b>pp</b> = puntos porcentuales.</span></span><button class="textbtn" data-act="read"><span data-ico="info"></span>Cómo leerla</button></div>
+        <div class="tablehelp"><span><span class="deskCue">Intervalos para el efecto medio. </span><span class="touchCue">Toca una fila para ver detalles. </span><span class="ppNote"><b>pp</b> = puntos porcentuales.</span></span><button class="textbtn" data-act="read"><span data-ico="info"></span>Cómo leerla</button></div>
         <div class="tablebox">
           <table class="mainTable">
-            <caption class="sr">Principios activos y combinaciones frente a su propio comparador. Elige una fila para ver la simulación.</caption>
+            <caption class="sr">Principios activos y combinaciones frente a su propio comparador. Elige una fila para ver el cálculo o su ficha.</caption>
             <thead><tr>
               <th scope="col">Principios activos<span>y comparador</span></th>
               <th scope="col" class="headData">Resultado<span>y plazo</span></th>
@@ -98,6 +99,9 @@
 <script id="data-cima" type="application/json">/*CIMA*/</script>
 <script id="data-energy" type="text/plain">/*ENERGY*/</script>
 <script id="data-csv" type="text/plain">/*CSV*/</script>
+<script id="data-chxcsv" type="text/plain">/*CHXCSV*/</script>
+<script id="data-saliva" type="application/json">/*SALIVA*/</script>
+<script id="data-salivacsv" type="text/plain">/*SALIVACSV*/</script>
 <script id="font-license" type="text/plain">/*LICENSE*/</script>
 <script>
 /*SCRIPTS*/

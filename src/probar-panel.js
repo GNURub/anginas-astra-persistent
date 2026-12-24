@@ -63,7 +63,7 @@ async function main(){
   async function checkLayout(name){
     const problem=await page.evaluate(()=>{
       const body=document.documentElement;
-      const list=[...document.querySelectorAll('button:not(.rowwrap),.search,.filtertabs,.tabs, .panel, .tablebox, .datarows, .story,.rangebox,.viewbox,.timeplay,.timeactions,.workspace,.wrap,.stagecontrols, .mainTable .word, nav,td, .visitcontrols')];
+      const list=[...document.querySelectorAll('button:not(.rowwrap),.search,.filtertabs,.tabs, .panel, .tablebox, .datarows, .story,.rangebox,.viewbox,.timeplay,.timeactions,.workspace,.wrap,.filters,.stagecontrols, .mainTable .word, nav,td,.salivaControls,.salivaTable, .visitcontrols')];
       const overflowing=list.filter(e=>e.clientWidth>0&&e.scrollWidth-e.clientWidth>3).map(e=>[e.id||e.className,e.clientWidth,e.scrollWidth]);
       if(body.scrollWidth>innerWidth+2)overflowing.unshift(['document',innerWidth,body.scrollWidth]);
       if([...document.querySelectorAll('svg')].some(s=>/NaN|Infinity|undefined/.test(s.innerHTML)))overflowing.push(['SVG no válido']);
@@ -114,12 +114,34 @@ async function main(){
     await page.waitForFunction(()=>document.querySelector('[data-act=play]')?.textContent.includes('Reproducir'));
     assert.equal(await text('#instant'),'7 días');await click('[data-simtime]');
     assert.equal(await q('#time').inputValue(),'1');
-    for(const filter of ['zero','viral','bacterial','combo','all']){
+    for(const filter of ['zero','viral','bacterial','combo','antiseptic','all']){
       await click('[data-filter='+filter+']');
-      const count=base.filter(r=>filter==='all'||r.group===filter||(filter==='combo'&&r.combo)).length;
+      const count=base.filter(r=>filter==='all'||r.group===filter||(filter==='combo'&&r.combo)||(filter==='antiseptic'&&r.antiseptic)||(filter==='zero'&&['angal','angal-s'].includes(r.id))).length;
       assert.equal(await q('.dataRow').count(),count,filter);
       await checkOutline('filtro '+filter);
       await checkLayout('filtro '+filter);
+      if(filter==='antiseptic'){
+        assert.equal(await q('.picked').getAttribute('data-row'),'clorhexidina-lidocaina');
+        assert.match(await text('.picked .end'),/3,0 mm/);
+        await capture('vista-antisepticos');
+        await q('#search').fill('clorohexidina');
+        assert.equal(await q('.dataRow').count(),base.filter(r=>r.mols.includes('chx')).length);
+        await click('[data-choose="clorhexidina"]');
+        assert.match(await text('#inspector'),/Deratin/);
+        assert.equal(await q('#hist').count(),0);
+        await capture('clorhexidina-sola');
+        await click('[data-jump="clorhexidina-lidocaina"]');
+        await q('#hist').waitFor();
+        await choose('outcome',1);await choose('time',1);
+        assert.match(await text('.summary'),/51,4/);
+        await click('[data-tab=study]');assert.match(await text('#panelBody'),/1694,6/);
+        await q('#search').fill('angileptol');
+        assert.equal(await q('.dataRow').count(),1);
+        await q('#search').fill('povidona yodada');
+        assert.equal(await q('#inspector [data-act=mol]').count(),0);
+        assert.match(await text('#inspector'),/amigdalitis/);
+        await q('#search').fill('resorborina');assert.match(await text('#inspector'),/corticoide/);
+      }
     }
     await q('#search').fill('cetilpiridinio');assert.equal(await q('.dataRow').count(),2);
     await q('#search').fill('acido acetILSALICILICO');assert.equal(await q('.dataRow').count(),1);
@@ -156,6 +178,35 @@ async function main(){
     }
     console.log(engine,count,'mediciones verificadas en la interfaz.');
     await go('infeccion');assert.match(await text('#infeccion'),/No se puede estimar/);
+    const fig=require('./sensibilidad.js').reconstruct(base);
+    await q('#alivioClor').evaluate(el=>el.scrollIntoView({block:'start'}));await capture('supuestos-clorhexidina');
+    assert.match(await text('#chxEstimate'),/12,0 pp/);
+    await click('[data-act=chxHigh]');assert.match(await text('#chxEstimate'),/17,7 pp/);
+    for(const z of fig.cases){
+      await choose('chxA',z.x);await choose('chxB',z.y);
+      const content=await text('#chxEstimate');
+      assert.ok(content.includes(fmt(z.delta)+' pp')&&content.includes((23+z.x)+'/106')&&content.includes((8+z.y)+'/103'));
+    }
+    const chx=await download('#alivioClor [data-act=exportChx]');
+    assert.equal(chx.trim().split('\n').length,16);
+    assert.ok(chx.includes('hipotético'));
+    const sal=require('../datos/saliva.json');
+    await q('#antisepticos').scrollIntoViewIfNeeded();
+    await q('#antisepticos').evaluate(el=>el.scrollIntoView({block:'start'}));await capture('arn-saliva');
+    for(const cut of [50,90])for(const i of [0,1,2])for(const model of ['t','r']){
+      await choose('salivaCut',cut);await choose('salivaVisit',i);await choose('salivaModel',model);
+      const subset=sal.estimates.filter(s=>s.visit===i&&s.cut===cut);
+      assert.equal(await q('.salivaTable tbody tr').count(),3);
+      for(const [j,z] of subset.entries()){
+        const txt=await q('.salivaTable tbody tr').nth(j).textContent();
+        assert.ok(txt.includes(z.name)&&txt.includes(z.endpoint.a.events+' de '+z.endpoint.a.n));
+        assert.ok(z[model].interval.every(n=>txt.includes(fmt(n))),z.endpoint.id);
+      }
+    }
+    await click('[data-act=salivaRun]');assert.match(await text('#salivaResults'),/24122027/);
+    const saliva=await download('#antisepticos [data-act=exportSaliva]');
+    assert.equal(saliva.trim().split('\n').length,19);
+    assert.ok(saliva.includes('COVID-19'));
     await click('#rescue summary');await q('#rescueResult .pairset').waitFor();
     assert.match(await text('#rescueResult'),/7,4 pp/);
     assert.match(await text('#rescueResult'),/46\/118/);
@@ -226,6 +277,18 @@ async function main(){
       await size(w,844);await checkLayout('anchura '+w);
     }
     await size(390,844);await page.goto(url);await page.reload();await q('#results').waitFor();await capture('vista-movil');
+    await click('[data-filter=antiseptic]');await capture('antisepticos-movil');
+    await click('#context a[href="#moleculas/chx"]');await q('#structure').waitFor();
+    assert.equal(await q('#molecule').inputValue(),'chx');await capture('molecula-clorhexidina');
+    await page.goBack();await q('#listpane').waitFor();
+    await click('[data-choose="clorhexidina-lidocaina"]');await q('.reading .panel').waitFor();
+    await checkLayout('clorhexidina móvil');await capture('clorhexidina-movil');
+    await click('#inspector a[href="#infeccion/clorhexidina"]');await q('#chxEstimate').waitFor();
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'alivioClor');
+    await checkLayout('supuestos móvil');await page.goBack();await q('.reading .panel').waitFor();
+    await page.goBack();await q('#listpane').waitFor();
+    assert.equal(await q('[data-filter=antiseptic]').getAttribute('aria-pressed'),'true');
+    await click('[data-filter=all]');
     await click('[data-choose="amccero"]');await q('.reading .panel').waitFor();await capture('detalle-movil');
     await checkOutline('detalle móvil');
     await click('.panel [data-act=sensitivity]');await q('#matrix').waitFor();await click('[data-x="5"][data-y="1"]');await checkLayout('matriz móvil');

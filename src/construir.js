@@ -6,13 +6,15 @@ const output=path.resolve(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(output,f),'utf8');
 const readData=f=>read('datos/'+f);
 const data=f=>JSON.stringify(JSON.parse(readData(f))).replaceAll('<','\\u003c');
-const js=['ensayos','simulador','sensibilidad','modelo3d','interfaz'].map(f=>read('src/'+f+'.js')).join('\n').replaceAll('\r\n','\n');
+const js=['antisepticos','ensayos','simulador','sensibilidad','modelo3d','interfaz'].map(f=>read('src/'+f+'.js')).join('\n').replaceAll('\r\n','\n');
 const font=fs.readFileSync(path.join(output,'datos','tipografia.woff2')).toString('base64');
 const css=read('src/panel.css').replace('/*FONT*/',()=>font);
 const content={
   STYLE:css, REPORTS:data('resultados.json'), VISITS:data('visitas.json'), CROSS:data('sensibilidad.json'), CROSSCSV:readData('sensibilidad.csv'),
   MOLECULES:data('conformaciones.json'), CIMA:data('cima.json'), ENERGY:readData('energias.csv'), RESCUE:readData('rescate.csv'),
-  CSV:readData('resultados.csv'), LICENSE:readData('FUENTE.txt'), SCRIPTS:js,
+  CHXCSV:readData('clorhexidina-escenarios.csv'),
+  CSV:readData('resultados.csv'), SALIVA:data('saliva.json'), SALIVACSV:readData('saliva.csv'),
+  LICENSE:readData('FUENTE.txt'), SCRIPTS:js,
   HASH:createHash('sha256').update('\n'+js+'\n').digest('base64')
 };
 let html=read('src/panel.html');

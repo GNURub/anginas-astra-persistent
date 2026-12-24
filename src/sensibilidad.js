@@ -27,6 +27,37 @@ const Cruces = (() => {
     const high=cases.reduce((l,t)=>t.delta>l.delta?t:l);
     return {a,b,cases,low,high,medications};
   }
-  return {enumerate};
+  // Sensibilidad de la figura 5 de Zourabichvili. Solo si los cuatro
+  // porcentajes son fracciones crudas de un único denominador por brazo,
+  // redondeadas a la décima, existe la siguiente reconstrucción.
+  function reconstruct(base){
+    const row=base.find(r=>r.id==='clorhexidina-lidocaina');
+    const original=row.series[0].points[0];
+    const categories=['Completo','Moderado','Leve','Ninguno'];
+    function possible(full,tenths) {
+      const options=[];
+      for(let n=1;n<=full;n++){
+        const counts=tenths.map(p=>Math.round(p*n/1000));
+        if(counts.reduce((x,y)=>x+y,0)!==n) continue;
+        if(tenths.every((p,i)=>Math.round(1000*counts[i]/n)===p))
+          options.push({full,n,counts,display:tenths.map(p=>p/10),missing:full-n});
+      }
+      if(options.length!==1)throw Error('Reconstrucción no identificable');
+      return options[0];
+    }
+    const a=possible(original.a.n,[225,314,402,59]);
+    const b=possible(original.b.n,[79,277,515,129]);
+    const cases=[];
+    for(let x=0;x<=a.missing;x++)for(let y=0;y<=b.missing;y++){
+      const group=(arm,additional)=>({events:arm.counts[0]+additional,n:arm.full});
+      const endpoint={kind:'rate',id:'figura5-'+x+'-'+y,time:'2 h',unit:'pp',ref:0,a:group(a,x),b:group(b,y)};
+      cases.push({x,y,endpoint,delta:100*(endpoint.a.events/a.full-endpoint.b.events/b.full)});
+    }
+    const low=cases.reduce((l,t)=>t.delta<l.delta?t:l);
+    const high=cases.reduce((l,t)=>t.delta>l.delta?t:l);
+    const scope='Escenario hipotético de alivio completo a las 2 h con clorhexidina y lidocaína frente a placebo. Denominadores inferidos de la figura 5 bajo supuestos de redondeo, sin confirmación individual. No acredita curación.';
+    return {a,b,categories,cases,low,high,scope};
+  }
+  return {enumerate,reconstruct};
 })();
 if (typeof module!=='undefined'&&module.exports)module.exports=Cruces;

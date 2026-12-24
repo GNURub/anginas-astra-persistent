@@ -69,7 +69,8 @@
             }
           ]
         }
-      ]
+      ],
+      "antiseptic": true
     },
     {
       "id": "amccero",
@@ -189,7 +190,8 @@
             }
           ]
         }
-      ]
+      ],
+      "antiseptic": true
     },
     {
       "id": "flucero",
@@ -842,7 +844,8 @@
             }
           ]
         }
-      ]
+      ],
+      "antiseptic": true
     },
     {
       "id": "amc",
@@ -946,6 +949,147 @@
             }
           ]
         }
+      ],
+      "antiseptic": true
+    },
+    {
+      "id": "clorhexidina-lidocaina",
+      "group": "general",
+      "antiseptic": true,
+      "combo": true,
+      "a": "Clorhexidina + lidocaína",
+      "b": "Placebo",
+      "n": 209,
+      "form": "Pastilla",
+      "cause": "Prueba rápida de estreptococo A negativa",
+      "question": "Dolor medio",
+      "summary": "Durante las dos primeras horas, el dolor bajó de media 3 mm más con la pastilla que con placebo en una escala de 100 mm. El intervalo incluye el cero. Se desconoce cuánto aporta la clorhexidina sola.",
+      "population": "209 adultos con faringitis de menos de 72 h, puntuación de McIsaac menor de 2 y prueba rápida de estreptococo A negativa. No se confirmó un virus. Se excluyeron los antibióticos en los 14 días previos.",
+      "measurement": "Mejoría del dolor en una escala visual de 100 mm. Para el promedio inicial se divide el área de cambio de cada grupo y su desviación entre 120 minutos. El resultado a las 2 h es una medición puntual distinta.",
+      "evidence": "Para el área de cambio del dolor se publicaron 1694,6 ± 1867,5 frente a 1339,7 ± 1660,3 mm·min (p = 0,09). La pastilla estudiada contenía 5 mg de dihidrocloruro de clorhexidina y 1 mg de hidrocloruro de lidocaína. Angistop tiene las mismas cantidades nominales. No se ha comprobado equivalencia entre marcas.",
+      "caveat": "Se toman los valores ± como desviaciones estándar y los tamaños del análisis completo (106 y 103) en las cinco mediciones de intensidad. Estimación sin ajuste por covariables ni por múltiples comparaciones. Hubo desviaciones de protocolo, entre ellas 17 por medicación concomitante prohibida. No se puede certificar un seguimiento sin antibióticos ni la eliminación de patógenos.",
+      "refs": [
+        "clorEnsayo",
+        "clorRegistro",
+        "ft90241"
+      ],
+      "cima": [
+        "90241"
+      ],
+      "mols": [
+        "chx",
+        "lid"
+      ],
+      "series": [
+        {
+          "label": "Dolor medio",
+          "points": [
+            {
+              "kind": "mean",
+              "id": "clor-AUC",
+              "time": "Media 0–2 h",
+              "unit": "mm",
+              "ref": 0,
+              "invert": false,
+              "a": {
+                "n": 106,
+                "mean": 14.121666666666666,
+                "sd": 15.5625
+              },
+              "b": {
+                "n": 103,
+                "mean": 11.164166666666667,
+                "sd": 13.835833333333333
+              }
+            }
+          ]
+        },
+        {
+          "label": "Dolor en cada control",
+          "axis": "Reducción del dolor (mm sobre 100)",
+          "description": "Cambio respecto al inicio en la escala de 100 mm al cumplirse dos horas y en el control del cuarto día. Son los mismos grupos y dos momentos distintos. El tiempo entre visitas no se observó de forma continua.",
+          "points": [
+            {
+              "kind": "mean",
+              "id": "clor-2h",
+              "time": "2 h",
+              "unit": "mm",
+              "ref": 0,
+              "invert": false,
+              "a": {
+                "n": 106,
+                "mean": 19.3,
+                "sd": 20
+              },
+              "b": {
+                "n": 103,
+                "mean": 14,
+                "sd": 16.8
+              }
+            },
+            {
+              "kind": "mean",
+              "id": "clor-d4",
+              "time": "Día 4",
+              "unit": "mm",
+              "ref": 0,
+              "invert": false,
+              "a": {
+                "n": 106,
+                "mean": 51.4,
+                "sd": 21
+              },
+              "b": {
+                "n": 103,
+                "mean": 44,
+                "sd": 23.1
+              }
+            }
+          ]
+        },
+        {
+          "label": "Dificultad al tragar",
+          "axis": "Reducción de la dificultad al tragar (mm sobre 100)",
+          "description": "Cambio en la dificultad para tragar respecto al inicio, en una escala de 100 mm. Se muestran las mediciones puntuales. Para el área acumulada se describen tiempos iniciales diferentes en los métodos y los resultados, por lo que no se modeló esa área.",
+          "points": [
+            {
+              "kind": "mean",
+              "id": "clor-dis-2h",
+              "time": "2 h",
+              "unit": "mm",
+              "ref": 0,
+              "invert": false,
+              "a": {
+                "n": 106,
+                "mean": 19.1,
+                "sd": 21.8
+              },
+              "b": {
+                "n": 103,
+                "mean": 15.1,
+                "sd": 18.3
+              }
+            },
+            {
+              "kind": "mean",
+              "id": "clor-dis-d4",
+              "time": "Día 4",
+              "unit": "mm",
+              "ref": 0,
+              "invert": false,
+              "a": {
+                "n": 106,
+                "mean": 46.5,
+                "sd": 21.8
+              },
+              "b": {
+                "n": 103,
+                "mean": 40.9,
+                "sd": 23.7
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -1006,7 +1150,8 @@
           0.39,
           0.77
         ]
-      }
+      },
+      "antiseptic": true
     },
     {
       "id": "dual",
@@ -1337,6 +1482,500 @@
           ]
         }
       ]
+    },
+    {
+      "id": "angal",
+      "group": "foreign",
+      "antiseptic": true,
+      "combo": true,
+      "indirect": true,
+      "a": "Clorhexidina + lidocaína en pastilla",
+      "b": "Clorhexidina + tetracaína + vitamina C",
+      "n": 227,
+      "form": "Pastilla",
+      "cause": "Sin separar por causa",
+      "question": "Sin dolor de garganta",
+      "scope": "Comparador de otro mercado",
+      "summary": "97 de 115 frente a 82 de 112 estaban sin dolor en el día 4. Ambas fórmulas contenían clorhexidina. El ensayo carecía de placebo.",
+      "population": "228 adultos de 18 a 45 años. En el resultado principal hubo datos de 227. Ensayo aleatorizado abierto en Rusia con faringitis o amigdalitis de inicio reciente. Se excluyó el uso reciente de antibióticos y la imposibilidad de suspenderlos durante el ensayo. La causa no se separó por microorganismo.",
+      "measurement": "Ausencia del síntoma dolor de garganta según la evaluación clínica de la escala TSS al día 4, tras tres días de tratamiento. El criterio no exige que todos los síntomas o signos hayan desaparecido.",
+      "evidence": "El registro publicó 84,35 % y 73,21 %. Los recuentos se deducen del único par de enteros que reproduce esos porcentajes con los denominadores publicados. En CIMA se localizó la primera combinación en pastillas, pero no el comparador triple como medicamento fijo sin receta.",
+      "caveat": "Estudio abierto de no inferioridad. Cambian las fórmulas y las condiciones de uso. La simulación es una comparación exploratoria sin ajuste. Ni esta diferencia ni las medias de dolor identifican el efecto de la clorhexidina sola, la hora de recuperación o la eliminación de la infección.",
+      "refs": [
+        "angal",
+        "angalPro",
+        "ft90241"
+      ],
+      "cima": [
+        "90241"
+      ],
+      "mols": [
+        "chx",
+        "lid",
+        "tet",
+        "asc"
+      ],
+      "safety": "Son fórmulas de un ensayo extranjero. Evita combinar antisépticos o anestésicos locales para intentar reproducirlas.",
+      "series": [
+        {
+          "label": "Sin dolor de garganta",
+          "points": [
+            {
+              "kind": "rate",
+              "id": "angal-tss",
+              "time": "Día 4",
+              "unit": "pp",
+              "ref": 10,
+              "a": {
+                "n": 115,
+                "events": 97
+              },
+              "b": {
+                "n": 112,
+                "events": 82
+              }
+            }
+          ]
+        },
+        {
+          "label": "Intensidad del dolor",
+          "description": "Reducción del dolor sobre 100 mm al día 4 según el paciente. Un cambio medio no indica cuántas personas quedaron sin dolor. Análisis por protocolo en 220 personas con medición disponible.",
+          "points": [
+            {
+              "kind": "mean",
+              "id": "angal-eva",
+              "time": "Día 4",
+              "unit": "mm",
+              "ref": 10,
+              "invert": false,
+              "a": {
+                "n": 113,
+                "mean": 66.38,
+                "sd": 17.6
+              },
+              "b": {
+                "n": 107,
+                "mean": 66.99,
+                "sd": 18.03
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "angal-s",
+      "group": "foreign",
+      "antiseptic": true,
+      "combo": true,
+      "indirect": true,
+      "a": "Clorhexidina + lidocaína en espray",
+      "b": "Clorhexidina + tetracaína",
+      "n": 229,
+      "form": "Espray",
+      "cause": "Sin separar por causa",
+      "question": "Sin dolor de garganta",
+      "scope": "Espráis de otro mercado",
+      "summary": "102 de 114 frente a 87 de 115 estaban sin dolor en el día 4. Ambas fórmulas contenían clorhexidina. El ensayo carecía de placebo.",
+      "population": "229 adultos de 18 a 45 años. Ensayo aleatorizado abierto en Rusia con faringitis o amigdalitis de inicio reciente. Se excluyó el uso reciente de antibióticos y la imposibilidad de suspenderlos durante el ensayo. La causa no se separó por microorganismo.",
+      "measurement": "Ausencia del síntoma dolor de garganta según la evaluación clínica de la escala TSS al día 4, tras tres días de tratamiento. El criterio no exige que todos los síntomas o signos hayan desaparecido.",
+      "evidence": "El registro publicó 89,47 % y 75,65 %. Los recuentos se deducen del único par de enteros que reproduce esos porcentajes con los denominadores publicados. No se ha identificado esta pareja de espráis en la selección española.",
+      "caveat": "Estudio abierto de no inferioridad. Cambian las fórmulas y las condiciones de uso. La simulación es una comparación exploratoria sin ajuste. Ni esta diferencia ni las medias de dolor identifican el efecto de la clorhexidina sola, la hora de recuperación o la eliminación de la infección.",
+      "refs": [
+        "angalS",
+        "angalSPro"
+      ],
+      "cima": [],
+      "mols": [
+        "chx",
+        "lid",
+        "tet"
+      ],
+      "safety": "Son fórmulas de un ensayo extranjero. Evita combinar antisépticos o anestésicos locales para intentar reproducirlas.",
+      "series": [
+        {
+          "label": "Sin dolor de garganta",
+          "points": [
+            {
+              "kind": "rate",
+              "id": "angal-s-tss",
+              "time": "Día 4",
+              "unit": "pp",
+              "ref": 10,
+              "a": {
+                "n": 114,
+                "events": 102
+              },
+              "b": {
+                "n": 115,
+                "events": 87
+              }
+            }
+          ]
+        },
+        {
+          "label": "Intensidad del dolor",
+          "description": "Reducción del dolor sobre 100 mm al día 4 según el paciente. Un cambio medio no indica cuántas personas quedaron sin dolor. Análisis de los 229 participantes.",
+          "points": [
+            {
+              "kind": "mean",
+              "id": "angal-s-eva",
+              "time": "Día 4",
+              "unit": "mm",
+              "ref": 10,
+              "invert": false,
+              "a": {
+                "n": 114,
+                "mean": 64.76,
+                "sd": 16.29
+              },
+              "b": {
+                "n": 115,
+                "mean": 65.84,
+                "sd": 18.36
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triple-uk",
+      "group": "foreign",
+      "antiseptic": true,
+      "combo": true,
+      "indirect": true,
+      "a": "Amilmetacresol + alcohol 2,4-diclorobencílico + lidocaína",
+      "b": "Placebo",
+      "n": 125,
+      "scope": "Pastilla británica · 10 mg de lidocaína",
+      "form": "Pastilla",
+      "cause": "Sin separar por causa",
+      "question": "Dolor de garganta",
+      "summary": "La pastilla del ensayo llevaba 10 mg de hidrocloruro de lidocaína. Las pastillas españolas revisadas llevan 2 mg. La diferencia de dolor a las 2 h con la fórmula británica es incierta.",
+      "population": "190 adultos de 18 a 75 años con dolor de garganta en el Reino Unido. De ellos, 64 recibieron la fórmula triple y 62 el placebo. Faltó una medición de dolor a las 2 h en el primer grupo. El tercer brazo, de hexilresorcinol, no se usa en este cálculo.",
+      "measurement": "Descenso del dolor a las 2 h en una escala de 0 a 10. Se invierte el signo del contraste ajustado para que una diferencia positiva indique más alivio con la pastilla.",
+      "evidence": "Tabla 2. Contraste ajustado de −0,75 puntos, con IC del 95 % de −1,54 a 0,04 y p = 0,06. El error estándar se aproxima con la anchura del intervalo. El otro resultado, alivio al menos moderado en algún momento, responde a una pregunta distinta.",
+      "caveat": "El ensayo comparó la fórmula completa con placebo. No mide la ventaja de añadir lidocaína a los dos antisépticos ni la eficacia de la pastilla española. Tampoco se extrapola al espray.",
+      "safety": "La formulación del estudio difiere de la española. No sumes pastillas ni otros productos para igualar su composición.",
+      "refs": [
+        "tripleUK",
+        "ft63896",
+        "ft76950"
+      ],
+      "cima": [
+        "63896",
+        "76950"
+      ],
+      "mols": [
+        "amc",
+        "dcb",
+        "lid"
+      ],
+      "series": [
+        {
+          "label": "Intensidad del dolor",
+          "points": [
+            {
+              "kind": "adjusted",
+              "id": "triple-2h",
+              "time": "2 h",
+              "d": 0.75,
+              "ci": [
+                -0.04,
+                1.54
+              ],
+              "se": 0.4030686309704766,
+              "derived": true,
+              "unit": "/10",
+              "ref": 0
+            }
+          ]
+        },
+        {
+          "label": "Alivio moderado o mayor",
+          "description": "Resultado secundario. Personas que llegaron a notar un alivio al menos moderado en algún momento durante las primeras 2 h. Incluye a quienes aún tenían dolor.",
+          "points": [
+            {
+              "kind": "rate",
+              "id": "triple-alivio",
+              "time": "Hasta 2 h",
+              "unit": "pp",
+              "ref": 10,
+              "a": {
+                "n": 64,
+                "events": 39
+              },
+              "b": {
+                "n": 62,
+                "events": 13
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clorhexidina-bencidamina",
+      "group": "foreign",
+      "antiseptic": true,
+      "combo": true,
+      "indirect": true,
+      "contextOnly": true,
+      "a": "Clorhexidina + bencidamina",
+      "b": "Espray placebo",
+      "form": "Espray",
+      "cause": "Faringitis vírica o por estreptococo A",
+      "n": 0,
+      "question": "Dos ensayos",
+      "scope": "Contexto internacional",
+      "summary": "La combinación se estudió como complemento de otro tratamiento. No se localizó como fórmula fija sin receta en la selección española.",
+      "population": "En faringitis vírica hubo 164 personas evaluables y ambos grupos tomaron paracetamol. En un segundo estudio con estreptococo A, 147 pacientes recibieron penicilina además del espray activo o del placebo.",
+      "measurement": "En el primer estudio se registró menos dolor los días 3 y 7 con el espray activo. En el segundo mejoraron los signos clínicos con la combinación añadida a la penicilina.",
+      "evidence": "Se describen como contexto. La muestra del ensayo de faringitis vírica incluía menores de edad y no tenemos un resultado separado para adultos. El ensayo bacteriano no permite estimar la recuperación sin antibiótico.",
+      "caveat": "Estos resultados no demuestran eliminación del patógeno y no se aplican a la combinación de bencidamina y cetilpiridinio.",
+      "safety": "No mezcles productos para reproducir el espray. Si se confirma faringitis por estreptococo A, se necesita un antibiótico prescrito.",
+      "refs": [
+        "clorViral",
+        "clorEstrep",
+        "cdc"
+      ],
+      "mols": [
+        "chx",
+        "ben"
+      ],
+      "cima": [],
+      "series": []
+    },
+    {
+      "id": "clorhexidina",
+      "group": "catalog",
+      "antiseptic": true,
+      "catalog": true,
+      "combo": false,
+      "a": "Clorhexidina",
+      "form": "Pastilla",
+      "cima": [
+        "58035"
+      ],
+      "mols": [
+        "chx"
+      ],
+      "summary": "Deratin contiene clorhexidina como único principio activo. La indicación española es el alivio sintomático de infecciones leves de boca y garganta sin fiebre.",
+      "evidence": "No se localizó un ensayo apto de esta pastilla sola frente a placebo en adultos con anginas. La lidocaína de las pastillas estudiadas es un anestésico local. Sus resultados no se pueden trasladar a la clorhexidina sola.",
+      "b": "",
+      "n": 0,
+      "cause": "Sin comparación clínica aplicable",
+      "question": "Pastilla",
+      "refs": [
+        "ft58035"
+      ],
+      "series": [],
+      "caveat": "Faltan datos comparables en adultos para cuantificar el tiempo hasta estar sin dolor o la eliminación del microorganismo con esta fórmula. La falta de estimación no equivale a un efecto nulo.",
+      "related": "clorhexidina-lidocaina",
+      "relatedText": "Ver el ensayo con lidocaína"
+    },
+    {
+      "id": "clorhexidina-benzocaina",
+      "group": "catalog",
+      "antiseptic": true,
+      "catalog": true,
+      "combo": true,
+      "a": "Clorhexidina + benzocaína",
+      "form": "Pastilla",
+      "cima": [
+        "12055",
+        "60342",
+        "44396"
+      ],
+      "mols": [
+        "chx",
+        "bzo"
+      ],
+      "summary": "Lizipaina, Garydol y Faringesic combinan clorhexidina y benzocaína para el alivio local y temporal de molestias leves sin fiebre.",
+      "evidence": "La cantidad de benzocaína varía entre presentaciones. Un ensayo de benzocaína sola o de clorhexidina con lidocaína no permite anticipar el efecto de estas pastillas.",
+      "b": "",
+      "n": 0,
+      "cause": "Sin comparación clínica aplicable",
+      "question": "Pastilla",
+      "refs": [
+        "ft12055",
+        "ft60342",
+        "ft44396"
+      ],
+      "series": [],
+      "caveat": "Faltan datos comparables en adultos para cuantificar el tiempo hasta estar sin dolor o la eliminación del microorganismo con esta fórmula. La falta de estimación no equivale a un efecto nulo."
+    },
+    {
+      "id": "bucospray",
+      "group": "catalog",
+      "antiseptic": true,
+      "catalog": true,
+      "combo": true,
+      "a": "Clorhexidina + benzocaína en espray",
+      "form": "Espray",
+      "cima": [
+        "46501"
+      ],
+      "mols": [
+        "chx",
+        "bzo"
+      ],
+      "summary": "Bucospray combina benzocaína y clorhexidina para molestias bucofaríngeas leves con dolor y sin fiebre.",
+      "evidence": "En el nombre comercial, 15 mg/ml corresponden a benzocaína y 0,5 mg/ml a clorhexidina. El espray difiere en sal, concentración y forma de administración de las pastillas. Se evalúa por separado.",
+      "b": "",
+      "n": 0,
+      "cause": "Sin comparación clínica aplicable",
+      "question": "Espray",
+      "refs": [
+        "ft46501"
+      ],
+      "series": [],
+      "caveat": "Faltan datos comparables en adultos para cuantificar el tiempo hasta estar sin dolor o la eliminación del microorganismo con esta fórmula. La falta de estimación no equivale a un efecto nulo."
+    },
+    {
+      "id": "angileptol",
+      "group": "catalog",
+      "antiseptic": true,
+      "catalog": true,
+      "combo": true,
+      "a": "Clorhexidina + benzocaína + enoxolona",
+      "form": "Pastilla",
+      "cima": [
+        "64119",
+        "79995"
+      ],
+      "mols": [
+        "chx",
+        "bzo",
+        "eno"
+      ],
+      "summary": "Angileptol y Deratin Complex añaden enoxolona a la clorhexidina y la benzocaína. La indicación es sintomática y local para molestias leves sin fiebre.",
+      "evidence": "No se ha encontrado una comparación que permita medir cuánto aporta la enoxolona a la combinación en adultos con dolor de garganta. Sumar efectos estimados por separado sobrestimaría lo que se conoce.",
+      "b": "",
+      "n": 0,
+      "cause": "Sin comparación clínica aplicable",
+      "question": "Pastilla",
+      "refs": [
+        "ft64119",
+        "ft79995"
+      ],
+      "series": [],
+      "caveat": "Faltan datos comparables en adultos para cuantificar el tiempo hasta estar sin dolor o la eliminación del microorganismo con esta fórmula. La falta de estimación no equivale a un efecto nulo."
+    },
+    {
+      "id": "amc-espray",
+      "group": "catalog",
+      "antiseptic": true,
+      "catalog": true,
+      "combo": true,
+      "a": "Amilmetacresol + alcohol 2,4-diclorobencílico + lidocaína en espray",
+      "form": "Espray",
+      "cima": [
+        "85434"
+      ],
+      "mols": [
+        "amc",
+        "dcb",
+        "lid"
+      ],
+      "summary": "Farinstop Spray está indicado para el alivio local de infecciones leves de boca y garganta con dolor y sin fiebre.",
+      "evidence": "La pastilla británica del ensayo y este espray aportan cantidades diferentes de los componentes. No se asigna al espray el resultado de la pastilla.",
+      "b": "",
+      "n": 0,
+      "cause": "Sin comparación clínica aplicable",
+      "question": "Espray",
+      "refs": [
+        "ft85434"
+      ],
+      "series": [],
+      "caveat": "Faltan datos comparables en adultos para cuantificar el tiempo hasta estar sin dolor o la eliminación del microorganismo con esta fórmula. La falta de estimación no equivale a un efecto nulo.",
+      "related": "triple-uk",
+      "relatedText": "Consultar la fórmula británica"
+    },
+    {
+      "id": "amc-vitamina",
+      "group": "catalog",
+      "antiseptic": true,
+      "catalog": true,
+      "combo": true,
+      "a": "Amilmetacresol + alcohol 2,4-diclorobencílico + vitamina C",
+      "form": "Pastilla",
+      "cima": [
+        "57193"
+      ],
+      "mols": [
+        "amc",
+        "dcb",
+        "asc"
+      ],
+      "summary": "La presentación con vitamina C está autorizada para síntomas leves de boca y garganta sin fiebre.",
+      "evidence": "No se localizó una comparación que aislara la ventaja de añadir vitamina C a estos dos antisépticos para acelerar la desaparición de las anginas.",
+      "b": "",
+      "n": 0,
+      "cause": "Sin comparación clínica aplicable",
+      "question": "Pastilla",
+      "refs": [
+        "ft57193"
+      ],
+      "series": [],
+      "caveat": "Faltan datos comparables en adultos para cuantificar el tiempo hasta estar sin dolor o la eliminación del microorganismo con esta fórmula. La falta de estimación no equivale a un efecto nulo.",
+      "related": "amccero",
+      "relatedText": "Ver la combinación sin vitamina C"
+    },
+    {
+      "id": "resorborina",
+      "group": "catalog",
+      "antiseptic": true,
+      "catalog": true,
+      "combo": true,
+      "a": "Cloruro de benzalconio + resorcinol + tetracaína + dexametasona",
+      "form": "Solución bucofaríngea",
+      "cima": [
+        "45563"
+      ],
+      "mols": [
+        "res",
+        "tet",
+        "dex"
+      ],
+      "summary": "Resorborina está indicada en adultos para aliviar la irritación, la inflamación leve y el dolor de boca y garganta.",
+      "evidence": "El efecto de la dexametasona oral en otros ensayos no representa el de esta solución local. En 3D se muestran solo los componentes con una estructura definida. El cloruro de benzalconio puede contener cadenas de distinta longitud.",
+      "b": "",
+      "n": 0,
+      "cause": "Sin comparación clínica aplicable",
+      "question": "Solución bucofaríngea",
+      "refs": [
+        "ft45563"
+      ],
+      "series": [],
+      "caveat": "Faltan datos comparables en adultos para cuantificar el tiempo hasta estar sin dolor o la eliminación del microorganismo con esta fórmula. La falta de estimación no equivale a un efecto nulo."
+    },
+    {
+      "id": "povidona",
+      "group": "catalog",
+      "antiseptic": true,
+      "catalog": true,
+      "combo": false,
+      "a": "Povidona iodada bucal",
+      "form": "Enjuague bucal",
+      "cima": [
+        "88795"
+      ],
+      "mols": [],
+      "summary": "La ficha española de Betadine bucal menciona afecciones leves de la boca, mal aliento, afonía y ronquera. No incluye el tratamiento de la amigdalitis.",
+      "evidence": "Se mantiene como referencia de alcance. Los cambios de ARN en saliva de adultos con COVID-19 no miden dolor ni curación de las anginas. La povidona iodada es un complejo polimérico y no se representa como una única molécula.",
+      "b": "",
+      "n": 0,
+      "cause": "Sin comparación clínica aplicable",
+      "question": "Enjuague bucal",
+      "refs": [
+        "ft88795"
+      ],
+      "series": [],
+      "caveat": "Faltan datos comparables en adultos para cuantificar el tiempo hasta estar sin dolor o la eliminación del microorganismo con esta fórmula. La falta de estimación no equivale a un efecto nulo.",
+      "scope": "Fuera de indicación para anginas",
+      "aliases": "povidona yodada yodo povidona-yodo PVP-I"
     }
   ],
   "sources": {
@@ -1574,6 +2213,131 @@
       "RDKit · Conformaciones",
       "Documentación de la generación de geometrías ETKDG y de la minimización de energía con MMFF.",
       "https://www.rdkit.org/docs/GettingStartedInPython.html#working-with-3d-molecules"
+    ],
+    "ft12055": [
+      "AEMPS · Lizipaina 5 mg/2,5 mg",
+      "Clorhexidina + benzocaína. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/12055/FT_12055.html"
+    ],
+    "ft44396": [
+      "AEMPS · Faringesic menta 5 mg/5 mg",
+      "Clorhexidina + benzocaína. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/44396/FT_44396.html"
+    ],
+    "ft45563": [
+      "AEMPS · Resorborina solución bucofaríngea",
+      "Cloruro de benzalconio + resorcinol + tetracaína + dexametasona. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/45563/FT_45563.html"
+    ],
+    "ft46501": [
+      "AEMPS · Bucospray 15 mg/ml + 0,5 mg/ml",
+      "Clorhexidina + benzocaína en espray. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/46501/FT_46501.html"
+    ],
+    "ft57193": [
+      "AEMPS · Strepsils con vitamina C",
+      "Amilmetacresol + alcohol 2,4-diclorobencílico + vitamina C. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/57193/FT_57193.html"
+    ],
+    "ft58035": [
+      "AEMPS · Deratin 5 mg",
+      "Clorhexidina. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/58035/FT_58035.html"
+    ],
+    "ft60342": [
+      "AEMPS · Garydol 5 mg/2 mg",
+      "Clorhexidina + benzocaína. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/60342/FT_60342.html"
+    ],
+    "ft63896": [
+      "AEMPS · Strepsils con lidocaína",
+      "Amilmetacresol + alcohol 2,4-diclorobencílico + lidocaína. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/63896/FT_63896.html"
+    ],
+    "ft64119": [
+      "AEMPS · Angileptol miel y limón",
+      "Clorhexidina + benzocaína + enoxolona. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/64119/FT_64119.html"
+    ],
+    "ft76950": [
+      "AEMPS · Bucomax con lidocaína menta",
+      "Amilmetacresol + alcohol 2,4-diclorobencílico + lidocaína. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/76950/FT_76950.html"
+    ],
+    "ft79995": [
+      "AEMPS · Deratin Complex menta",
+      "Clorhexidina + benzocaína + enoxolona. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/79995/FT_79995.html"
+    ],
+    "ft85434": [
+      "AEMPS · Farinstop Spray",
+      "Amilmetacresol + alcohol 2,4-diclorobencílico + lidocaína en espray. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/85434/FT_85434.html"
+    ],
+    "ft88795": [
+      "AEMPS · Betadine 10 mg/ml enjuague bucal",
+      "Povidona iodada bucal. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/88795/FT_88795.html"
+    ],
+    "ft90241": [
+      "AEMPS · Angistop limón 5 mg/1 mg",
+      "Clorhexidina + lidocaína. Composición, indicación, contraindicaciones y advertencias de la ficha técnica española.",
+      "https://cima.aemps.es/cima/dochtml/ft/90241/FT_90241.html"
+    ],
+    "clorEnsayo": [
+      "Zourabichvili et al. · 2016",
+      "Clorhexidina y lidocaína frente a placebo. Jacobs Journal of Otolaryngology 2(1), 026. Tabla 1, figura 5 y resultados en la escala visual analógica (EVA). El PDF de ResearchGate puede pedir acceso.",
+      "https://www.researchgate.net/profile/Zourabichvili-Othar/publication/292995091_Jacobs_Journal_of_Otolaryngology/links/56b4e88508aebbde1a779f6a/Jacobs-Journal-of-Otolaryngology.pdf#page=6"
+    ],
+    "clorRegistro": [
+      "EudraCT · 2013-005521-23",
+      "Registro europeo del ensayo de pastillas con clorhexidina y lidocaína. Criterios de selección y objetivos.",
+      "https://www.clinicaltrialsregister.eu/ctr-search/trial/2013-005521-23/DK"
+    ],
+    "angal": [
+      "ClinicalTrials.gov · NCT03095521",
+      "Pastillas. Personas sin dolor de garganta según la escala TSS y cambio de intensidad en la EVA al día 4.",
+      "https://clinicaltrials.gov/study/NCT03095521?tab=results"
+    ],
+    "angalPro": [
+      "Sandoz · Protocolo de pastillas",
+      "Composición y diferencias de exposición entre los grupos. Ensayo abierto de no inferioridad.",
+      "https://cdn.clinicaltrials.gov/large-docs/21/NCT03095521/Prot_000.pdf#page=35"
+    ],
+    "angalS": [
+      "ClinicalTrials.gov · NCT03095508",
+      "Espráis. Ausencia de dolor de garganta según la escala TSS y cambio en la EVA al día 4.",
+      "https://clinicaltrials.gov/study/NCT03095508?tab=results"
+    ],
+    "angalSPro": [
+      "Sandoz · Protocolo de espráis",
+      "Composición de las dos fórmulas de pulverización y diseño del estudio.",
+      "https://cdn.clinicaltrials.gov/large-docs/08/NCT03095508/Prot_000.pdf#page=11"
+    ],
+    "tripleUK": [
+      "McNally et al. · 2012",
+      "Pastilla triple del Reino Unido. Tabla 2 y apartado sobre el primer alivio al menos moderado. La cantidad de lidocaína difiere de la española.",
+      "https://www.frontierspartnerships.org/journals/journal-of-pharmacy-pharmaceutical-sciences/articles/10.18433/j31309/pdf#page=6"
+    ],
+    "clorViral": [
+      "Cingi et al. · Faringitis vírica",
+      "Espray de clorhexidina y bencidamina frente a placebo. Ambos grupos recibieron paracetamol. Dolor y calidad de vida.",
+      "https://pubmed.ncbi.nlm.nih.gov/21086279/"
+    ],
+    "clorEstrep": [
+      "Cingi et al. · Estreptococo A",
+      "Clorhexidina y bencidamina como complemento de penicilina en faringoamigdalitis estreptocócica.",
+      "https://pubmed.ncbi.nlm.nih.gov/21310101/"
+    ],
+    "saliva": [
+      "Ferrer et al. · 2021",
+      "Ensayo aleatorizado en cinco hospitales españoles. ARN de SARS-CoV-2 en saliva tras enjuagues. La figura 5 compara los cambios respecto al inicio.",
+      "https://www.nature.com/articles/s41598-021-03461-y"
+    ],
+    "salivaTabla": [
+      "Ferrer et al. · Tabla suplementaria 1",
+      "Valores publicados de 58 participantes con cuatro medidas válidas. Hay discrepancias de tiempos y porcentajes entre el artículo y este anexo.",
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-03461-y/MediaObjects/41598_2021_3461_MOESM2_ESM.pdf"
     ]
   },
   "labels": {
@@ -1582,10 +2346,55 @@
       "Aspirina 500 mg",
       "El ensayo utilizó otra presentación de liberación rápida. El prospecto español excluye antecedentes de asma y advierte del riesgo de sangrado. No mezcles antiinflamatorios."
     ],
+    "12055": [
+      "Clorhexidina + benzocaína",
+      "Lizipaina 5 mg/2,5 mg",
+      "Para síntomas leves sin fiebre. La benzocaína puede causar metahemoglobinemia, un trastorno grave del transporte de oxígeno. Evita otros antisépticos."
+    ],
+    "44396": [
+      "Clorhexidina + benzocaína",
+      "Faringesic menta 5 mg/5 mg",
+      "Para síntomas leves sin fiebre. La benzocaína puede causar metahemoglobinemia, un trastorno grave del transporte de oxígeno. Evita otros antisépticos."
+    ],
+    "45563": [
+      "Cloruro de benzalconio + resorcinol + tetracaína + dexametasona",
+      "Resorborina solución bucofaríngea",
+      "Contiene un corticoide, un anestésico local, etanol y sacarosa. Consulta antes en caso de diabetes, embarazo, lactancia o alergia a anestésicos locales."
+    ],
+    "46501": [
+      "Clorhexidina + benzocaína en espray",
+      "Bucospray 15 mg/ml + 0,5 mg/ml",
+      "Para síntomas leves sin fiebre. La benzocaína puede causar metahemoglobinemia, un trastorno grave del transporte de oxígeno. Evita otros antisépticos."
+    ],
     "56418": [
       "Amilmetacresol + alcohol 2,4-diclorobencílico",
       "Strepsils miel y limón",
       "Solo para síntomas leves de boca y garganta sin fiebre. No lo mezcles con otros antisépticos de boca o garganta."
+    ],
+    "57193": [
+      "Amilmetacresol + alcohol 2,4-diclorobencílico + vitamina C",
+      "Strepsils con vitamina C",
+      "Para molestias leves sin fiebre. Contiene azúcares. Consulta si empeoras o persisten los síntomas más de 2 días."
+    ],
+    "58035": [
+      "Clorhexidina",
+      "Deratin 5 mg",
+      "Para síntomas leves sin fiebre. Evita otros antisépticos. Esta presentación no debe usarse en el embarazo ni en la lactancia."
+    ],
+    "60342": [
+      "Clorhexidina + benzocaína",
+      "Garydol 5 mg/2 mg",
+      "Para síntomas leves sin fiebre. La benzocaína puede causar metahemoglobinemia, un trastorno grave del transporte de oxígeno. Evita otros antisépticos."
+    ],
+    "63896": [
+      "Amilmetacresol + alcohol 2,4-diclorobencílico + lidocaína",
+      "Strepsils con lidocaína",
+      "Para molestias leves sin fiebre. La anestesia local puede dificultar la deglución. Evita comer con la garganta adormecida y combinar antisépticos."
+    ],
+    "64119": [
+      "Clorhexidina + benzocaína + enoxolona",
+      "Angileptol miel y limón",
+      "Solo para molestias leves sin fiebre. Evita otros antisépticos. La enoxolona puede favorecer la retención de líquido y la hipertensión con uso prolongado a dosis altas."
     ],
     "66204": [
       "Paracetamol",
@@ -1602,6 +2411,11 @@
       "Strefen 8,75 mg",
       "Consulta antes si tienes amigdalitis o sospechas infección bacteriana. No lo combines con ibuprofeno, naproxeno ni otros antiinflamatorios de este grupo. Puede ocultar síntomas."
     ],
+    "76950": [
+      "Amilmetacresol + alcohol 2,4-diclorobencílico + lidocaína",
+      "Bucomax con lidocaína menta",
+      "Para molestias leves sin fiebre. La anestesia local puede dificultar la deglución. Evita comer con la garganta adormecida y combinar antisépticos."
+    ],
     "77753": [
       "Bencidamina en espray",
       "Juanolgar 0,51 mg/pulsación",
@@ -1617,6 +2431,11 @@
       "Strefen Spray 8,75 mg/dosis",
       "Consulta antes ante amigdalitis o sospecha de infección bacteriana. No lo sumes a otro antiinflamatorio ni a otra forma de flurbiprofeno."
     ],
+    "79995": [
+      "Clorhexidina + benzocaína + enoxolona",
+      "Deratin Complex menta",
+      "Solo para molestias leves sin fiebre. Evita otros antisépticos. La enoxolona puede favorecer la retención de líquido y la hipertensión con uso prolongado a dosis altas."
+    ],
     "80208": [
       "Ambroxol en pastilla",
       "Bucoxon 20 mg",
@@ -1627,15 +2446,30 @@
       "Actromadol 660 mg",
       "Liberación modificada, de 18 a 65 años. No equivale al régimen del ensayo. Evítalo si tienes antecedentes de asma o hemorragia digestiva. No mezcles antiinflamatorios."
     ],
+    "85434": [
+      "Amilmetacresol + alcohol 2,4-diclorobencílico + lidocaína en espray",
+      "Farinstop Spray",
+      "Para molestias leves sin fiebre. La anestesia local puede dificultar la deglución. Evita comer con la garganta adormecida y combinar antisépticos."
+    ],
     "86116": [
       "Bencidamina + cetilpiridinio",
       "Septolete 3 mg/1 mg",
       "Consulta si hay fiebre, síntomas nuevos o no mejoras en 3 días. No añadas otros antisépticos. Evítalo con alergia a salicilatos o a otros antiinflamatorios."
     ],
+    "88795": [
+      "Povidona iodada bucal",
+      "Betadine 10 mg/ml enjuague bucal",
+      "Solo la presentación bucal. Nunca emplees la cutánea en la boca. Contraindicado en hipertiroidismo y otras enfermedades tiroideas agudas. Evita usarlo con litio. Consulta antes en el embarazo y la lactancia."
+    ],
     "89654": [
       "Ibuprofeno + paracetamol",
       "Antidol Dual 500 mg/200 mg",
       "Combinación fija para adultos. El prospecto incluye el dolor de garganta y destaca el dolor que no cede con un solo componente. No añadas paracetamol, ibuprofeno ni otro antiinflamatorio."
+    ],
+    "90241": [
+      "Clorhexidina + lidocaína",
+      "Angistop limón 5 mg/1 mg",
+      "El adormecimiento dificulta tragar y aumenta el riesgo de quemaduras al comer. Consulta si hay fiebre alta o no mejoras en 3 días."
     ]
   }
 }

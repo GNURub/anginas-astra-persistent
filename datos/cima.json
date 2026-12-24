@@ -281,5 +281,418 @@
       }
     ],
     "prospecto": "https://cima.aemps.es/cima/dochtml/p/80208/P_80208.html"
+  },
+  {
+    "nregistro": "58035",
+    "nombre": "DERATIN 5 mg COMPRIMIDOS PARA CHUPAR",
+    "pactivos": "CLORHEXIDINA DIHIDROCLORURO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "CLORHEXIDINA DIHIDROCLORURO",
+        "cantidad": "5,0",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "983189",
+        "nombre": "DERATIN 5 mg  COMPRIMIDOS PARA CHUPAR , 20 comprimidos"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/58035/P_58035.html"
+  },
+  {
+    "nregistro": "90241",
+    "nombre": "ANGISTOP 5 MG/1 MG COMPRIMIDOS PARA CHUPAR SABOR LIMON",
+    "pactivos": "CLORHEXIDINA DIHIDROCLORURO, LIDOCAINA HIDROCLORURO MONOHIDRATO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "CLORHEXIDINA DIHIDROCLORURO",
+        "cantidad": "5",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "LIDOCAINA HIDROCLORURO MONOHIDRATO",
+        "cantidad": "1",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "767354",
+        "nombre": "ANGISTOP 5 MG/1 MG COMPRIMIDOS PARA CHUPAR SABOR LIMON, 24 comprimidos (Al/PVC/PCTFE)"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/90241/P_90241.html"
+  },
+  {
+    "nregistro": "12055",
+    "nombre": "LIZIPAINA CLORHEXIDINA 5 MG/BENZOCAINA 2,5 MG COMPRIMIDOS PARA CHUPAR",
+    "pactivos": "CLORHEXIDINA HIDROCLORURO, BENZOCAINA",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "CLORHEXIDINA HIDROCLORURO",
+        "cantidad": "5",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "BENZOCAINA",
+        "cantidad": "2,5",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "723455",
+        "nombre": "LIZIPAINA CLORHEXIDINA 5 MG/BENZOCAINA 2,5 MG COMPRIMIDOS PARA CHUPAR ,20 comprimidos"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/12055/P_12055.html"
+  },
+  {
+    "nregistro": "60342",
+    "nombre": "GARYDOL 5mg/2mg COMPRIMIDOS PARA CHUPAR",
+    "pactivos": "CLORHEXIDINA HIDROCLORURO, BENZOCAINA",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "CLORHEXIDINA HIDROCLORURO",
+        "cantidad": "5",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "BENZOCAINA",
+        "cantidad": "2",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "692079",
+        "nombre": "GARYDOL 5mg/2mg COMPRIMIDOS PARA CHUPAR , 20 comprimidos"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/60342/P_60342.html"
+  },
+  {
+    "nregistro": "44396",
+    "nombre": "FARINGESIC 5 mg/5 mg COMPRIMIDOS PARA CHUPAR SABOR MENTA",
+    "pactivos": "CLORHEXIDINA HIDROCLORURO, BENZOCAINA",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "CLORHEXIDINA HIDROCLORURO",
+        "cantidad": "5",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "BENZOCAINA",
+        "cantidad": "5",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "755660",
+        "nombre": "FARINGESIC 5 mg/5 mg COMPRIMIDOS PARA CHUPAR SABOR MENTA 20 comprimidos"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/44396/P_44396.html"
+  },
+  {
+    "nregistro": "46501",
+    "nombre": "BUCOSPRAY 15 mg/ml + 0,5 mg/ml SOLUCION PARA PULVERIZACION BUCAL",
+    "pactivos": "CLORHEXIDINA DIGLUCONATO, BENZOCAINA",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "CLORHEXIDINA DIGLUCONATO",
+        "cantidad": "0,025",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "BENZOCAINA",
+        "cantidad": "0,75",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "722926",
+        "nombre": "BUCOSPRAY 15 mg/ml + 0,5 mg/ml  SOLUCION PARA PULVERIZACION BUCAL , 1 frasco de 25 ml"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/46501/P_46501.html"
+  },
+  {
+    "nregistro": "64119",
+    "nombre": "ANGILEPTOL COMPRIMIDOS PARA CHUPAR SABOR MIEL-LIMÓN",
+    "pactivos": "ENOXOLONA, BENZOCAINA, CLORHEXIDINA DIHIDROCLORURO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "ENOXOLONA",
+        "cantidad": "3",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "BENZOCAINA",
+        "cantidad": "4",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "CLORHEXIDINA DIHIDROCLORURO",
+        "cantidad": "5",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "934091",
+        "nombre": "ANGILEPTOL COMPRIMIDOS PARA CHUPAR SABOR MIEL-LIMÓN, 30 comprimidos"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/64119/P_64119.html"
+  },
+  {
+    "nregistro": "79995",
+    "nombre": "DERATIN COMPLEX COMPRIMIDOS PARA CHUPAR SABOR MENTA",
+    "pactivos": "BENZOCAINA, CLORHEXIDINA DIHIDROCLORURO, ENOXOLONA",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "BENZOCAINA",
+        "cantidad": "4",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "CLORHEXIDINA DIHIDROCLORURO",
+        "cantidad": "5",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "ENOXOLONA",
+        "cantidad": "3",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "706957",
+        "nombre": "DERATIN COMPLEX COMPRIMIDOS PARA CHUPAR SABOR MENTA , 30 comprimidos (Blister aluminio/PVC)"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/79995/P_79995.html"
+  },
+  {
+    "nregistro": "63896",
+    "nombre": "STREPSILS CON LIDOCAINA PASTILLAS PARA CHUPAR",
+    "pactivos": "LIDOCAINA, DICLOROBENCILICO ALCOHOL, AMILMETACRESOL",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "LIDOCAINA",
+        "cantidad": "2",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "DICLOROBENCILICO ALCOHOL",
+        "cantidad": "1,2",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "AMILMETACRESOL",
+        "cantidad": "0,6",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "802223",
+        "nombre": "STREPSILS CON LIDOCAINA PASTILLAS PARA CHUPAR , 24 pastillas"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/63896/P_63896.html"
+  },
+  {
+    "nregistro": "76950",
+    "nombre": "BUCOMAX CON LIDOCAINA PASTILLAS PARA CHUPAR SABOR MENTA",
+    "pactivos": "LIDOCAINA HIDROCLORURO, AMILMETACRESOL, DICLOROBENCILICO ALCOHOL",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "LIDOCAINA HIDROCLORURO",
+        "cantidad": "2,00",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "AMILMETACRESOL",
+        "cantidad": "0,60",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "DICLOROBENCILICO ALCOHOL",
+        "cantidad": "1,20",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "695782",
+        "nombre": "BUCOMAX CON LIDOCAINA PASTILLAS PARA CHUPAR SABOR MENTA, 24 pastillas"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/76950/P_76950.html"
+  },
+  {
+    "nregistro": "85434",
+    "nombre": "FARINSTOP SPRAY SOLUCION PARA PULVERIZACION BUCAL",
+    "pactivos": "LIDOCAINA HIDROCLORURO MONOHIDRATO, AMILMETACRESOL, DICLOROBENCILICO ALCOHOL",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "LIDOCAINA HIDROCLORURO MONOHIDRATO",
+        "cantidad": "6,93",
+        "unidad": "mg/ml"
+      },
+      {
+        "nombre": "AMILMETACRESOL",
+        "cantidad": "2,23",
+        "unidad": "mg/ml"
+      },
+      {
+        "nombre": "DICLOROBENCILICO ALCOHOL",
+        "cantidad": "4,46",
+        "unidad": "mg/ml"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "731910",
+        "nombre": "FARINSTOP SPRAY SOLUCION PARA PULVERIZACION BUCAL, 1 frasco de 20 ml"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/85434/P_85434.html"
+  },
+  {
+    "nregistro": "57193",
+    "nombre": "STREPSILS CON VITAMINA C PASTILLAS PARA CHUPAR",
+    "pactivos": "DICLOROBENCILICO ALCOHOL, AMILMETACRESOL, ASCORBICO ACIDO, ASCORBATO SODIO",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "DICLOROBENCILICO ALCOHOL",
+        "cantidad": "1,2",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "AMILMETACRESOL",
+        "cantidad": "0,6",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "ASCORBICO ACIDO",
+        "cantidad": "33,5",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "ASCORBATO SODIO",
+        "cantidad": "74,90",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "971879",
+        "nombre": "STREPSILS CON VITAMINA C PASTILLAS PARA CHUPAR , 24 pastillas"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/57193/P_57193.html"
+  },
+  {
+    "nregistro": "45563",
+    "nombre": "RESORBORINA SOLUCIÓN BUCOFARÍNGEA",
+    "pactivos": "RESORCINOL, TETRACAINA HIDROCLORURO, BENZALCONIO CLORURO, DEXAMETASONA",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "RESORCINOL",
+        "cantidad": "2000",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "TETRACAINA HIDROCLORURO",
+        "cantidad": "20",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "BENZALCONIO CLORURO",
+        "cantidad": "100",
+        "unidad": "mg"
+      },
+      {
+        "nombre": "DEXAMETASONA",
+        "cantidad": "5",
+        "unidad": "mg"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "694091",
+        "nombre": "RESORBORINA SOLUCIÓN BUCOFARÍNGEA, 1 frasco de 200 ml"
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/45563/P_45563.html"
+  },
+  {
+    "nregistro": "88795",
+    "nombre": "BETADINE 10 MG/ML SOLUCION PARA ENJUAGUE BUCAL",
+    "pactivos": "POVIDONA IODADA",
+    "comerc": true,
+    "cpresc": "Sin Receta",
+    "receta": false,
+    "principiosActivos": [
+      {
+        "nombre": "POVIDONA IODADA",
+        "cantidad": "10",
+        "unidad": "mg/ml"
+      }
+    ],
+    "presentaciones": [
+      {
+        "cn": "762538",
+        "nombre": "BETADINE 10 MG/ML SOLUCION PARA ENJUAGUE BUCAL, 1 frasco de 200 ml "
+      }
+    ],
+    "prospecto": "https://cima.aemps.es/cima/dochtml/p/88795/P_88795.html"
   }
 ]

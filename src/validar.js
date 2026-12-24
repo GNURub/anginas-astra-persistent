@@ -2,14 +2,39 @@
 const assert=require('node:assert/strict');
 const Motor=require('./simulador.js');
 const {base,labels,sources}=require('./ensayos.js');
-const stats=require('../datos/resultados.json');
+const clinical=require('../datos/resultados.json');
+const saliva=require('../datos/saliva.json');
+const salivaEntries=require('./saliva.js').rows;
+const stats={...clinical};
 const drugs=require('../datos/cima.json');
 const chemistry=require('../datos/conformaciones.json');
 const rows=base.flatMap(r=>r.series.flatMap(s=>s.points));
+assert.equal(new Set(base.map(r=>r.id)).size,base.length);
+assert.equal(Object.keys(clinical).length,rows.length);
+assert.equal(saliva.estimates.length,18);
+assert.equal(saliva.estimates.length,salivaEntries.length);
+for(const [i,{endpoint,t,r,...entry}] of saliva.estimates.entries()){
+  assert.deepEqual({endpoint,...entry},salivaEntries[i]);
+  assert.ok(!clinical[endpoint.id]&&endpoint.id.startsWith('saliva-'));
+  assert.ok(t.interval[0]<0&&t.interval[1]>0);
+  assert.equal(endpoint.b.n,12);
+  assert.equal(t.id,endpoint.id);
+  stats[endpoint.id]={t,r};
+  rows.push(endpoint);
+}
 const approx=(v,k,tol)=>assert.ok(Math.abs(v-k)<tol, v+' no coincide con '+k+' ± '+tol);
 assert.equal(new Set(rows.map(e=>e.id)).size,rows.length);
 assert.equal(Object.keys(stats).length,rows.length);
+assert.deepEqual(new Set(drugs.map(d=>d.nregistro)),new Set(Object.keys(labels)));
+assert.deepEqual(new Set(base.flatMap(r=>r.cima)),new Set(Object.keys(labels)));
+assert.equal(base.filter(r=>r.antiseptic).length,18);
+assert.equal(base.filter(r=>r.mols.includes('chx')).length,8);
 for(const row of base) {
+  if(row.catalog)assert.ok(!row.series.length&&!row.b&&row.cima.length&&row.evidence);
+  if(!row.cima.length)assert.ok(row.indirect&&row.safety&&row.scope);
+  if(row.indirect)assert.ok(row.scope);
+  if(!row.mols.length)assert.equal(row.id,'povidona');
+  if(row.series.length)assert.ok(row.b&&row.population&&row.measurement&&row.caveat);
   assert.ok(row.cima.every(cn=>labels[cn]&&drugs.some(d=>d.nregistro===cn&&d.comerc&&!d.receta&&d.cpresc==='Sin Receta')));
   assert.ok(row.mols.every(m=>chemistry.molecules.some(x=>x.id===m)));
   assert.ok(row.refs.every(ref=>sources[ref]&&sources[ref][2].startsWith('https://')));
@@ -53,6 +78,17 @@ for(const e of rows) {
 }
 // Referencias de una integración numérica independiente y convolución exacta.
 const checks={
+  'clor-dis-2h':[[-1.510,9.510],[0.923077,0.840851],[-3.884,11.884]],
+  'clor-dis-d4':[[-0.645,11.845],[0.960715,0.891200],[-3.328,14.528]],
+  'clor-AUC':[[-1.075,6.990],[0.925141,0.843342],[-2.812,8.727]],
+  'clor-2h':[[0.244,10.356],[0.979982,0.924919],[-1.935,12.535]],
+  'clor-d4':[[1.345,13.455],[0.991565,0.953301],[-1.256,16.056]],
+  'angal-tss':[[0.539,21.573],[0.576959,0.527390],[-4.000,26.000]],
+  'angal-eva':[[-5.370,4.150],[0.000009,0.001362],[-7.506,6.286]],
+  'angal-s-tss':[[4.098,23.408],[0.774531,0.670725],[0.000,28.000]],
+  'angal-s-eva':[[-5.619,3.459],[0.000001,0.000595],[-7.729,5.569]],
+  'triple-2h':[[-0.040,1.540],[0.968609,0.905868],[-0.367,1.867]],
+  'triple-alivio':[[23.350,54.265],[0.999767,0.996701],[19.000,58.000]],
   'resol-4':[[6.227,35.916], [.931538,.858215],[1,41]],
   'resol-7':[[9.306,35.903], [.967820,.910296],[5,40]],
   'cero-fin3':[[5.155,16.98], [.58866,.50675],[2,21]],
@@ -80,8 +116,24 @@ for(const [id,[ti,over,ri]] of Object.entries(checks)){
 assert.equal(Motor.countAbove([1,2,2,3,4],2),2);
 assert.throws(()=>Motor.simulate(rows[0],{size:0}));
 assert.throws(()=>Motor.validate({...rows[0],a:{n:2,sd:-1,mean:1}}));
-assert.equal(base.filter(r=>!r.series.length).length,2);
+assert.equal(base.filter(r=>r.catalog).length,8);
+assert.deepEqual(base.filter(r=>!r.series.length&&!r.catalog).map(r=>r.id),['agregar','dual','clorhexidina-bencidamina']);
+approx(stats['clor-AUC'].t.observed,(1694.6-1339.7)/120,1e-10);
+for(const [id,n,a,m,b] of [['angal-tss',115,97,112,82],['angal-s-tss',114,102,115,87],['triple-alivio',64,39,62,13]]){
+  const pt=rows.find(e=>e.id===id);
+  assert.deepEqual([pt.a.n,pt.a.events,pt.b.n,pt.b.events],[n,a,m,b]);
+}
 assert.equal(stats['dolor-prom'].t.observed,(151.7-77.1)/6);
+const fig=require('./sensibilidad.js').reconstruct(base);
+assert.deepEqual(fig.a.counts,[23,32,41,6]);
+assert.deepEqual(fig.b.counts,[8,28,52,13]);
+assert.equal(fig.cases.length,15);
+assert.deepEqual([fig.low.x,fig.low.y,fig.high.x,fig.high.y],[0,2,4,0]);
+for(const {x,y,endpoint:e,delta} of fig.cases){
+  assert.equal(e.a.events,23+x);
+  assert.equal(e.b.events,8+y);
+  approx(delta,100*((23+x)/106-(8+y)/103),1e-10);
+}
 const grid=require('../datos/sensibilidad.json');
 const possible=require('./sensibilidad.js').enumerate(base);
 assert.equal(grid.length,28);
@@ -98,4 +150,4 @@ for(const [x,y,t,r] of [[6,0,[2.734,13.211],[0,17]],[0,3,[8.427,19.323],[6,23]]]
   const s=grid.find(k=>k.x===x&&k.y===y);
   for(let i=0;i<2;i++){approx(s.t.interval[i],t[i],.15);approx(s.r.interval[i],r[i],1.01);}
 }
-console.log('Verificación correcta. Momentos teóricos de '+rows.length+' contrastes, '+Object.keys(checks).length+' referencias independientes, '+chemistry.molecules.length+' moléculas y '+drugs.length+' registros CIMA.');
+console.log('Verificación correcta. Momentos teóricos de '+Object.keys(clinical).length+' mediciones clínicas y '+saliva.estimates.length+' contrastes salivales, '+Object.keys(checks).length+' referencias independientes, '+chemistry.molecules.length+' moléculas y '+drugs.length+' registros CIMA.');

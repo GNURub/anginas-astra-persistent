@@ -2,13 +2,13 @@
 
 > **Proyecto de prueba de Astra persistent.** Herramienta educativa con simulaciones exploratorias. No diagnostica, prescribe ni sustituye una valoración médica. No interrumpas ni retrases un tratamiento indicado por un profesional.
 
-**[Abrir el panel interactivo](https://gnurub.github.io/anginas-astra-persistent/)** · [Plazos de respuesta](https://gnurub.github.io/anginas-astra-persistent/#infeccion/plazos) · [Análisis sin antibióticos](https://gnurub.github.io/anginas-astra-persistent/#infeccion/sin-antibioticos) · [Método y fuentes](https://gnurub.github.io/anginas-astra-persistent/#metodo)
+**[Abrir el panel interactivo](https://gnurub.github.io/anginas-astra-persistent/)** · [Antisépticos](https://gnurub.github.io/anginas-astra-persistent/#comparar/antisepticos) · [Clorhexidina y lidocaína](https://gnurub.github.io/anginas-astra-persistent/#infeccion/clorhexidina) · [Clorhexidina en 3D](https://gnurub.github.io/anginas-astra-persistent/#moleculas/chx) · [ARN en saliva](https://gnurub.github.io/anginas-astra-persistent/#infeccion/antisepticos) · [Plazos de respuesta](https://gnurub.github.io/anginas-astra-persistent/#infeccion/plazos) · [Análisis sin antibióticos](https://gnurub.github.io/anginas-astra-persistent/#infeccion/sin-antibioticos) · [Método y fuentes](https://gnurub.github.io/anginas-astra-persistent/#metodo)
 
 Para usarlo sin conexión, abre el panel y elige **Guardar HTML**. También puedes descargar [el archivo único](https://github.com/GNURub/anginas-astra-persistent/raw/refs/heads/main/docs/index.html) o abrir [docs/index.html](docs/index.html) en un navegador con JavaScript. Las simulaciones, los datos, los gráficos y las moléculas están integrados. Solo necesitas conexión para consultar las fuentes externas.
 
 ## Qué permite averiguar
 
-El panel abre con 17 comparaciones, incluidas seis filas sobre combinaciones. Selecciona una fila para consultar el ensayo y reproducir los cálculos. Hay 44 mediciones simulables en 15 filas. Otras dos muestran los límites de los datos. Algunas filas proceden del mismo ensayo y los tamaños de las muestras no se pueden sumar.
+El panel abre con una tabla de 30 filas, 17 de ellas sobre combinaciones. Hay 55 mediciones simulables en 19 filas. Las demás explican los límites del estudio o la indicación del medicamento. El filtro de antisépticos reúne 18 filas, ocho sobre clorhexidina. Algunas filas proceden del mismo ensayo y los tamaños de las muestras no se pueden sumar.
 
 | Pregunta | Dato que responde a ella | Qué queda sin responder |
 | --- | --- | --- |
@@ -21,13 +21,25 @@ El panel abre con 17 comparaciones, incluidas seis filas sobre combinaciones. Se
 
 Los ensayos usan escalas, comparadores y plazos distintos. No se pueden ordenar los medicamentos por la cifra más alta. No hay un ganador demostrado para la curación más rápida. Los días de control del ensayo tampoco indican cuánto esperar antes de consultar.
 
+## Clorhexidina y otros antisépticos
+
+En España hay pastillas de [clorhexidina sola](https://cima.aemps.es/cima/dochtml/ft/58035/FT_58035.html), [con lidocaína](https://cima.aemps.es/cima/dochtml/ft/90241/FT_90241.html), [con benzocaína](https://cima.aemps.es/cima/dochtml/ft/12055/FT_12055.html) y [con benzocaína y enoxolona](https://cima.aemps.es/cima/dochtml/ft/64119/FT_64119.html). El panel distingue también el [espray con benzocaína](https://cima.aemps.es/cima/dochtml/ft/46501/FT_46501.html). La indicación para aliviar síntomas no demuestra que se acorte la enfermedad.
+
+- En el [ensayo de 209 adultos](https://www.researchgate.net/profile/Zourabichvili-Othar/publication/292995091_Jacobs_Journal_of_Otolaryngology/links/56b4e88508aebbde1a779f6a/Jacobs-Journal-of-Otolaryngology.pdf#page=6), la ventaja media de la pastilla de clorhexidina y lidocaína frente al placebo durante las primeras dos horas fue de **3,0 mm sobre 100**. El intervalo central del 95 % del modelo del efecto medio va de −1,1 a +7,0 mm. El [registro](https://www.clinicaltrialsregister.eu/ctr-search/trial/2013-005521-23/DK) y el artículo distinguen intensidad de dolor, dificultad al tragar y percepción de alivio. La combinación no permite aislar el efecto de la clorhexidina.
+- La figura 5 informa de alivio completo a las dos horas en el 22,5 % con la combinación y el 7,9 % con placebo. Sus porcentajes no coinciden con los denominadores del análisis completo. Un [análisis de sensibilidad](https://gnurub.github.io/anginas-astra-persistent/#infeccion/clorhexidina) explora 15 hipótesis de respuesta bajo un supuesto de redondeo explícito. Ninguna se incorpora como observación al CSV clínico.
+- En dos ensayos abiertos de [pastillas](https://clinicaltrials.gov/study/NCT03095521?tab=results) y [espráis](https://clinicaltrials.gov/study/NCT03095508?tab=results), ambos grupos recibieron clorhexidina junto con otros componentes. El panel identifica los comparadores de otros países. También diferencia la [pastilla triple británica](https://www.frontierspartnerships.org/journals/journal-of-pharmacy-pharmaceutical-sciences/articles/10.18433/j31309/pdf#page=6) de las [pastillas españolas con menos lidocaína](https://cima.aemps.es/cima/dochtml/ft/63896/FT_63896.html).
+- El espray de clorhexidina y bencidamina se describe como contexto. Se empleó con [paracetamol en faringitis vírica](https://pubmed.ncbi.nlm.nih.gov/21086279/) o con [penicilina en infecciones por estreptococo A](https://pubmed.ncbi.nlm.nih.gov/21310101/). Se desconoce si elimina antes el patógeno sin antibiótico.
+- Se revisaron otros productos, entre ellos [Resorborina](https://cima.aemps.es/cima/dochtml/ft/45563/FT_45563.html) y el [enjuague bucal de povidona iodada](https://cima.aemps.es/cima/dochtml/ft/88795/FT_88795.html). La ficha de este último no incluye la amigdalitis. Evita mezclar antisépticos o replicar las fórmulas de otros países.
+
+El [análisis de ARN salival](https://gnurub.github.io/anginas-astra-persistent/#infeccion/antisepticos) usa datos de un [ensayo español de COVID-19 en adultos hospitalizados](https://www.nature.com/articles/s41598-021-03461-y). Compara por separado clorhexidina, cetilpiridinio y povidona iodada con agua. Los 18 intervalos de referencia del efecto medio incluyen cero. Las muestras son pequeñas y comparten el control. Un cambio de ARN en saliva no determina si se ha eliminado el virus de las amígdalas, si sigue siendo viable o si hay contagio.
+
 ## Seguridad y alcance
 
 - El panel está orientado a adultos en España. Incluye estudios de distintos países y cuadros más amplios de dolor de garganta. Las filas sobre resfriado y faringitis sin signos bacterianos aportan evidencia indirecta para las anginas víricas. Es una selección de fuentes clínicas y oficiales, sin foros y sin pretensión de revisión sistemática.
 - La faringitis **confirmada por estreptococo del grupo A** requiere tratamiento antibiótico prescrito. Los antibióticos no tratan los virus. Consulta la [guía clínica de los CDC](https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html).
 - No combines ibuprofeno con flurbiprofeno u otros antiinflamatorios para el dolor. Comprueba los principios activos para evitar duplicidades. Consulta el [prospecto de flurbiprofeno](https://cima.aemps.es/cima/dochtml/p/72938/P_72938.html) y las [precauciones del panel](https://gnurub.github.io/anginas-astra-persistent/#seguridad).
 - **Si te cuesta respirar o no puedes tragar saliva, llama al 112**. La dificultad para abrir la boca y el empeoramiento rápido son signos de alarma. [Información del NHS sobre amigdalitis](https://www.nhs.uk/conditions/tonsillitis/).
-- El [catálogo local](datos/cima.json) recoge 12 medicamentos y 13 envases que figuraban en [CIMA](https://cima.aemps.es/cima/publico/home.html) como comercializados y sin receta el 24 de diciembre de 2026. La disponibilidad puede cambiar. Un mismo principio activo puede tener presentaciones con condiciones diferentes. Los nombres y concentraciones sirven para identificar productos. El panel no proporciona pautas de administración.
+- El [catálogo local](datos/cima.json) recoge 26 medicamentos y 27 envases que figuraban en [CIMA](https://cima.aemps.es/cima/publico/home.html) como comercializados y sin receta el 24 de diciembre de 2026. La disponibilidad puede cambiar. Un mismo principio activo puede tener presentaciones con condiciones diferentes. Los nombres y concentraciones sirven para identificar productos. El panel no proporciona pautas de administración.
 
 ## Simulaciones propias
 
@@ -37,7 +49,7 @@ El [motor estadístico](src/simulador.js) trabaja con datos agregados. Separa la
 - **Ensayos virtuales.** 100.000 réplicas predictivas por medición. El tamaño inicial es de 100 adultos por grupo, salvo en contrastes ajustados, que conservan la precisión del estudio. Los resultados binarios usan una beta-binomial. La dispersión adicional representa variabilidad de muestreo. No incorpora cambios de población, sesgo de publicación, efectos adversos ni interacciones entre fármacos.
 - **Plazos.** Se simulan las respuestas nuevas entre controles de tres series acumulativas. Las personas que ya respondieron no vuelven a contarse como respuestas nuevas. Hay cuatro metas y dos distribuciones iniciales por serie. El momento exacto entre visitas queda desconocido.
 - **Otros medicamentos.** Se enumeran 28 cruces posibles con antibacterianos sistémicos en TH0705 y, por separado, 234 cruces con [paracetamol de rescate](https://www.clinicaltrialsregister.eu/ctr-search/rest/download/result/attachment/2013-002970-32/1/12234) en el ensayo de bencidamina y cetilpiridinio. Cada supuesto conserva el denominador original y se simula por separado. Los extremos de estos cruces son límites aritméticos. No se atribuye una probabilidad a los supuestos.
-- **Moléculas 3D.** Se generaron y optimizaron 1.280 geometrías iniciales de 10 estructuras aisladas con RDKit, ETKDGv3 y MMFF94s, a partir de [PubChem](https://pubchem.ncbi.nlm.nih.gov/). Se muestran hasta cuatro formas por molécula. Las energías relativas se comparan solo dentro de una misma estructura. No predicen actividad contra microorganismos, eficacia clínica o sinergia.
+- **Moléculas 3D.** Se generaron y optimizaron 2.304 geometrías iniciales de 18 estructuras aisladas con RDKit, ETKDGv3 y MMFF94s, a partir de [PubChem](https://pubchem.ncbi.nlm.nih.gov/). Se muestran hasta cuatro formas por molécula. Las energías relativas se comparan solo dentro de una misma estructura. No predicen actividad contra microorganismos, eficacia clínica o sinergia.
 
 Los intervalos centrales del 95 % se calculan con los percentiles 2,5 y 97,5. El porcentaje de simulaciones que supera un umbral depende del modelo y del valor elegido. No es la probabilidad individual de curación. Consulta el [diccionario de datos](datos/README.md) para interpretar las descargas.
 
@@ -78,6 +90,6 @@ Las pruebas cargan el archivo local con la red desactivada. Otra prueba reproduc
 
 ## Créditos y privacidad
 
-Los datos originales se atribuyen en [las entradas y referencias](src/ensayos.js) y en cada ficha. Los cálculos y resúmenes se incluyen en el repositorio. La tipografía Hanken Grotesk se distribuye con su [licencia SIL Open Font License 1.1](datos/FUENTE.txt).
+Las fuentes se pueden consultar en [los ensayos](src/ensayos.js), [los antisépticos](src/antisepticos.js), [el recuento salival](src/saliva.js) y cada ficha. Los cálculos y resúmenes se incluyen en el repositorio. La tipografía Hanken Grotesk se distribuye con su [licencia SIL Open Font License 1.1](datos/FUENTE.txt).
 
 El panel se ejecuta en el navegador, sin analítica ni envío de los filtros o cálculos. La versión web se aloja en GitHub Pages. Abrir la web, seguir un enlace externo o ejecutar la comprobación opcional de CIMA requiere contactar con el servicio correspondiente.

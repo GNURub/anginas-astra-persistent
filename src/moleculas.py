@@ -25,6 +25,14 @@ MOLECULES = {
     156391: ("nap", "Naproxeno", "Ácido libre en su configuración S. El ejemplo de España contiene naproxeno sódico."),
     2244: ("aas", "Ácido acetilsalicílico", "Molécula neutra."),
     2132: ("amb", "Ambroxol", "Ejemplo de la base libre en forma trans. La pastilla contiene hidrocloruro de ambroxol."),
+    9552079: ("chx", "Clorhexidina", "Representación neutra de PubChem. No incluye los contraiones de las sales de las pastillas y los espráis ni predice la forma presente en la saliva."),
+    3676: ("lid", "Lidocaína", "Base libre del anestésico local. Algunas presentaciones contienen el hidrocloruro."),
+    2337: ("bzo", "Benzocaína", "Forma neutra del anestésico local."),
+    10114: ("eno", "Enoxolona", "Ácido glicirretínico con la estereoquímica de PubChem."),
+    54670067: ("asc", "Ácido ascórbico", "Forma ácida de la vitamina C. Algunas pastillas también contienen ascorbato de sodio."),
+    5054: ("res", "Resorcinol", "Molécula neutra. Es uno de los componentes de la solución bucofaríngea."),
+    5411: ("tet", "Tetracaína", "Base libre del anestésico local. La solución española contiene el hidrocloruro."),
+    5743: ("dex", "Dexametasona", "Corticoide de la solución combinada. La estructura aislada no describe la mezcla."),
 }
 BATCH_SIZE = 64
 SEEDS = (8339, 49157)
@@ -49,7 +57,8 @@ def molecule(record):
             if atom.GetProp("_CIPCode") != "S":
                 atom.InvertChirality()
             Chem.AssignStereochemistry(mol, cleanIt=True, force=True)
-        assert mol.GetAtomWithIdx(index).GetProp("_CIPCode") == "S"
+        expected = "S" if record["CID"] in (3672, 3394, 156391) else name
+        assert expected != "?" and mol.GetAtomWithIdx(index).GetProp("_CIPCode") == expected
     assert AllChem.MMFFHasAllMoleculeParams(Chem.AddHs(mol))
     return mol
 

@@ -260,6 +260,8 @@ const Estudios = (() => {
       series:[{label:'Dolor de garganta',points:[mean('flu-via','2 h',9,44.2,24.83,13,36.5,20.89)]}]
     }
   ];
+  const extend = typeof module !== 'undefined' && module.exports ? require('./antisepticos.js') : incluirAntisepticos;
+  extend({base,sources,labels,mean,rate,adj});
   return {base,sources,labels};
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports=Estudios;

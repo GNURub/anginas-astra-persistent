@@ -6,7 +6,7 @@
 
 | Archivo | Contenido |
 | --- | --- |
-| [Comparaciones](comparaciones.json) | Exportación de [ensayos.js](../src/ensayos.js). `base` contiene las 17 filas. `refs` de cada fila enlaza con `sources`. `labels` identifica los registros españoles por número de autorización. |
+| [Comparaciones](comparaciones.json) | Exportación de [ensayos.js](../src/ensayos.js) y [antisepticos.js](../src/antisepticos.js). `base` contiene las 30 filas. `refs` de cada fila enlaza con `sources`. `labels` identifica los registros españoles por número de autorización. |
 | [CIMA](cima.json) | Selección de la [AEMPS](https://cima.aemps.es/cima/publico/home.html). Los números de registro identifican medicamentos. Los códigos nacionales de `presentaciones` identifican envases concretos comercializados. |
 | [Estructuras](pubchem.json) | Identificadores CID, fórmulas moleculares y SMILES de [PubChem](https://pubchem.ncbi.nlm.nih.gov/). Los cambios de forma química o estereoquímica se documentan en [moleculas.py](../src/moleculas.py). |
 
@@ -15,7 +15,8 @@ Las filas del primer archivo se dividen en series de resultados y puntos de medi
 - `rate` usa eventos y denominador por grupo. Un cero explícito es una observación. Una medición ausente nunca se sustituye por cero.
 - `mean` usa media, desviación estándar y tamaño por grupo. `invert` invierte el signo si una puntuación menor favorece a la primera opción.
 - `adjusted` usa la diferencia ajustada, su error estándar y el intervalo publicado. `derived` marca errores estándar aproximados a partir de los límites publicados.
-- Las series vacías se conservan cuando falta información suficiente para simular una comparación.
+- Las series vacías se conservan cuando falta información suficiente para simular una comparación. En ese caso, `n: 0` significa que no se asigna un tamaño muestral a una estimación.
+- `antiseptic` selecciona la vista de antisépticos. `catalog` distingue las fichas españolas sin contraste modelado. `indirect` indica una fórmula o comparador distinto de la referencia española en esta ampliación. `contextOnly` señala el espray de clorhexidina y bencidamina, incluido únicamente para explicar los estudios. Un enlace de CIMA identifica un producto relacionado y no implica equivalencia entre marcas.
 
 ## Resultados reproducibles
 
@@ -23,7 +24,9 @@ Los CSV clínicos están en UTF-8 con marca de orden de bytes, separador de punt
 
 | Archivo | Unidad de cada fila o entrada |
 | --- | --- |
-| [Resultados CSV](resultados.csv) · [JSON](resultados.json) | Una de las 44 mediciones. La tabla presenta la diferencia observada o ajustada y el intervalo simulado del efecto medio. El detalle se abre en el modo de ensayos virtuales. |
+| [Hipótesis de clorhexidina y lidocaína](clorhexidina-escenarios.csv) | Una de las 15 hipótesis sobre el alivio completo a las dos horas. Son supuestos condicionales. |
+| [ARN salival CSV](saliva.csv) · [JSON](saliva.json) | Un contraste de un enjuague frente al agua. Se combinan tres opciones, tres controles y dos umbrales para obtener 18 estimaciones dependientes entre sí. |
+| [Resultados CSV](resultados.csv) · [JSON](resultados.json) | Una de las 55 mediciones. La tabla presenta la diferencia observada o ajustada y el intervalo simulado del efecto medio. El detalle se abre en el modo de ensayos virtuales. |
 | [Visitas](visitas.json) | Una serie de respuestas acumulativas con una distribución inicial determinada. Cada meta contiene el número de réplicas en que se alcanzó por primera vez en cada control. El último elemento de cada lista cuenta las que no llegaron a la meta. |
 | [Antibacterianos CSV](sensibilidad.csv) · [JSON](sensibilidad.json) | Cada uno de 28 solapamientos posibles entre la respuesta estricta hasta el tercer día y el uso de antibacterianos sistémicos en TH0705. |
 | [Rescate CSV](rescate.csv) | Cada uno de 234 solapamientos posibles entre la resolución clínica tras cuatro días y el uso registrado de paracetamol de rescate durante el seguimiento de EudraCT 2013-002970-32. |
@@ -37,6 +40,22 @@ En `resultados.json`, `t` resume la distribución del efecto medio y `r` las ré
 En [la primera comparación](https://www.clinicaltrialsregister.eu/ctr-search/trial/2013-002970-32/results), la diferencia es `100 × (63/118 − 18/57)`, unos 21,81 puntos porcentuales. La simulación del efecto medio da un intervalo creíble central de 6,16 a 35,94 puntos. La distribución predictiva para dos grupos nuevos de 100 personas da un intervalo central de 1 a 41 puntos. Se trata de dos preguntas distintas. Ninguna mide eliminación microbiológica.
 
 Las unidades se conservan por desenlace. `pp` significa puntos porcentuales, `mm` mide dolor sobre 100 mm y `mm·h` representa un área de alivio ponderado por tiempo. `/10` indica una escala sobre diez. `pt` denota puntuación acumulada de irritación y `rel` expresa puntos de alivio relativo al dolor inicial.
+
+### Clorhexidina, dolor y dificultad al tragar
+
+En el [ensayo frente a placebo](https://www.researchgate.net/profile/Zourabichvili-Othar/publication/292995091_Jacobs_Journal_of_Otolaryngology/links/56b4e88508aebbde1a779f6a/Jacobs-Journal-of-Otolaryngology.pdf#page=6) se toman las cifras «±» como desviaciones estándar. Para `clor-AUC` se dividen tanto las medias del área como sus desviaciones entre 120 minutos. El resultado representa la ventaja media durante las dos primeras horas. Se publicaron también valores puntuales a las dos horas y al día 4 para dolor y dificultad al tragar. El análisis no simula el área de dificultad al tragar porque el artículo da dos inicios distintos para el periodo. Se mantienen los tamaños del análisis completo, 106 y 103. Se estiman contrastes sin ajuste por covariables.
+
+La figura 5 da cuatro porcentajes de alivio por grupo. El código de [sensibilidad](../src/sensibilidad.js) examina todos los denominadores enteros hasta los totales originales. Si cada porcentaje es una proporción simple redondeada a una décima, con las cuatro categorías excluyentes y exhaustivas, solo encajan 23, 32, 41 y 6 respuestas sobre 102 en el grupo de la pastilla y 8, 28, 52 y 13 sobre 101 con placebo. Se trata de una reconstrucción condicional. Asignando entre 0 y 4 respuestas completas adicionales al primer grupo y entre 0 y 2 al segundo se obtienen 15 supuestos, con los denominadores originales. El rango resultante de 12,0 a 17,7 pp describe las posibilidades aritméticas y es diferente de los intervalos modelados de cada hipótesis.
+
+En los registros de [pastillas](https://clinicaltrials.gov/study/NCT03095521?tab=results) y [espráis](https://clinicaltrials.gov/study/NCT03095508?tab=results) se publicaron los denominadores y porcentajes sin dolor al día 4. En cada caso existe un único numerador entero compatible con el redondeo a dos decimales. Se obtienen 97/115 frente a 82/112 y 102/114 frente a 87/115. La mejoría de intensidad se analiza por separado y puede usar otra población de análisis. El tiempo medio hasta la desaparición de los síntomas solo está disponible en subconjuntos, con seguimiento limitado, y no se extrapola a quienes permanecen enfermos.
+
+### Recuento de ARN en saliva
+
+Los [recuentos](../src/saliva.js) proceden de la [tabla suplementaria 1](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-03461-y/MediaObjects/41598_2021_3461_MOESM2_ESM.pdf) de [Ferrer y colaboradores](https://www.nature.com/articles/s41598-021-03461-y). Se incluyeron los brazos A, C, D y E, con 44 de las 58 personas con cuatro medidas válidas. Las comparaciones utilizan siempre el mismo grupo de agua. El quinto brazo, de peróxido de hidrógeno, queda fuera de la selección. Los resultados se refieren a adultos hospitalizados por COVID-19. No se presupone que padecieran anginas.
+
+Se contó si cada medición era como máximo el 50 % o el 10 % del valor inicial, usando los números en notación científica como cantidades pese a la etiqueta «Log» del anexo. Se conservó el orden de las columnas. La figura 5 del artículo asigna 30, 60 y 120 minutos y el anexo 15, 30 y 60. Para la reducción del 50 % en la última columna, los 6/9 de povidona y 5/11 de cetilpiridinio no coinciden con el 65 % y 59 % del texto. No se usan estos porcentajes como si fueran recuentos exactos.
+
+El [verificador opcional](../src/verificar_anexo.py) reproduce los 18 recuentos a partir del PDF original sin almacenar los registros individuales. Requiere `pdftotext` de Poppler. Desde la raíz del proyecto, ejecuta `python3 src/verificar_anexo.py ruta-a-la-tabla.pdf` con la ruta del documento descargado.
 
 ### Qué se sabe cuando faltan datos individuales
 

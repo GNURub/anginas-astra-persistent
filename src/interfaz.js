@@ -69,12 +69,16 @@ const selected=()=>base.find(r=>r.id===state.id);
 const series=()=>selected()?.series[state.s];
 const point=()=>series()?.points[state.p];
 const mainPoint=r=>r.series[0]?.points[r.series[0].start||0];
-const groupLabel={zero:'Dolor cero o alivio completo · Causa sin determinar',general:'Alivio parcial · Causa sin determinar',viral:'Posible origen vírico · Evidencia indirecta',bacterial:'Origen bacteriano · Estreptococo A o C'};
+const groupLabel={zero:'Dolor cero o alivio completo · Causa sin determinar',general:'Alivio parcial · Causa sin determinar',viral:'Posible origen vírico · Evidencia indirecta',bacterial:'Origen bacteriano · Estreptococo A o C',
+  foreign:'Fórmulas o comparadores de otros países',catalog:'Fichas españolas sin estimación clínica',
+  chxES:'Clorhexidina · Presentaciones españolas',chxOther:'Clorhexidina · Comparaciones internacionales',
+  others:'Otros antisépticos · Resultados en pacientes'};
 const contextText={
-  zero:['Qué se entiende por estar sin dolor','En el primer ensayo también se examinó la garganta. En los otros se preguntó a los participantes. Ninguno confirmó que se hubiera eliminado la infección.'],
-  viral:['Evidencia indirecta para las anginas víricas','El ensayo de ambroxol excluyó indicios de faringitis bacteriana. Los otros dos estudiaron resfriados. Ninguno seleccionó a adultos con amigdalitis vírica confirmada. Los antibióticos no actúan contra los virus.'],
+  zero:['Qué se entiende por estar sin dolor','Hay ensayos que combinan dolor y exploración clínica. Otros registran un síntoma aislado. En los dos estudios con clorhexidina se compararon fórmulas activas. Ninguno confirmó que se hubiera eliminado la infección.'],
+  viral:['Evidencia indirecta para las anginas víricas','El ensayo de ambroxol excluyó indicios de faringitis bacteriana. Los otros dos ensayos de la tabla estudiaron resfriados. Ninguno seleccionó a adultos con amigdalitis vírica confirmada. Los antibióticos no actúan contra los virus.'],
   bacterial:['Estreptococo confirmado de grupo A o C','Estos subgrupos pequeños solo miden síntomas. No permiten saber si se eliminó la bacteria. Si se confirma faringitis por estreptococo A, se necesita un antibiótico prescrito. El criterio no se extiende automáticamente al grupo C.'],
-  combo:['Combinaciones estudiadas','Dos pastillas con varios principios activos aliviaron más que su placebo. No se compararon entre sí. Añadir la pastilla de amilmetacresol y alcohol 2,4-diclorobencílico al ibuprofeno no demostró mayor alivio.']
+  combo:['Combinaciones de principios activos','Cada fórmula se compara con su propio control. Las fichas sin ensayo apto se indican por separado. Evita mezclar productos para reproducir una fórmula.'],
+  antiseptic:['Antisépticos de boca y garganta','La clorhexidina sola tiene indicación para síntomas leves sin fiebre. Con lidocaína se estudió el dolor. Ninguno de estos ensayos establece cuándo desaparece la infección.']
 };
 let currentRun=null,playTimer=null, focusedRow=null;
 const panel=$('#inspector');
@@ -85,15 +89,27 @@ function drawThumbs(){
     Quimica.thumb(c,ids.map(k=>molecules[k]));
   });
 }
+function sectionKey(r){
+  if(state.filter!=='antiseptic')return r.group;
+  if(r.mols.includes('chx'))return r.indirect?'chxOther':'chxES';
+  return r.indirect?'foreign':r.catalog?'catalog':'others';
+}
+const antisepticOrder=['chxES','chxOther','others','foreign','catalog'];
 function visibleRows(){
-  const q=clean(state.search);
-  return base.filter(r=>(state.filter==='all'||state.filter===r.group||(state.filter==='combo'&&r.combo))&&
-    (!q||clean([r.a,r.b,r.cause,r.form,r.question,r.mols.includes('amc')?'AMC/DCBA':'',...r.cima.map(id=>labels[id][0]+' '+labels[id][1])].join(' ')).includes(q)));
+  const q=clean(state.search).replaceAll('clorohexidina','clorhexidina').replaceAll('chlorhexidine','clorhexidina');
+  const rows=base.filter(r=>(state.filter==='all'||state.filter===r.group||(state.filter==='combo'&&r.combo)||
+    (state.filter==='antiseptic'&&r.antiseptic)||(state.filter==='zero'&&['angal','angal-s'].includes(r.id)))&&
+    (!q||clean([r.a,r.b,r.cause,r.form,r.question,r.aliases||'',r.mols.includes('chx')?'CHX':'',r.mols.includes('amc')?'AMC/DCBA':'',...r.cima.map(id=>labels[id][0]+' '+labels[id][1])].join(' ')).includes(q)));
+  if(state.filter==='antiseptic')rows.sort((a,b)=>antisepticOrder.indexOf(sectionKey(a))-antisepticOrder.indexOf(sectionKey(b)));
+  return rows;
 }
 function renderTable() {
   const rows=visibleRows(),ctx=contextText[state.filter];
   $('#context').hidden=!ctx;
-  $('#context').innerHTML=ctx?'<h2>'+ctx[0]+'</h2>'+ctx[1]+' <a href="#infeccion">Rapidez e infección</a>':'';
+  $('#context').classList.toggle('antiContext',state.filter==='antiseptic');
+  const more=state.filter==='antiseptic'?'<a href="#infeccion/clorhexidina">Alivio a las 2 h</a> · <a href="#infeccion/antisepticos">ARN en saliva</a> · <a href="#moleculas/chx">Clorhexidina 3D</a>':
+    ['viral','bacterial'].includes(state.filter)?'<a href="#comparar/clorhexidina-bencidamina">Clorhexidina y bencidamina</a> · <a href="#infeccion">Rapidez e infección</a>':'<a href="#infeccion">Rapidez e infección</a>';
+  $('#context').innerHTML=ctx?'<h2>'+ctx[0]+'</h2><span>'+ctx[1]+'</span> '+more:'';
   $$('.filtertabs button').forEach(b=>b.setAttribute('aria-pressed',String(state.filter===b.dataset.filter)));
   const prevId=state.id;
   if (rows.length&&!rows.includes(selected())){state.id=rows[0].id;resetChoices();}
@@ -103,20 +119,24 @@ function renderTable() {
     const e=mainPoint(r),res=e?reference[e.id].t:null;
     const picked=state.id===r.id;
     const time=e?e.time:r.measured?'2 h':'Sin datos';
-    const meas=r.n?time+' · n\u00a0=\u00a0'+r.n:'Sin ensayo apto';
+    const meas=r.n?time+' · n\u00a0=\u00a0'+r.n:r.contextOnly?'Dos poblaciones':r.id==='povidona'?'Solo uso bucal':'Sin ensayo apto';
     const what=r.id==='ben-via'?'Alivio leve o mayor':r.question;
-    const section=lastGroup!==r.group&&state.filter==='all'?'<tr class="sectionhead"><th colspan="4" scope="rowgroup">'+groupLabel[r.group]+'</th></tr>':'';
-    lastGroup=r.group;
+    const key=sectionKey(r);
+    const section=lastGroup!==key&&(['all','antiseptic'].includes(state.filter)||r.indirect||r.catalog)?'<tr class="sectionhead"><th colspan="4" scope="rowgroup">'+groupLabel[key]+'</th></tr>':'';
+    lastGroup=key;
+    const sub=r.catalog?labels[r.cima[0]][1]+(r.cima.length>1?' y otras marcas':''):'frente a '+lower(r.b);
+    const thumb=r.mols.length?'<canvas aria-hidden="true" class="mini" data-thumb="'+r.id+'"></canvas>':'<span class="mini noshape" aria-hidden="true">'+ic('info',20)+'</span>';
+    const scope=r.scope?'<small class="scope">'+r.scope+'</small>':'';
     const result=res?'<b class="'+(res.interval[0]>0?'signal':'')+'">'+sign(res.observed,decimals(e))+' '+unit(e)+'</b><small>'+span(res.interval,e)+'</small>':
-      r.measured?'<b>+0,01 /10</b><small>Solo observado</small>':'<b class="dim">Sin estimar</b><small>Faltan datos</small>';
+      r.measured?'<b>+0,01 /10</b><small>Solo observado</small>':'<b class="dim">Sin estimar</b><small>'+(r.catalog?'Ver ficha':r.contextOnly?'Ver contexto':'Faltan datos')+'</small>';
     return section+'<tr class="dataRow'+(picked?' picked':'')+'" data-row="'+r.id+'">'+
-      '<th scope="row"><button class="rowwrap" data-choose="'+r.id+'" aria-controls="inspector" aria-pressed="'+picked+'"><canvas aria-hidden="true" class="mini" data-thumb="'+r.id+'"></canvas><span class="word">'+r.a+'<small>frente a '+lower(r.b)+'</small><small class="mobileMeasurement">'+what+' · '+meas+'</small></span></button></th>'+
+      '<th scope="row"><button class="rowwrap" data-choose="'+r.id+'" aria-controls="inspector" aria-pressed="'+picked+'">'+thumb+'<span class="word">'+r.a+'<small>'+sub+'</small>'+scope+'<small class="mobileMeasurement">'+what+' · '+meas+'</small></span></button></th>'+
       '<td class="headData">'+what+'<small>'+meas+'</small></td><td class="end">'+result+'</td><td class="arrow">'+ic('chev',18)+'</td></tr>';
   }).join('');
   $('#empty').hidden=rows.length!==0;
   $('#footBen').hidden=!rows.some(r=>r.id==='ben-via');
   panel.hidden=!rows.length;
-  $('#rowcount').textContent=rows.length+' '+(rows.length===1?'comparación':'comparaciones');
+  $('#rowcount').textContent=rows.length+' '+(rows.length===1?'fila':'filas');
   if(prevId!==state.id||!state.id) renderPanel();
   drawThumbs();
 }
@@ -142,7 +162,7 @@ function togglePick(id){
     const rect=panel.getBoundingClientRect();
     if (rect.top<0||rect.top>innerHeight*.62) panel.scrollIntoView({block:'start'});
   }
-  report(row.a+' frente a '+row.b+'. '+row.summary);
+  report(row.a+(row.b?' frente a '+row.b:'')+'. '+row.summary);
 }
 function backToList(){
   $('#listpane').hidden=false;
@@ -151,6 +171,7 @@ function backToList(){
   if(focusedRow?.isConnected){focusedRow.focus({preventScroll:true});focusedRow.scrollIntoView({block:'center',behavior:'instant'});}
 }
 function riskText(row){
+  if(row.safety)return row.safety;
   if(row.cima.includes('72938')) return 'Con amigdalitis o sospecha bacteriana, consulta antes de usar flurbiprofeno. No lo mezcles con ibuprofeno ni con otros AINE.';
   if(row.id==='agregar')return 'La pastilla está indicada para molestias leves sin fiebre. Estos datos no aconsejan añadirla.';
   if(row.id==='oral')return 'Son alternativas. Evita mezclar ibuprofeno con otros antiinflamatorios y no dupliques paracetamol con antigripales.';
@@ -160,6 +181,7 @@ function readGuide(){
   openDialog('Cómo leer la tabla','<div class="dataText"><p><b>La primera opción se compara con la segunda.</b> Una diferencia positiva favorece a la primera. El cero representa ausencia de diferencia entre sus medias o porcentajes.</p>'+
     '<h3>Dos cifras por fila</h3><p>La de arriba es la diferencia observada o ajustada en el ensayo. Debajo aparece el intervalo central del 95 % para el efecto medio, simulado con los datos del estudio. Si abarca cero, el modelo es compatible con ventaja para cualquiera de los dos grupos.</p>'+
     '<p>En el detalle, <b>Ensayos virtuales</b> añade la variabilidad que cabe esperar en un estudio nuevo. Por eso el intervalo suele ser más amplio. Las cifras de la tabla conservan siempre los ajustes iniciales.</p>'+
+    '<p>«Sin estimar» indica que faltan datos comparables para el cálculo. La fila abre una ficha. Las fórmulas o los comparadores de otros países están identificados en la tabla.</p>'+
     '<h3>Las unidades cambian</h3><p><b>mm</b> son milímetros en una escala de dolor de 0 a 100. <b>mm·h</b> indica alivio acumulado ponderado por tiempo. <b>/10</b> son puntos en una escala de diez. <b>pp</b> son puntos porcentuales de diferencia entre las proporciones que alcanzaron el alivio definido en el estudio.</p>'+
     '<p><b>p. rel.</b> son puntos de alivio relativo al dolor inicial. El resultado máximo de 100 representa alivio completo durante el periodo. <b>Puntos</b> sin otra indicación son las sumas de irritación de garganta en resfriados.</p>'+
     '<p><b>n</b> indica los adultos de la comparación de referencia. Puede variar entre visitas y, en el estudio de amilmetacresol sobre la intensidad del dolor, se indica la muestra aleatorizada. Algunas filas comparten participantes. Los datos no deben sumarse ni usarse para ordenar todos los fármacos.</p>'+
@@ -173,6 +195,17 @@ function stopPlay(){
   if(playTimer!==null){ clearInterval(playTimer);playTimer=null; }
 }
 function summaryText(r,e=point()) {
+  if(e?.id.startsWith('clor-dis-')){
+    return (e.id==='clor-dis-2h'?'A las 2 h':'En el día 4')+' la dificultad al tragar disminuyó '+num(e.a.mean)+' mm con la combinación y '+num(e.b.mean)+' mm con placebo. El intervalo de la diferencia incluye el cero.';
+  }
+  if(r.id==='clorhexidina-lidocaina'&&e.id!=='clor-AUC'){
+    return (e.id==='clor-2h'?'A las 2 h':'En el día 4')+' el dolor bajó '+num(e.a.mean)+' mm con la combinación y '+num(e.b.mean)+' mm con placebo. Es una medición puntual de dolor. No indica que se haya eliminado la infección.';
+  }
+  if(['angal','angal-s'].includes(r.id)&&e.kind==='mean'){
+    return 'La mejoría media del dolor el día 4 fue parecida en ambos grupos. El otro resultado cuenta personas sin dolor y puede dar una impresión diferente.';
+  }
+  if(r.id==='triple-uk'&&e.kind==='rate')return 'En el ensayo de la fórmula británica, 39 de 64 frente a 13 de 62 alcanzaron un alivio al menos moderado en las primeras 2 h. Podían seguir con dolor.';
+
   if(r.id==='resol'){
     const seven=e.id==='resol-7';
     return 'Tras '+e.time+', el <b>'+pct(e.a.events/e.a.n)+' frente al '+pct(e.b.events/e.b.n)+'</b> cumplía el criterio de dolor cero, alivio completo y signos mínimos. '+
@@ -194,15 +227,18 @@ function renderPanel(keepFocus=''){
   const r=selected();
   if(!r){panel.innerHTML='';return;}
   const points=series()?.points||[];
-  const modes=[...(r.series.length?[['simulation','Simulación']]:[]),...(points.length>1||r.measured?[['evolution','Evolución']]:[]),['study','Datos del estudio']];
+  const modes=[...(r.series.length?[['simulation','Simulación']]:[]),...(points.length>1||r.measured?[['evolution','Evolución']]:[]),['study',r.catalog?'Ficha del medicamento':r.contextOnly?'Contexto clínico':'Datos del estudio']];
   if (!modes.some(m=>m[0]===state.tab))state.tab=modes[0][0];
-  const title=r.a+' <span>frente a '+lower(r.b)+'</span>';
+  const title=r.a+(r.b?' <span>frente a '+lower(r.b)+'</span>':'');
+  const top3d=r.mols.length?'<button type="button" class="btn plain icononly" data-act="mol" title="Explorar la estructura en 3D" aria-label="Ver en 3D">'+ic('cube',22)+'</button>':'';
+  const bottom3d=r.mols.length?btn('mol','Ver en 3D','textbtn','cube'):'';
   panel.innerHTML='<div class="mobilebar">'+btn('back','Volver a la tabla','textbtn','back')+'</div><div class="panel">'+
-    '<div class="topline"><h2>'+title+'</h2><button type="button" class="btn plain icononly" data-act="mol" title="Explorar la estructura en 3D" aria-label="Ver en 3D">'+ic('cube',22)+'</button></div>'+
-    '<p class="summary">'+summaryText(r)+'</p>'+
+    '<div class="topline"><h2>'+title+'</h2>'+top3d+'</div>'+
+    (r.scope?'<p class="scope">'+r.scope+'</p>':'')+
+    '<p class="summary">'+summaryText(r)+(r.id==='clorhexidina-lidocaina'?' <a href="#infeccion/clorhexidina">Explorar el alivio completo a las 2 h</a>':'')+'</p>'+
     '<div class="risk">'+ic('shield',18)+'<p>'+riskText(r)+' <a href="#seguridad">Precauciones</a></p></div>'+
     '<div class="modes" role="group" aria-label="Vista de la comparación">'+modes.map(([key,label])=>'<button type="button" data-tab="'+key+'" aria-pressed="'+(state.tab===key)+'">'+label+'</button>').join('')+'</div><div id="panelBody"></div>'+
-    '<div class="citeLine"><span class="sourceLink">'+src(r.refs[0])+'</span>'+btn('mol','Ver en 3D','textbtn','cube')+'</div></div>';
+    '<div class="citeLine"><span class="sourceLink">'+src(r.refs[0])+'</span>'+bottom3d+'</div></div>';
   if (state.tab==='simulation')renderSimulation();
   if (state.tab==='evolution')renderEvolution();
   if (state.tab==='study')renderStudy();
@@ -224,12 +260,21 @@ function studyData(e){
 }
 function renderStudy(){
   const r=selected(),e=point();
+  const products=r.cima.length?'<h3>'+(r.indirect?'Referencia española relacionada':'Presentaciones en España')+'</h3><p class="small">'+
+    (r.indirect?'La referencia no cubre todas las fórmulas del estudio. ':'')+
+    'Los envases y cantidades identifican referencias. No son instrucciones de uso.</p>'+r.cima.map(k=>'<div class="dataref">'+officialLink(k)+'</div>').join(''):'';
+  const bibliography='<h3>Fuentes</h3>'+r.refs.map(k=>'<div class="dataref">'+src(k)+'</div>').join('');
+  if(r.catalog){
+    $('#panelBody').innerHTML='<div class="dataText"><h3>Por qué no hay estimación</h3><p>'+r.evidence+'</p><p>'+r.caveat+'</p>'+
+      (r.related?jump(r.related,r.relatedText):'')+
+      (['clorhexidina','povidona'].includes(r.id)?'<p><a href="#infeccion/antisepticos">Qué se observó en la saliva</a></p>':'')+products+bibliography+'</div>';
+    return;
+  }
   $('#panelBody').innerHTML=controls()+'<div class="dataText"><h3>Quiénes participaron</h3><p>'+r.population+'</p>'+
     '<h3>Qué se midió</h3><p>'+(series()?.description||r.measurement)+'</p>'+studyData(e)+
     '<h3>Cómo interpretar el resultado</h3><p>'+r.evidence+'</p><p>'+r.caveat+'</p>'+
     (r.id==='dual'?'<p>'+ext('https://cima.aemps.es/cima/dochtml/ft/89654/FT_89654.html','Ficha técnica de la combinación, apartado 5.1')+'</p>':'')+
-    '<h3>Presentaciones en España</h3><p class="small">Los envases y cantidades identifican referencias. No son instrucciones de uso.</p>'+r.cima.map(k=>'<div class="dataref">'+officialLink(k)+'</div>').join('')+
-    '<h3>Bibliografía</h3>'+r.refs.map(k=>'<div class="dataref">'+src(k)+'</div>').join('')+'</div>';
+    products+bibliography+'</div>';
 }
 function officialLink(k){
   const product=drugs.find(d=>d.nregistro===k);
@@ -353,6 +398,7 @@ function exportRun(){
   const r=currentRun.result,e=point(),row=selected();
   const data={tipoModelo:r.predictive?'Ensayos virtuales':'Efecto medio',comparacion:[row.a,row.b],poblacion:row.population,
     desenlace:series().label,observacion:e,resultado:r,umbralElegido:state.threshold,
+    alcance:row.scope||row.form,limites:row.caveat,interpretacion:row.evidence,
     fraccionMayorQueUmbral:Motor.countAbove(currentRun.sorted,state.threshold)/r.runs,
     fuentes:row.refs.map(k=>sources[k][2]),aviso:'Resultados de grupos. No indican la probabilidad individual de curación ni son una pauta.'};
   download(JSON.stringify(data,null,2),'simulacion-'+r.id+'-'+r.seed+'.json','application/json');
@@ -384,7 +430,7 @@ function renderEvolution(){
     '<div class="chartlabel small">'+t.axis+'</div><div class="plot" id="timeplot"></div>'+
     '<div class="timeplay">'+btn('play','Reproducir','btn light tiny','play')+'<input id="timeline" type="range" aria-label="Seleccionar momento del ensayo" min="0" max="'+(t.times.length-1)+'" step="1" value="'+state.evo+'"><output id="instant" for="timeline"></output></div>'+
     '<div id="evolutionValues"></div><p class="twoline">'+(t.measured?'Solo observaciones. La incertidumbre publicada es ambigua y no se simuló. ':t.single?'Las barras verticales indican los intervalos publicados. ':'')+
-    (['amc','amccero'].includes(row.id)?'El espacio entre visitas no representa horas exactas. ':'')+'Los puntos proceden del ensayo. Los segmentos orientan la lectura entre mediciones.</p>';
+    (['amc','amccero','clorhexidina-lidocaina'].includes(row.id)?'El espacio entre visitas no representa horas exactas. ':'')+'Los puntos proceden del ensayo. Los segmentos orientan la lectura entre mediciones.</p>';
   drawEvolution(true);
 }
 function drawEvolution(animate=false){
@@ -519,6 +565,81 @@ function updateRescue(){
     '<p>En '+words(r.runs)+' ensayos simulados de '+r.size+' adultos por grupo, el intervalo central del 95 % va de <b>'+span(r.interval,e)+' pp</b>. '+
     (r.interval[0]<=0?'Incluye resultados sin ventaja para la pastilla.':'Depende del supuesto elegido.')+'</p>';
 }
+const chxGrid=Cruces.reconstruct(base);
+function chxScenarios(){
+  const {a,b,categories,low,high}=chxGrid;
+  const choose=(key,arm,label,current)=>'<label>'+label+'<select id="'+key+'">'+
+    Array.from({length:arm.missing+1},(_,i)=>opt(i,i+' de '+arm.missing,i===current)).join('')+'</select></label>';
+  return '<article id="alivioClor" class="viewbox story cross" tabindex="-1">'+
+    '<h2>¿Cuántas personas notaron alivio completo con clorhexidina y lidocaína?</h2>'+
+    '<p class="opening">A las dos horas, el ensayo publicó un <b>22,5 % con la pastilla combinada y un 7,9 % con el placebo</b>. Era una valoración puntual del alivio. En cambio, la diferencia en la intensidad media del dolor durante las dos horas fue incierta.</p>'+
+    '<div class="crosslayout"><div><h3>Alivio comunicado a las dos horas</h3>'+
+    '<table class="datarows"><caption class="sr">Categorías de alivio a las dos horas de la figura 5</caption><thead><tr><th scope="col">Alivio</th><th scope="col">Pastilla</th><th scope="col">Placebo</th></tr></thead><tbody>'+
+    categories.map((v,i)=>'<tr><th scope="row">'+v+'</th><td>'+num(a.display[i])+' %</td><td>'+num(b.display[i])+' %</td></tr>').join('')+'</tbody></table>'+
+    '<p>La figura no especifica el denominador de cada grupo. Sus cuatro porcentajes no encajan con los 106 y 103 adultos del análisis completo.</p>'+
+    '<p>Si se redondearon proporciones simples a una décima y cada persona figura en una sola categoría, la única reconstrucción compatible da <b>23 de 102</b> con la pastilla y <b>8 de 101</b> con placebo. Son recuentos inferidos.</p></div>'+
+    '<div class="crossdetail"><h3>Simulación de las seis respuestas restantes</h3>'+
+    '<p>Si esa reconstrucción es correcta, quedarían 4 personas en el grupo de la pastilla y 2 en el de placebo. Elige cuántas habrían declarado alivio completo. Al inicio se muestra el supuesto menos favorable a la pastilla.</p>'+
+    '<div class="visitcontrols">'+choose('chxA',a,'Con la pastilla',low.x)+choose('chxB',b,'Con placebo',low.y)+'</div>'+
+    '<div class="spread rescueEnds">'+btn('chxLow','Menor diferencia','textbtn')+btn('chxHigh','Mayor diferencia','textbtn')+'</div>'+
+    '<div id="chxEstimate" aria-live="polite"></div></div></div>'+
+    '<p>Los 15 supuestos dan diferencias de <b>'+sign(low.delta)+' a '+sign(high.delta)+' pp</b> en la muestra original. Ese rango solo describe las seis respuestas hipotéticas. La incertidumbre del muestreo se muestra en los intervalos simulados.</p>'+
+    '<p>Se desconoce si los autores usaron exactamente esos denominadores o un ajuste. No se asigna mayor probabilidad a ningún supuesto. El alivio completo en una visita no acredita recuperación mantenida ni eliminación de la infección.</p>'+
+    '<div class="spread rowactions">'+jump('clorhexidina-lidocaina','Volver al ensayo de la pastilla')+btn('exportChx','Guardar los 15 supuestos','btn light','download')+'</div>'+
+    links(['clorEnsayo','clorRegistro','ft90241'])+'</article>';
+}
+function showChx(){
+  const x=+$('#chxA').value,y=+$('#chxB').value;
+  const {endpoint:e,delta}=chxGrid.cases.find(z=>z.x===x&&z.y===y);
+  const t=Motor.simulate(e).result,r=Motor.simulate(e,{predictive:true}).result;
+  $('#chxEstimate').innerHTML=pairs({...e,time:'Alivio completo a las 2 h · Hipótesis'},'Pastilla')+
+    '<p>Diferencia supuesta de <b>'+sign(delta)+' pp</b>. Intervalo del 95 % del efecto medio de '+span(t.interval,e)+' pp.</p>'+
+    '<p>En '+words(r.runs)+' ensayos virtuales con '+r.size+' adultos por grupo, el intervalo del 95 % va de <b>'+span(r.interval,e)+' pp</b>.</p>';
+}
+
+const salivaData=payload('saliva');
+const salivaChoice={visit:2,cut:50,model:'t',seed:Motor.BASE_SEED};
+function salivaSection(){
+  const c=salivaChoice;
+  const picker=(id,label,options,selected)=>'<label>'+label+'<select id="'+id+'">'+options.map(([v,t])=>opt(v,t,v===selected)).join('')+'</select></label>';
+  return '<article id="antisepticos" class="viewbox story saliva" tabindex="-1">'+
+    '<h2>Antisépticos y ARN en saliva</h2>'+
+    '<p class="opening"><b>Estos datos proceden de adultos hospitalizados por COVID-19 en España.</b> Un descenso de ARN en la saliva no demuestra que haya desaparecido el virus de las amígdalas, que se acorte la enfermedad ni que haya cesado el contagio.</p>'+
+    '<div class="salivaControls">'+
+    picker('salivaCut','Descenso del ARN',[[50,'Al menos un 50 %'],[90,'Al menos un 90 %']],c.cut)+
+    picker('salivaVisit','Medición',[[0,'Primer control'],[1,'Segundo control'],[2,'Último control']],c.visit)+
+    picker('salivaModel','Intervalo simulado',[['t','Efecto medio'],['r','Ensayos virtuales']],c.model)+'</div>'+
+    '<div id="salivaResults" aria-live="polite"></div>'+
+    '<p class="small">El punto muestra la diferencia observada en puntos porcentuales (pp). La línea abarca el 95 % central de los resultados simulados. A la derecha del cero, una proporción mayor alcanzó el descenso en el grupo del enjuague. A la izquierda, en el del agua.</p>'+
+    '<p><b>Los 18 intervalos de referencia para el efecto medio incluyen el cero.</b> Las muestras son pequeñas y los resultados también varían con el agua. No hay una ventaja clara frente al control.</p>'+
+    '<p class="notice">Se estudiaron enjuagues. Estos resultados no se pueden trasladar a las pastillas ni justifican usar preparados cutáneos en la boca. No mezcles antisépticos.</p>'+
+    '<div class="spread rowactions">'+btn('salivaRun','Volver a simular','btn solid','run')+btn('exportSaliva','Guardar 18 cálculos de referencia','textbtn','download')+'</div>'+
+    '<details><summary>Cómo se hizo el recuento y por qué no se indican minutos</summary>'+
+    '<p>Se aleatorizaron 84 personas. El anexo contiene 58 con cuatro mediciones válidas. De ellas se analizaron las 44 de los tres enjuagues seleccionados y el agua. Se dejó fuera el brazo de peróxido de hidrógeno, ajeno a esta selección. Excluir datos incompletos puede sesgar la comparación.</p>'+
+    '<p>Para cada persona se contó si el valor de cada control era como máximo la mitad o la décima parte del inicial. Se usaron las cifras en notación científica de la tabla suplementaria 1 como cantidades, pese a la etiqueta «Log». El cálculo es exploratorio. Se repiten los mismos participantes en los distintos controles y umbrales, con un único grupo de agua. No se suman los resultados.</p>'+
+    '<p>El artículo indica controles a los 30, 60 y 120 minutos y la tabla suplementaria a los 15, 30 y 60. Se conserva solo su orden. En el último control contamos 6 de 9 con povidona y 5 de 11 con cetilpiridinio para un descenso de al menos el 50 %. El texto del artículo señala un 65 % y un 59 %, respectivamente. El panel usa los recuentos del anexo.</p>'+
+    '<p>Se comparan proporciones con el mismo modelo binomial de la tabla principal. Cada punto se simula por separado. La descarga conserva los dos modelos con la semilla inicial. <a href="#metodo">Método y límites</a></p></details>'+
+    links(['saliva','salivaTabla'])+'<p><a href="#comparar/antisepticos">Volver a los antisépticos de la tabla</a></p></article>';
+}
+function showSaliva(){
+  const {visit,cut,model,seed}=salivaChoice;
+  const list=salivaData.estimates.filter(s=>s.cut===cut&&s.visit===visit);
+  const control=list[0].endpoint.b;
+  const position=n=>Math.min(100,Math.max(0,50+n/2));
+  const body=list.map(data=>{
+    const e=data.endpoint;
+    const r=seed===Motor.BASE_SEED?data[model]:Motor.simulate(e,{seed,predictive:model==='r'}).result;
+    const [l,h]=r.interval;
+    return '<tr><th scope="row">'+data.name+'<small>'+e.a.events+' de '+e.a.n+' · '+pct(e.a.events/e.a.n)+'</small></th>'+
+      '<td class="intervalCell"><div class="intervalTrack" aria-hidden="true"><i style="left:'+position(l)+'%;width:'+(position(h)-position(l))+'%"></i><b style="left:'+position(r.observed)+'%"></b></div></td>'+
+      '<td><b>'+sign(r.observed)+' pp</b><small>'+span(r.interval,e)+'</small></td></tr>';
+  }).join('');
+  $('#salivaResults').innerHTML='<p><b>Con agua destilada, '+control.events+' de '+control.n+' personas ('+pct(control.events/control.n)+')</b> alcanzaron el descenso del '+cut+' % o más. Los tres enjuagues se comparan con ese mismo grupo.</p>'+
+    '<table class="salivaTable"><caption class="sr">Descenso de al menos el '+cut+' % respecto al valor inicial. '+list[0].endpoint.time+'. Diferencia frente al agua con intervalo del 95 %.</caption>'+
+    '<thead><tr><th scope="col">Enjuague</th><th scope="col" class="intervalCell"><span class="intervalScale"><span>−100 pp</span><span>0</span><span>+100 pp</span></span></th><th scope="col">Diferencia<small>Intervalo del 95 %</small></th></tr></thead><tbody>'+body+'</tbody></table>'+
+    '<p class="small">'+(model==='r'?'100.000 ensayos virtuales con 100 adultos por grupo':'100.000 simulaciones del efecto medio')+' · Semilla '+seed+'</p>';
+}
+
 function renderInfection(){
   const points=base.find(r=>r.id==='resol').series[0].points;
   $('#infeccion').innerHTML=heading('headingInfection','¿Cuánto tarda en desaparecer?','El alivio puede empezar en minutos. Para acreditar que la infección ha desaparecido hacen falta otras mediciones.','<div class="timeactions">'+btn('toVisits','Simular plazos','btn solid','wave')+btn('sensitivity','Análisis sin antibióticos','btn light')+'</div>')+
@@ -526,10 +647,12 @@ function renderInfection(){
     '<p class="opening"><b>No se puede estimar con estos ensayos.</b> Ninguna opción revisada ha demostrado eliminar antes la causa de las anginas en adultos. Desconocer el efecto no equivale a que sea del 0 %.</p>'+
     '<h3>Si la causa es bacteriana</h3><p>Con estreptococo A o C, 28 de 34 adultos con flurbiprofeno y 5 de 8 con placebo notaron alivio importante en 3 horas. Las medianas de 41 y 52 minutos no mostraron una diferencia concluyente. Recibieron antibióticos al confirmarse el estreptococo. No se midió la eliminación de la bacteria.</p>'+
     '<p><b>Si se confirma faringitis por estreptococo A, se necesita un antibiótico prescrito.</b> Puede aliviarse el dolor antes de que haya pasado el riesgo de complicaciones. No se debe retrasar el tratamiento indicado.</p>'+
-    jump('bac-flu','Ver el subgrupo bacteriano')+links(['cdc','flu','idsa'])+
+    '<p>Con clorhexidina y bencidamina se estudiaron signos clínicos en 147 pacientes con estreptococo A. Ambos grupos recibieron penicilina. Se desconoce qué habría pasado sin ella.</p>'+
+    jump('bac-flu','Ver el subgrupo bacteriano')+links(['cdc','flu','idsa','clorEstrep'])+
     '<h3>Si la causa es vírica</h3><p>Los antibióticos no tratan los virus. Una pastilla de ambroxol estudiada en faringitis sin signos bacterianos no demostró ventaja sobre placebo en 3 horas. En resfriados, varios analgésicos no demostraron acelerar la eliminación del virus. En gripe tampoco se demostró que añadir paracetamol a un antiviral la acelerase. Ninguno de estos ensayos estudió específicamente anginas víricas confirmadas.</p>'+
     '<p>La ficha de la AEMPS describe actividad antiviral del cetilpiridinio en el laboratorio. <b>Se desconoce su relevancia clínica.</b> No permite predecir que se acorte la enfermedad ni que haya dejado de ser contagiosa.</p>'+
-    jump('vir-amb','Ver el ensayo de faringitis')+links(['amb','antiseptic','gra','spe','jef'])+
+    '<p>En la faringitis vírica, un espray de clorhexidina y bencidamina junto con paracetamol redujo el dolor frente a placebo con paracetamol. No midió cuánto tardó en desaparecer el virus. <a href="#infeccion/antisepticos">Examinar los datos de ARN en saliva</a>.</p>'+
+    jump('clorhexidina-bencidamina','Ver los estudios del espray')+links(['clorViral','amb','antiseptic','gra','spe','jef'])+
     '<p class="notice">Sin síntomas víricos claros, la exploración por sí sola puede no distinguir ambas causas. Un profesional puede indicar una prueba de estreptococo. <a href="#seguridad">Cuándo consultar</a></p></article>'+
     '<article class="story"><h2>Resolución clínica a los 4 y 7 días</h2>'+
     '<p>En el ensayo de <b>bencidamina + cetilpiridinio</b> debían coincidir dolor cero, alivio completo y una puntuación de signos faríngeos de 0 o 1 sobre 10.</p>'+
@@ -538,6 +661,7 @@ function renderInfection(){
     '<p>Quienes ya cumplían el criterio a los 4 días se contaron como resueltos a los 7 sin una nueva exploración. El ensayo no confirma una recuperación sostenida. Se permitió paracetamol de rescate y se excluyeron los antibióticos al inicio, sin verificar su ausencia durante todo el seguimiento.</p>'+
     '<p class="notice">Los días de control del ensayo no indican cuánto esperar. Con esta presentación, consulta si aparece fiebre, hay síntomas nuevos o no mejoras en 3 días.</p>'+
     jump('resol','Simular la diferencia en resolución')+links(['euro','boh','krka','proto','antiseptic'])+rescueControls()+'</article></div>'+
+    chxScenarios()+salivaSection()+
     '<article id="visitas" class="visits viewbox story" tabindex="-1"></article>'+
     '<article class="speed viewbox story"><h2>Primer alivio, alivio importante y dolor cero</h2><p>El reloj, la definición y los participantes cambian entre estudios. Cada cifra solo puede interpretarse con su propia comparación.</p>'+
     '<dl class="milestones">'+
@@ -554,7 +678,7 @@ function renderInfection(){
     '<p><b>Qué se puede acotar.</b> Entre 15 y 21 de 155 con la pastilla, frente a entre 0 y 3 de 155 con placebo, registraron la respuesta sin uso registrado de antibacterianos sistémicos. La diferencia compatible con esos recuentos va de <b>+7,7 a +13,5 puntos porcentuales</b>. Son límites aritméticos, no un intervalo de confianza.</p>'+
     '<p>Se mantiene el total de personas asignadas a cada grupo. Una respuesta no registrada no se cuenta como éxito. El análisis no permite saber qué habría ocurrido si nadie hubiese tomado antibióticos, si el dolor volvió o si se eliminó el microorganismo. No se debe evitar un antibiótico indicado.</p>'+
     '<div class="spread rowactions">'+jump('amccero','Ver visitas del ensayo')+btn('exportCross','Guardar 28 escenarios','btn light','download')+'</div>'+links(['th','amc','adenda'])+'</article>';
-  renderMatrix();renderVisits();
+  renderMatrix();renderVisits();showChx();showSaliva();
   $('#rescue').addEventListener('toggle',()=>{if($('#rescue')?.open)updateRescue();});
 }
 function renderMatrix(){
@@ -591,8 +715,8 @@ function renderSafety(){
     '<p>Consulta pronto si te cuesta beber, tienes fiebre alta, las defensas bajas o síntomas que persisten o empeoran. Respeta los plazos del prospecto aunque en un ensayo se hiciera una revisión más tarde.</p>'+links(['osa','nhs','tons','urg'])+'</div></div>'+
     '<div class="clinical viewbox"><article class="story"><h2>Qué puede aliviar el dolor</h2><p>Para el dolor o la fiebre, las guías contemplan paracetamol o, si es adecuado para la persona, ibuprofeno. Beber líquidos ayuda a evitar la deshidratación. Las pastillas medicinales pueden reducir algo el dolor.</p><p>Si se confirma una faringitis por estreptococo A, se necesita tratamiento antibiótico prescrito. El alivio no garantiza que la infección se haya resuelto.</p>'+links(['sacyl','nice','cdc'])+'</article>'+
     '<article class="story"><h2>Qué combinaciones evitar</h2><p><b>No mezcles ibuprofeno, flurbiprofeno, naproxeno o ácido acetilsalicílico para el dolor.</b> Son antiinflamatorios no esteroideos (AINE), incluso cuando el flurbiprofeno se usa en pastilla para chupar o en espray.</p>'+
-    '<p>Evita duplicar paracetamol con antigripales o combinaciones fijas. No añadas un segundo antiséptico de garganta sin consultar. Si ya tienes un tratamiento prescrito, no lo suspendas por cuenta propia.</p></article></div>'+
-    '<section class="viewbox story store"><h2>Medicamentos sin receta en España</h2><p>Seleccionamos '+drugs.length+' medicamentos que figuraban como comercializados y sin receta en CIMA. Cada código nacional (CN) identifica un envase. El nombre y la concentración sirven para localizar el prospecto. No son una pauta de tratamiento.</p>'+
+    '<p>Revisa los antigripales y las combinaciones fijas por si ya llevan paracetamol. Evita mezclar antisépticos o duplicar anestésicos locales. Si ya tienes un tratamiento prescrito, no lo suspendas por cuenta propia.</p></article></div>'+
+    '<section class="viewbox story store"><h2>Medicamentos sin receta en España</h2><p>Seleccionamos '+drugs.length+' medicamentos que figuraban como comercializados y sin receta en CIMA. Cada código nacional (CN) identifica un envase. El enjuague de povidona iodada se incluye para delimitar su uso bucal y no está indicado para tratar una amigdalitis. El nombre y la concentración sirven para localizar el prospecto. No son una pauta de tratamiento.</p>'+
     '<table class="meds"><thead><tr><th scope="col">Principio activo</th><th scope="col">Prospecto y registro</th><th scope="col">Precauciones destacadas</th></tr></thead><tbody>'+productRows+'</tbody></table>'+
     '<p class="small">Comprobación de CIMA de la Agencia Española de Medicamentos y Productos Sanitarios el 24 de diciembre de 2026. La disponibilidad puede cambiar. Un mismo principio activo puede tener presentaciones con receta o condiciones distintas. Las advertencias son una selección, consulta el prospecto completo.</p>'+
     '<p class="notice">Antes de elegir, consulta con un profesional si estás embarazada, das el pecho, tienes alergias, asma, úlcera o enfermedad renal, hepática o cardíaca, o tomas otros medicamentos, en particular anticoagulantes.</p></section>';
@@ -603,6 +727,8 @@ function renderMethod(){
     ['Alivio de síntomas y combinaciones',['bou','bouText','sch','lala','voel','flu','she','rad','juan','juanf','lozenge','thai','little']],
     ['Causa vírica y eliminación del microorganismo',['amb','ambreg','ambmeta','ambft','antiseptic','cold','win','spe','bach','gra','jef','idsa']],
     ['Guías y precauciones',['sacyl','pran','cdc','nice','osa','nhs','tons','urg']],
+    ['Antisépticos y combinaciones',['clorEnsayo','clorRegistro','angal','angalPro','angalS','angalSPro','tripleUK','clorViral','clorEstrep','saliva','salivaTabla']],
+    ['Fichas técnicas de los antisépticos',Object.keys(sources).filter(k=>k.startsWith('ft'))],
     ['Estructuras moleculares',['pc','rd']]
   ];
   const bib=list.map(([title,keys])=>'<details class="biblio"><summary>'+title+' <span>('+keys.length+')</span></summary>'+keys.map(k=>'<div class="citation">'+src(k)+'<p>'+E(sources[k][1])+'</p></div>').join('')+'</details>').join('');
@@ -610,7 +736,8 @@ function renderMethod(){
   $('#metodo').innerHTML=heading('headingHow','Método y fuentes','Análisis exploratorio con estadísticas de grupos. Los cálculos y las estructuras 3D están incluidos en el archivo. Solo los enlaces externos necesitan internet.')+
     '<div class="methods"><article class="story viewbox"><h2>Qué se comparó</h2>'+
     '<p>Seleccionamos ensayos clínicos en adultos con dolor de garganta, registros de resultados y revisiones que aportaban datos por grupo. Contrastamos las presentaciones españolas con CIMA. Los participantes procedían de varios países. No es una revisión sistemática ni representa exclusivamente a la población española.</p>'+
-    '<p>Hay <b>'+base.length+' comparaciones</b> y <b>'+n+' mediciones que se pueden simular</b>. Los ensayos incluyen faringoamigdalitis y cuadros de dolor de garganta más amplios. Las filas de resfriado son evidencia indirecta. Los subgrupos bacterianos mezclan estreptococos A y C. No clasificamos como vírico un caso solo porque no se confirmase una bacteria.</p>'+
+    '<p>La tabla reúne <b>'+base.length+' filas</b>, con <b>'+n+' mediciones simulables</b> y fichas de productos sin estimación. Los <a href="#infeccion/antisepticos">'+salivaData.estimates.length+' contrastes de ARN salival</a> se analizan aparte. Los ensayos incluyen faringoamigdalitis y cuadros de dolor de garganta más amplios. Las filas de resfriado son evidencia indirecta. Los subgrupos bacterianos mezclan estreptococos A y C. No clasificamos como vírico un caso solo porque no se confirmase una bacteria.</p>'+
+    '<p>Para los <a href="#comparar/antisepticos">antisépticos</a> se revisaron las fórmulas, los envases y las indicaciones españolas por separado. Los estudios de otras presentaciones o de comparadores extranjeros están identificados. La actividad antiséptica no permite calcular la curación de las anginas.</p>'+
     '<h3>Cómo se eligió la primera fila</h3><p>Se priorizó la pregunta sobre desaparición completa. El primer ensayo incluyó exploración y dolor cero. Ningún estudio comparó todas las opciones con el mismo criterio de curación. El orden no indica eficacia relativa ni seguridad.</p>'+
     '<p>Se evitó sumar visitas de las mismas personas. Los resultados de Lala se dejaron fuera por coincidir con los de Boureau. No simulamos la combinación fija de ibuprofeno y paracetamol sin un contraste adecuado. El ensayo que añadió otra pastilla al ibuprofeno se muestra solo como observación, por dudas sobre la dispersión publicada.</p>'+
     '<h2>Cómo se simularon los ensayos</h2>'+
@@ -622,7 +749,7 @@ function renderMethod(){
     '<h3>Medias y desviaciones estándar</h3><p>Se supone una distribución normal por grupo con media y varianza desconocidas y una densidad inicial proporcional al inverso de la varianza. Para la media se usa una t de Student con n − 1 grados de libertad centrada en la media publicada. Su escala es s/√n. Para una media futura se usa s × √(1/n + 1/m). Se simulan ambos grupos de forma independiente.</p>'+
     '<h3>Contrastes ajustados</h3><p>Se usa una normal centrada en el contraste con el error estándar publicado o estimado como anchura del intervalo de confianza del 95 % dividida por 3,92. Para la réplica se mantiene el diseño original y se multiplica el error estándar por √2. Es una aproximación y puede no reproducir exactamente el intervalo del artículo.</p>'+
     '<h3>Incertidumbre y límites</h3><p>Se calculan los percentiles 2,5 y 97,5 con interpolación lineal. La proporción que supera un umbral excluye los empates. El umbral es ilustrativo, sin valor clínico universal. La semilla inicial es '+Motor.BASE_SEED+', combinada con el identificador de cada medición y modelo. Volver a simular cambia la semilla. Los controles del tiempo no generan observaciones intermedias.</p>'+
-    '<p>Se contrastaron medias y varianzas con sus valores teóricos. Se comprobaron también 14 intervalos de referencia por integración, convolución o fórmula analítica, y los dos escenarios extremos del análisis sin antibióticos. Las simulaciones no corrigen sesgos de publicación, patrocinio, abandonos, uso de rescate, heterogeneidad entre centros ni comparaciones múltiples. No se estimó un balance individual de eficacia y riesgo.</p></details>'+
+    '<p>Se contrastaron medias y varianzas con sus valores teóricos. Se comprobaron también 25 intervalos de referencia por integración, convolución o fórmula analítica, y los dos escenarios extremos del análisis sin antibióticos. Las simulaciones no corrigen sesgos de publicación, patrocinio, abandonos, uso de rescate, heterogeneidad entre centros ni comparaciones múltiples. No se estimó un balance individual de eficacia y riesgo.</p></details>'+
     '<details><summary>Qué significa «sin antibiótico registrado»</summary><p>El ensayo TH0705 informó de 21 y 3 respuestas estrictas al menos una vez, y de 6 y 8 personas con antibacteriano sistémico registrado, sobre 155 por grupo. Para dos conjuntos de tamaños a y b, el solapamiento puede variar entre el máximo de 0 y a + b − n, y el mínimo de a y b. Se resta el solapamiento del número de respuestas de cada grupo y se mantiene el denominador de 155.</p>'+
     '<p>Se evaluaron las 7 × 4 combinaciones enteras posibles sin dar más peso a ninguna. Se aplicó a cada recuento hipotético el mismo modelo binario. Los intervalos son condicionales a cada supuesto. La tabla no estima un efecto causal entre quienes nunca usaron antibióticos.</p>'+btn('sensitivity','Ver los 28 escenarios','textbtn','wave')+
     '<h3>Análisis separado del paracetamol de rescate</h3><p>En el ensayo de bencidamina y cetilpiridinio se usó la misma regla con un desenlace diferente. Se resta del total de resoluciones a los 4 días el número hipotético que también usó paracetamol de rescate durante su seguimiento de 4 o 7 días. Hay 18 × 13 cruces posibles. Esta definición conserva 118 y 57 personas por grupo. No se conoce la secuencia individual de la medicación y la mejoría.</p></details>'+
@@ -630,7 +757,7 @@ function renderMethod(){
     '<p>Se muestran hasta cuatro formas separadas por al menos 0,05 kcal/mol en energía. No son una distribución en el organismo ni una búsqueda exhaustiva. Las geometrías aisladas no predicen la eficacia en personas, las interacciones entre fármacos ni la eliminación de virus o bacterias.</p><a href="#moleculas">Explorar las moléculas</a></details>'+
     '</article><aside class="minw"><section class="story viewbox resources"><h2>Datos para reproducir el análisis</h2><p>Los CSV conservan las simulaciones de referencia. Para guardar una simulación modificada, usa «Guardar cálculo» en la comparación.</p>'+
     '<div class="downloads">'+btn('download','Resultados de los ensayos · CSV','textbtn','download')+btn('exportCross','Escenarios sin antibióticos · CSV','textbtn','download')+btn('rescueCSV','Escenarios de rescate · CSV','textbtn','download')+
-    btn('raw','Entradas, método y fuentes · JSON','textbtn','download')+btn('energies','Energías de las moléculas · CSV','textbtn','download')+btn('coords','Geometrías 3D · JSON','textbtn','download')+'</div></section>'+
+    btn('exportChx','Clorhexidina y lidocaína · Hipótesis CSV','textbtn','download')+btn('exportSaliva','ARN en saliva · CSV','textbtn','download')+btn('raw','Entradas, método y fuentes · JSON','textbtn','download')+btn('energies','Energías de las moléculas · CSV','textbtn','download')+btn('coords','Geometrías 3D · JSON','textbtn','download')+'</div></section>'+
     '<section class="story viewbox resources"><h2>Bibliografía</h2><p>Las referencias de cada comparación también figuran en «Datos del estudio». Las fichas y prospectos de los medicamentos están en <a href="#seguridad">Seguridad</a>.</p>'+bib+
     '<details class="biblio"><summary>Tipografía y licencia</summary><pre>'+E($('#font-license').textContent)+'</pre></details></section></aside></div>';
 }
@@ -660,7 +787,7 @@ function renderMolecules(){
     '<p class="small">Búsqueda en dos tandas de 64 puntos de partida. Los mínimos de las dos tandas '+(m.gap<.0005?'coinciden con una precisión de 0,001':'difieren en '+num(m.gap,3))+' kcal/mol. No se garantiza el mínimo global.</p>'+
     '<p class="dataref">'+ext('https://pubchem.ncbi.nlm.nih.gov/compound/'+m.cid,'PubChem · CID '+m.cid)+'</p>'+
     (others.length?'<h3>En esta comparación</h3><div class="related">'+others.map(k=>'<button class="textbtn" data-molecule="'+k+'">'+ic('cube',16)+molecules[k].name+'</button>').join('')+'</div>':'')+
-    (related?jump(related.id,'Ver la comparación clínica'):'')+
+    (related?jump(related.id,related.catalog?'Ver la ficha en la tabla':'Ver la comparación clínica'):'')+
     '</div></div><div class="molfine"><p>Las energías se refieren a esta geometría, carga y configuración. No se deben comparar entre sustancias. <a href="#metodo">Método de cálculo</a></p><div>'+btn('coords','Geometrías 3D','textbtn','download')+btn('energies','Energías CSV','textbtn','download')+'</div></div>';
   wireDrag();drawFrame();updateSpin();
 }
@@ -668,7 +795,7 @@ function resetAngles(){
   Object.assign(pose,{yaw:.22,tilt:.3,roll:-.14});
 }
 function pickMol(id){
-  if(!molecules[id])return;
+  if(!Object.hasOwn(molecules,id))return;
   state.molid=id;pose.frame=0;resetAngles();
 }
 function drawFrame(){
@@ -718,6 +845,7 @@ function wireDrag(){
 
 let resizeTimer,previousVisit='',runTimer=null;
 function resetFilter(filter='all'){
+  if(filter==='antiseptic'&&state.filter!==filter){state.id='';panel.innerHTML='';}
   state.filter=filter;state.search='';$('#search').value='';renderTable();
 }
 function navigate(name){
@@ -742,7 +870,10 @@ function applyRoute(){
   if(name==='comparar'){
     $('#listpane').hidden=false;
     $('#comparar').classList.remove('reading');
-    if(activated){
+    if(id==='antisepticos'){
+      resetFilter('antiseptic');window.scrollTo(0,0);
+      if(previousVisit)$('[data-filter=antiseptic]').focus({preventScroll:true});
+    } else if(activated){
       if(!visibleRows().includes(activated))resetFilter();
       togglePick(id);
       if(!phone.matches){
@@ -756,12 +887,15 @@ function applyRoute(){
       window.scrollTo(0,0);drawThumbs();renderPanel();
     }
   } else {
-    if(name==='moleculas')renderMolecules();
+    if(name==='moleculas'){
+      if(id)pickMol(id);
+      renderMolecules();
+    }
     if(name==='infeccion')renderInfection();
     if(name==='seguridad'&&!$('#headingSafe'))renderSafety();
     if(name==='metodo'&&!$('#headingHow'))renderMethod();
-    if(name==='infeccion'&&['sin-antibioticos','plazos'].includes(id)){
-      const box=id==='plazos'?$('#visitas'):$('#sinAntibioticos');
+    if(name==='infeccion'&&['sin-antibioticos','plazos','antisepticos','clorhexidina'].includes(id)){
+      const box=id==='clorhexidina'?$('#alivioClor'):id==='antisepticos'?$('#antisepticos'):id==='plazos'?$('#visitas'):$('#sinAntibioticos');
       box.focus({preventScroll:true});
       box.scrollIntoView({block:'start',behavior:'instant'});
     } else {
@@ -794,6 +928,16 @@ function operate(action,el){
   if(action==='clear'){resetFilter();$('#search').focus();return;}
   if(action==='sensitivity'){navigate('infeccion/sin-antibioticos');return;}
   if(action==='toVisits'){navigate('infeccion/plazos');return;}
+  if(action==='exportChx'){exportCSV('chxcsv','anginas-clorhexidina-supuestos.csv');return;}
+  if(action==='chxLow'||action==='chxHigh'){
+    const z=action==='chxLow'?chxGrid.low:chxGrid.high;
+    $('#chxA').value=z.x;$('#chxB').value=z.y;showChx();return;
+  }
+  if(action==='exportSaliva'){exportCSV('salivacsv','anginas-arn-saliva.csv');return;}
+  if(action==='salivaRun'){
+    salivaChoice.seed=(salivaChoice.seed+1)>>>0;showSaliva();
+    report('Se han simulado de nuevo los tres contrastes de ARN en saliva. Semilla '+salivaChoice.seed);return;
+  }
   if(action==='runVisits'){
     clockConfig.seed=(clockConfig.seed+1)>>>0;updateVisits();report('Se volvieron a simular las visitas. Semilla '+clockConfig.seed);return;
   }
@@ -813,7 +957,7 @@ function operate(action,el){
     const z=action==='rescueLow'?rescueGrid.low:rescueGrid.high;
     $('#rescueA').value=z.x;$('#rescueB').value=z.y;updateRescue();return;
   }
-  if(action==='raw'){downloadJson({...Estudios,cima:drugs,escenarios:Cruces.enumerate(base),modelos:{semilla:Motor.BASE_SEED,repeticiones:Motor.RUNS,grupoVirtual:Motor.ARM_SIZE}},
+  if(action==='raw'){downloadJson({...Estudios,cima:drugs,saliva:salivaData,hipotesisClorhexidina:chxGrid,escenarios:Cruces.enumerate(base),modelos:{semilla:Motor.BASE_SEED,repeticiones:Motor.RUNS,grupoVirtual:Motor.ARM_SIZE}},
       'anginas-entradas.json');return;}
   if(action==='energies'){exportCSV('energy','anginas-energias.csv');return;}
   if(action==='coords'){downloadJson(molecular,'anginas-geometrias.json');return;}
@@ -828,7 +972,7 @@ function operate(action,el){
   if(action==='reset'){state.seed=Motor.BASE_SEED;state.size=Motor.ARM_SIZE;state.type='rep';state.threshold=point().ref;renderFromControl('[data-act=reset]');return;}
   if(action==='exportRun'){exportRun();return;}
   if(action==='play'){togglePlay();return;}
-  if(action==='mol'){pickMol(selected().mols[0]);navigate('moleculas');return;}
+  if(action==='mol'){if(selected()?.mols.length)navigate('moleculas/'+selected().mols[0]);return;}
   if(action==='spin'){pose.spin=!pose.spin;updateSpin();return;}
   if(action==='orient'){resetAngles();pose.spin=false;updateSpin();drawFrame();return;}
 }
@@ -854,7 +998,11 @@ document.addEventListener('click',ev=>{
   if(!b)return;
   const d=b.dataset;
   if(d.act){operate(d.act,b);return;}
-  if(d.filter){resetFilter(d.filter);report($('#rowcount').textContent);return;}
+  if(d.filter){
+    resetFilter(d.filter);
+    history.replaceState(null,'',d.filter==='antiseptic'?'#comparar/antisepticos':'#comparar');
+    report($('#rowcount').textContent);return;
+  }
   if(d.tab){
     state.tab=d.tab;
     if(d.tab==='evolution'&&!selected().measured)chooseTime(state.p);
@@ -864,10 +1012,17 @@ document.addEventListener('click',ev=>{
   if(d.jump){navigate('comparar/'+d.jump);return;}
   if(d.x!=null){state.x=+d.x;state.y=+d.y;renderChoice();return;}
   if(d.frame!=null){pose.frame=+d.frame;drawFrame();return;}
-  if(d.molecule){pickMol(d.molecule);renderMolecules();$('#molecule').focus({preventScroll:true});window.scrollTo(0,0);}
+  if(d.molecule){pickMol(d.molecule);history.replaceState(null,'','#moleculas/'+state.molid);renderMolecules();$('#molecule').focus({preventScroll:true});window.scrollTo(0,0);}
 });
 document.addEventListener('change',ev=>{
   const {id,value,checked}=ev.target;
+  if(id==='chxA'||id==='chxB'){showChx();return;}
+  if(id==='salivaVisit'||id==='salivaCut'||id==='salivaModel'){
+    if(id==='salivaVisit')salivaChoice.visit=+value;
+    if(id==='salivaCut')salivaChoice.cut=+value;
+    if(id==='salivaModel')salivaChoice.model=value;
+    showSaliva();return;
+  }
   if(id==='rescueA'||id==='rescueB'){updateRescue();return;}
   if(['visitStudy','visitTarget','visitPrior'].includes(id)){
     const key={visitStudy:'row',visitPrior:'prior',visitTarget:'target'}[id];
@@ -881,7 +1036,7 @@ document.addEventListener('change',ev=>{
   if(id==='time'){chooseTime(+value);renderFromControl('#time');return;}
   if(id==='model'){state.type=value;renderFromControl('#model');return;}
   if(id==='arm'){state.size=+value;runSimulation();return;}
-  if(id==='molecule'){pickMol(value);renderMolecules();$('#molecule').focus({preventScroll:true});return;}
+  if(id==='molecule'){pickMol(value);history.replaceState(null,'','#moleculas/'+state.molid);renderMolecules();$('#molecule').focus({preventScroll:true});return;}
   if(id==='hydrogen'){pose.displayH=checked;drawFrame();}
 });
 document.addEventListener('input',ev=>{

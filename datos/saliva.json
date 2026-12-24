@@ -1,0 +1,1031 @@
+{
+  "scope": "Estudio de enjuagues en adultos hospitalizados por COVID-19. Descenso del ARN en saliva desde el inicio. No equivale a eliminar el virus, evitar contagios o curar anginas. Los grupos comparten el mismo control. Los plazos del artículo y el anexo discrepan.",
+  "estimates": [
+    {
+      "arm": "D",
+      "name": "Clorhexidina",
+      "cut": 50,
+      "visit": 0,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-D-50-1",
+        "time": "Primer control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 12,
+          "events": 4
+        },
+        "b": {
+          "n": 12,
+          "events": 4
+        }
+      },
+      "t": {
+        "id": "saliva-D-50-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 0,
+        "mean": 0.05697561313495092,
+        "median": 0.0675909888006504,
+        "interval": [
+          -34.94021863195059,
+          35.13428443096598
+        ],
+        "sd": 17.977704250977663,
+        "over0": 0.50159,
+        "overRef": 0.50159,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-D-50-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 0,
+        "mean": 0.03337,
+        "median": 0,
+        "interval": [
+          -37,
+          38
+        ],
+        "sd": 19.11732489560743,
+        "over0": 0.48802,
+        "overRef": 0.48802,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "D",
+      "name": "Clorhexidina",
+      "cut": 50,
+      "visit": 1,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-D-50-2",
+        "time": "Segundo control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 12,
+          "events": 4
+        },
+        "b": {
+          "n": 12,
+          "events": 5
+        }
+      },
+      "t": {
+        "id": "saliva-D-50-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": -8.333333333333337,
+        "mean": -7.74201975148098,
+        "median": -7.909839849413402,
+        "interval": [
+          -42.97517635392087,
+          28.36930970692399
+        ],
+        "sd": 18.27994206757994,
+        "over0": 0.33758,
+        "overRef": 0.33758,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-D-50-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": -8.333333333333337,
+        "mean": -7.70931,
+        "median": -8,
+        "interval": [
+          -45,
+          31
+        ],
+        "sd": 19.443230434163894,
+        "over0": 0.33643,
+        "overRef": 0.33643,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "D",
+      "name": "Clorhexidina",
+      "cut": 50,
+      "visit": 2,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-D-50-3",
+        "time": "Último control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 12,
+          "events": 7
+        },
+        "b": {
+          "n": 12,
+          "events": 6
+        }
+      },
+      "t": {
+        "id": "saliva-D-50-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 8.333333333333337,
+        "mean": 7.669953873738657,
+        "median": 7.856052953447201,
+        "interval": [
+          -29.530005683053407,
+          43.595338095969225
+        ],
+        "sd": 18.839395136411564,
+        "over0": 0.65732,
+        "overRef": 0.65732,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-D-50-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 8.333333333333337,
+        "mean": 7.57827,
+        "median": 8,
+        "interval": [
+          -32,
+          46
+        ],
+        "sd": 20.023109724923614,
+        "over0": 0.63785,
+        "overRef": 0.63785,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "D",
+      "name": "Clorhexidina",
+      "cut": 90,
+      "visit": 0,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-D-90-1",
+        "time": "Primer control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 12,
+          "events": 1
+        },
+        "b": {
+          "n": 12,
+          "events": 2
+        }
+      },
+      "t": {
+        "id": "saliva-D-90-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": -8.333333333333332,
+        "mean": -7.7617389585886105,
+        "median": -7.380892883427945,
+        "interval": [
+          -35.546540310332546,
+          19.178881359364947
+        ],
+        "sd": 13.565634291945319,
+        "over0": 0.27227,
+        "overRef": 0.27227,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-D-90-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": -8.333333333333332,
+        "mean": -7.7467,
+        "median": -7,
+        "interval": [
+          -37,
+          21
+        ],
+        "sd": 14.40401172817971,
+        "over0": 0.27127,
+        "overRef": 0.27127,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "D",
+      "name": "Clorhexidina",
+      "cut": 90,
+      "visit": 1,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-D-90-2",
+        "time": "Segundo control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 12,
+          "events": 3
+        },
+        "b": {
+          "n": 12,
+          "events": 4
+        }
+      },
+      "t": {
+        "id": "saliva-D-90-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": -8.333333333333332,
+        "mean": -7.6268347941048,
+        "median": -7.760227342028365,
+        "interval": [
+          -41.42059356733578,
+          26.7450015536697
+        ],
+        "sd": 17.39322183804358,
+        "over0": 0.33122,
+        "overRef": 0.33122,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-D-90-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": -8.333333333333332,
+        "mean": -7.86568,
+        "median": -8,
+        "interval": [
+          -44,
+          29
+        ],
+        "sd": 18.487379369979934,
+        "over0": 0.32502,
+        "overRef": 0.32502,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "D",
+      "name": "Clorhexidina",
+      "cut": 90,
+      "visit": 2,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-D-90-3",
+        "time": "Último control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 12,
+          "events": 5
+        },
+        "b": {
+          "n": 12,
+          "events": 4
+        }
+      },
+      "t": {
+        "id": "saliva-D-90-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 8.333333333333337,
+        "mean": 7.582841570821515,
+        "median": 7.696242852377949,
+        "interval": [
+          -28.386337474993855,
+          43.09200162232748
+        ],
+        "sd": 18.3478597765329,
+        "over0": 0.65902,
+        "overRef": 0.65902,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-D-90-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 8.333333333333337,
+        "mean": 7.67216,
+        "median": 8,
+        "interval": [
+          -31,
+          45
+        ],
+        "sd": 19.50507742652805,
+        "over0": 0.64367,
+        "overRef": 0.64367,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "C",
+      "name": "Cetilpiridinio",
+      "cut": 50,
+      "visit": 0,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-C-50-1",
+        "time": "Primer control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 11,
+          "events": 5
+        },
+        "b": {
+          "n": 12,
+          "events": 4
+        }
+      },
+      "t": {
+        "id": "saliva-C-50-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 12.121212121212121,
+        "mean": 11.297551546064692,
+        "median": 11.485262532683851,
+        "interval": [
+          -25.80390567609124,
+          47.28167403031574
+        ],
+        "sd": 18.786105368949165,
+        "over0": 0.72473,
+        "overRef": 0.72473,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-C-50-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 12.121212121212121,
+        "mean": 11.14496,
+        "median": 11,
+        "interval": [
+          -28,
+          49
+        ],
+        "sd": 19.868232283344703,
+        "over0": 0.70263,
+        "overRef": 0.70263,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "C",
+      "name": "Cetilpiridinio",
+      "cut": 50,
+      "visit": 1,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-C-50-2",
+        "time": "Segundo control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 11,
+          "events": 4
+        },
+        "b": {
+          "n": 12,
+          "events": 5
+        }
+      },
+      "t": {
+        "id": "saliva-C-50-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": -5.303030303030304,
+        "mean": -4.888322073849064,
+        "median": -5.020250353280018,
+        "interval": [
+          -41.109488840978486,
+          31.9778044525095
+        ],
+        "sd": 18.77299464506015,
+        "over0": 0.39689,
+        "overRef": 0.39689,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-C-50-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": -5.303030303030304,
+        "mean": -4.79899,
+        "median": -5,
+        "interval": [
+          -43,
+          35
+        ],
+        "sd": 19.99595467493197,
+        "over0": 0.39329,
+        "overRef": 0.39329,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "C",
+      "name": "Cetilpiridinio",
+      "cut": 50,
+      "visit": 2,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-C-50-3",
+        "time": "Último control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 11,
+          "events": 5
+        },
+        "b": {
+          "n": 12,
+          "events": 6
+        }
+      },
+      "t": {
+        "id": "saliva-C-50-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": -4.545454545454547,
+        "mean": -4.20244756479257,
+        "median": -4.354107648623229,
+        "interval": [
+          -41.30446177851585,
+          33.593538679222696
+        ],
+        "sd": 19.230944084130645,
+        "over0": 0.41333,
+        "overRef": 0.41333,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-C-50-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": -4.545454545454547,
+        "mean": -4.10085,
+        "median": -4,
+        "interval": [
+          -43,
+          36
+        ],
+        "sd": 20.374409695576567,
+        "over0": 0.41148,
+        "overRef": 0.41148,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "C",
+      "name": "Cetilpiridinio",
+      "cut": 90,
+      "visit": 0,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-C-90-1",
+        "time": "Primer control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 11,
+          "events": 4
+        },
+        "b": {
+          "n": 12,
+          "events": 2
+        }
+      },
+      "t": {
+        "id": "saliva-C-90-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 19.6969696969697,
+        "mean": 18.22909744920375,
+        "median": 18.252712496349393,
+        "interval": [
+          -15.802755911089161,
+          51.52746915291724
+        ],
+        "sd": 17.16152784216424,
+        "over0": 0.85733,
+        "overRef": 0.85733,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-C-90-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 19.6969696969697,
+        "mean": 18.28761,
+        "median": 18,
+        "interval": [
+          -18,
+          53
+        ],
+        "sd": 18.096192561137055,
+        "over0": 0.8388,
+        "overRef": 0.8388,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "C",
+      "name": "Cetilpiridinio",
+      "cut": 90,
+      "visit": 1,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-C-90-2",
+        "time": "Segundo control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 11,
+          "events": 4
+        },
+        "b": {
+          "n": 12,
+          "events": 4
+        }
+      },
+      "t": {
+        "id": "saliva-C-90-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 3.030303030303033,
+        "mean": 2.969253196699948,
+        "median": 2.941934725205347,
+        "interval": [
+          -33.05646977707283,
+          39.121526342778154
+        ],
+        "sd": 18.502629750040153,
+        "over0": 0.56251,
+        "overRef": 0.56251,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-C-90-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 3.030303030303033,
+        "mean": 2.77834,
+        "median": 3,
+        "interval": [
+          -36,
+          41
+        ],
+        "sd": 19.69649121955643,
+        "over0": 0.54564,
+        "overRef": 0.54564,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "C",
+      "name": "Cetilpiridinio",
+      "cut": 90,
+      "visit": 2,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-C-90-3",
+        "time": "Último control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 11,
+          "events": 4
+        },
+        "b": {
+          "n": 12,
+          "events": 4
+        }
+      },
+      "t": {
+        "id": "saliva-C-90-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 3.030303030303033,
+        "mean": 2.8635254925422444,
+        "median": 2.821929325501149,
+        "interval": [
+          -33.114014596054375,
+          38.75362138807666
+        ],
+        "sd": 18.41052158008794,
+        "over0": 0.5588,
+        "overRef": 0.5588,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-C-90-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 3.030303030303033,
+        "mean": 2.77959,
+        "median": 3,
+        "interval": [
+          -36,
+          41
+        ],
+        "sd": 19.612791643411207,
+        "over0": 0.54528,
+        "overRef": 0.54528,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "A",
+      "name": "Povidona iodada",
+      "cut": 50,
+      "visit": 0,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-A-50-1",
+        "time": "Primer control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 9,
+          "events": 2
+        },
+        "b": {
+          "n": 12,
+          "events": 4
+        }
+      },
+      "t": {
+        "id": "saliva-A-50-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": -11.11111111111111,
+        "mean": -9.548746090683812,
+        "median": -9.94254837718857,
+        "interval": [
+          -44.16603090531069,
+          27.45162661276854
+        ],
+        "sd": 18.23819095849294,
+        "over0": 0.29433,
+        "overRef": 0.29433,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-A-50-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": -11.11111111111111,
+        "mean": -9.67907,
+        "median": -10,
+        "interval": [
+          -46,
+          29
+        ],
+        "sd": 19.260125219201836,
+        "over0": 0.29315,
+        "overRef": 0.29315,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "A",
+      "name": "Povidona iodada",
+      "cut": 50,
+      "visit": 1,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-A-50-2",
+        "time": "Segundo control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 9,
+          "events": 5
+        },
+        "b": {
+          "n": 12,
+          "events": 5
+        }
+      },
+      "t": {
+        "id": "saliva-A-50-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 13.88888888888889,
+        "mean": 12.725701915347504,
+        "median": 12.998592665641223,
+        "interval": [
+          -27.192702029798713,
+          50.79729898369441
+        ],
+        "sd": 19.9743537310285,
+        "over0": 0.73825,
+        "overRef": 0.73825,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-A-50-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 13.88888888888889,
+        "mean": 12.66212,
+        "median": 13,
+        "interval": [
+          -29,
+          53
+        ],
+        "sd": 21.16104049903856,
+        "over0": 0.71541,
+        "overRef": 0.71541,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "A",
+      "name": "Povidona iodada",
+      "cut": 50,
+      "visit": 2,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-A-50-3",
+        "time": "Último control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 9,
+          "events": 6
+        },
+        "b": {
+          "n": 12,
+          "events": 6
+        }
+      },
+      "t": {
+        "id": "saliva-A-50-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 16.666666666666664,
+        "mean": 14.926858564432145,
+        "median": 15.396359966243793,
+        "interval": [
+          -24.461276254060774,
+          51.7321445338175
+        ],
+        "sd": 19.591736329769656,
+        "over0": 0.77817,
+        "overRef": 0.77817,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-A-50-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 16.666666666666664,
+        "mean": 14.88673,
+        "median": 15,
+        "interval": [
+          -27,
+          54
+        ],
+        "sd": 20.687587574917885,
+        "over0": 0.75541,
+        "overRef": 0.75541,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "A",
+      "name": "Povidona iodada",
+      "cut": 90,
+      "visit": 0,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-A-90-1",
+        "time": "Primer control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 9,
+          "events": 2
+        },
+        "b": {
+          "n": 12,
+          "events": 2
+        }
+      },
+      "t": {
+        "id": "saliva-A-90-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 5.555555555555555,
+        "mean": 5.818428979503444,
+        "median": 5.355305584032901,
+        "interval": [
+          -26.609675241298714,
+          40.27657307940947
+        ],
+        "sd": 16.859852070067003,
+        "over0": 0.63043,
+        "overRef": 0.63043,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-A-90-1",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 5.555555555555555,
+        "mean": 5.73669,
+        "median": 5,
+        "interval": [
+          -28,
+          41
+        ],
+        "sd": 17.645960774160653,
+        "over0": 0.61036,
+        "overRef": 0.61036,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "A",
+      "name": "Povidona iodada",
+      "cut": 90,
+      "visit": 1,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-A-90-2",
+        "time": "Segundo control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 9,
+          "events": 3
+        },
+        "b": {
+          "n": 12,
+          "events": 4
+        }
+      },
+      "t": {
+        "id": "saliva-A-90-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 0,
+        "mean": 0.34649841208158266,
+        "median": 0.11919672996759945,
+        "interval": [
+          -36.827534539261954,
+          38.2142702402775
+        ],
+        "sd": 19.17992000763987,
+        "over0": 0.50234,
+        "overRef": 0.50234,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-A-90-2",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 0,
+        "mean": 0.41176,
+        "median": 0,
+        "interval": [
+          -39,
+          41
+        ],
+        "sd": 20.305607523030893,
+        "over0": 0.49303,
+        "overRef": 0.49303,
+        "ref": 0
+      }
+    },
+    {
+      "arm": "A",
+      "name": "Povidona iodada",
+      "cut": 90,
+      "visit": 2,
+      "endpoint": {
+        "kind": "rate",
+        "id": "saliva-A-90-3",
+        "time": "Último control",
+        "unit": "pp",
+        "ref": 0,
+        "a": {
+          "n": 9,
+          "events": 3
+        },
+        "b": {
+          "n": 12,
+          "events": 4
+        }
+      },
+      "t": {
+        "id": "saliva-A-90-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": false,
+        "size": null,
+        "observed": 0,
+        "mean": 0.44252944324102056,
+        "median": 0.15215715862013368,
+        "interval": [
+          -36.398703536888426,
+          38.42338060345711
+        ],
+        "sd": 19.17149412587527,
+        "over0": 0.50281,
+        "overRef": 0.50281,
+        "ref": 0
+      },
+      "r": {
+        "id": "saliva-A-90-3",
+        "seed": 24122026,
+        "runs": 100000,
+        "predictive": true,
+        "size": 100,
+        "observed": 0,
+        "mean": 0.22443,
+        "median": 0,
+        "interval": [
+          -39,
+          41
+        ],
+        "sd": 20.23475118766367,
+        "over0": 0.48977,
+        "overRef": 0.48977,
+        "ref": 0
+      }
+    }
+  ]
+}

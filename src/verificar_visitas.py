@@ -69,6 +69,57 @@ def verify_fixed(point, ref):
         check(ref[field], exact, ref["runs"])
 
 
+def verify_chlorhexidine():
+    # Comprobar si existen otros denominadores compatibles con categorías
+    # enteras y redondeo a la décima, usando desigualdades enteras.
+    def compatible(total, tenths):
+        matches = []
+        for n in range(1, total + 1):
+            counts = [[i for i in range(n + 1)
+                       if (2*p-1)*n <= 2000*i < (2*p+1)*n] for p in tenths]
+            if all(len(c) == 1 for c in counts) and sum(c[0] for c in counts) == n:
+                matches.append((n, [c[0] for c in counts]))
+        return matches
+    assert compatible(106, [225, 314, 402, 59]) == [(102, [23, 32, 41, 6])]
+    assert compatible(103, [79, 277, 515, 129]) == [(101, [8, 28, 52, 13])]
+    seen = set()
+    with (DATA / "clorhexidina-escenarios.csv").open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream, delimiter=";"):
+            x, y = (int(row["respuestas_adicionales_" + key]) for key in ["pastilla", "placebo"])
+            assert (x, y) not in seen
+            seen.add((x, y))
+            assert row["escenario_hipotetico"] == f"figura5-{x}-{y}"
+            assert int(row["alivio_completo_supuesto_pastilla"]) == 23 + x
+            assert int(row["alivio_completo_supuesto_placebo"]) == 8 + y
+            change = 100*((23+x)/106 - (8+y)/103)
+            assert abs(float(row["diferencia_supuesta_pp"].replace(",", "."))-change) < 1e-6
+            assert int(row["n_pastilla"]) == 106 and int(row["n_placebo"]) == 103
+            verify_quantiles(row, 23+x, 106, 8+y, 103)
+    assert seen == {(x, y) for x in range(5) for y in range(3)}
+    return len(seen)
+
+
+def verify_quantiles(row, a, na, b, nb):
+    # Contrastar límites y mediana por la masa exacta de cada cola.
+    m = int(row["n_grupo_virtual"])
+    assert m == 100
+    pa, pb = law(m, a, na, .5), law(m, b, nb, .5)
+    cdf = [0.0] * (2*m+1)
+    for i, u in enumerate(pa):
+        for j, v in enumerate(pb):
+            cdf[m+i-j] += u*v
+    for i in range(1, len(cdf)):
+        cdf[i] += cdf[i-1]
+    assert abs(cdf[-1] - 1) < 1e-10
+    for col, p in [("p025", .025), ("mediana", .5), ("p975", .975)]:
+        if col == "mediana" and "replica_mediana" not in row:
+            continue
+        q = float(row["replica_"+col].replace(",", "."))
+        k = m + int(round(q))
+        error = 5 * sqrt(p*(1-p)/int(row["iteraciones_por_modelo"]))
+        assert cdf[k-1] <= p + error and cdf[k] >= p - error, (row["escenario_hipotetico"], col, q)
+
+
 def verify_rescue():
     # Verificación de los cruces enteros a partir de los marginales originales.
     seen = set()
@@ -85,21 +136,7 @@ def verify_rescue():
             assert abs(value("diferencia_supuesta_pp") - 100*((63-x)/118 - (18-y)/57)) < 1e-6
             assert value("n_activo") == 118 and value("n_placebo") == 57
             m = int(row["n_grupo_virtual"])
-            assert m == 100
-            pa, pb = law(m, 63-x, 118, .5), law(m, 18-y, 57, .5)
-            # Contrastar límites y mediana por la masa exacta de cada cola.
-            cdf = [0.0] * (2*m+1)
-            for i, a in enumerate(pa):
-                for j, b in enumerate(pb):
-                    cdf[m+i-j] += a*b
-            for i in range(1, len(cdf)):
-                cdf[i] += cdf[i-1]
-            assert abs(cdf[-1] - 1) < 1e-10
-            for col, p in [("p025", .025), ("mediana", .5), ("p975", .975)]:
-                q = value("replica_"+col)
-                k = m + int(round(q))
-                error = 5 * sqrt(p*(1-p)/value("iteraciones_por_modelo"))
-                assert cdf[k-1] <= p + error and cdf[k] >= p - error, (x, y, col, q)
+            verify_quantiles(row, 63-x, 118, 18-y, 57)
     assert seen == {(x, y) for x in range(18) for y in range(13)}
     return len(seen)
 
@@ -136,8 +173,12 @@ if __name__ == "__main__":
         if points[key]["kind"] == "rate":
             verify_fixed(points[key], results["r"])
             binary += 1
+    saliva = read("saliva")["estimates"]
+    for entry in saliva:
+        verify_fixed(entry["endpoint"], entry["r"])
     grid = read("sensibilidad")
     for z in grid:
         verify_fixed(z["endpoint"], z["r"])
     print("Cálculo exacto verificado en", checks, "metas y supuestos,", binary,
-          "mediciones binarias,", len(grid), "cruces de antibacterianos y", verify_rescue(), "de rescate.")
+          "mediciones binarias,", len(saliva), "contrastes de ARN salival,", len(grid), "cruces de antibacterianos,",
+          verify_rescue(), "de rescate y", verify_chlorhexidine(), "de clorhexidina.")
